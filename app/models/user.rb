@@ -1,6 +1,8 @@
 class User < ApplicationRecord
   has_secure_password
 
+  has_many :lottery_entries, dependent: :destroy
+  has_many :lotteries, through: :lottery_entries
   has_one :lucky_seat_password, dependent: :destroy
 
   validates :email, presence: true, uniqueness: true

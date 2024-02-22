@@ -1,0 +1,26 @@
+class Show < ApplicationRecord
+  class CodeError < StandardError; end
+
+  has_many :lotteries, dependent: :destroy
+
+  validates :code, :name, presence: true, uniqueness: true
+  validate :code_is_not_existing_class_method
+
+  class << self
+    Show.pluck(:code).each do |code|
+      raise CodeError, "Defining `Show.#{code}` would override existing class method." if Show.respond_to?(code)
+
+      define_method(code) do
+        find_by(code:)
+      end
+    end
+  end
+
+  private
+
+  def code_is_not_existing_class_method
+    return unless Show.respond_to?(code)
+
+    errors.add(:code, 'cannot be the name of an existing class method.')
+  end
+end

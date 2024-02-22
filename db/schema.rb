@@ -15,13 +15,14 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_22_152917) do
   enable_extension "plpgsql"
 
   create_table "lotteries", force: :cascade do |t|
-    t.integer "show_name", null: false
+    t.bigint "show_id", null: false
     t.time "show_time", null: false
     t.integer "price_per_ticket", null: false
     t.integer "ticket_limit", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["show_time", "show_name"], name: "index_lotteries_on_show_time_and_show_name", unique: true
+    t.index ["show_id"], name: "index_lotteries_on_show_id"
+    t.index ["show_time", "show_id"], name: "index_lotteries_on_show_time_and_show_id", unique: true
   end
 
   create_table "lottery_entries", force: :cascade do |t|
@@ -41,6 +42,15 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_22_152917) do
     t.index ["user_id"], name: "index_lucky_seat_passwords_on_user_id", unique: true
   end
 
+  create_table "shows", force: :cascade do |t|
+    t.string "code"
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_shows_on_code", unique: true
+    t.index ["name"], name: "index_shows_on_name", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "first_name", null: false
@@ -52,6 +62,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_22_152917) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  add_foreign_key "lotteries", "shows"
   add_foreign_key "lottery_entries", "lotteries"
   add_foreign_key "lottery_entries", "users"
   add_foreign_key "lucky_seat_passwords", "users"
