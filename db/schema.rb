@@ -10,18 +10,38 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_21_144512) do
+ActiveRecord::Schema[7.1].define(version: 2024_02_22_060602) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "lotteries", force: :cascade do |t|
-    t.integer "show_name"
-    t.time "show_time"
-    t.integer "ticket_limit"
-    t.integer "price_per_ticket"
+    t.integer "show_name", null: false
+    t.time "show_time", null: false
+    t.integer "price_per_ticket", null: false
+    t.integer "ticket_limit", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["show_time", "show_name"], name: "index_lotteries_on_show_time_and_show_name", unique: true
   end
 
+  create_table "lucky_seat_passwords", force: :cascade do |t|
+    t.string "password_digest"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_lucky_seat_passwords_on_user_id", unique: true
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "first_name", null: false
+    t.string "last_name", null: false
+    t.string "password_digest", null: false
+    t.string "password_confirmation", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+  end
+
+  add_foreign_key "lucky_seat_passwords", "users"
 end
