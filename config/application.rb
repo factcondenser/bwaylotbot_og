@@ -41,8 +41,6 @@ module Bwaylotbot
       g.orm :active_record, primary_key_type: :uuid
       # Don't generate helper files.
       g.helper false
-      # Don't generate jbuilder files.
-      g.jbuilder false
       # Don't generate request, routing, and view specs.
       g.request_specs false
       g.routing_specs false
