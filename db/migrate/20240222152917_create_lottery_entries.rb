@@ -1,8 +1,8 @@
 class CreateLotteryEntries < ActiveRecord::Migration[7.1]
   def change
-    create_table :lottery_entries do |t|
-      t.references :lottery, null: false, foreign_key: true, index: false
-      t.references :user, null: false, foreign_key: true
+    create_table :lottery_entries, id: :uuid do |t|
+      t.references :lottery, null: false, foreign_key: true, type: :uuid, index: false
+      t.references :user, null: false, foreign_key: true, type: :uuid
 
       t.timestamps
 

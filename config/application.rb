@@ -38,5 +38,8 @@ module Bwaylotbot
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Use UUID primary keys.
+    config.generators.orm :active_record, primary_key_type: :uuid
   end
 end

@@ -1,8 +1,8 @@
 class CreateShows < ActiveRecord::Migration[7.1]
   def change
-    create_table :shows do |t|
-      t.string :code, index: { unique: true }
-      t.string :name, index: { unique: true }
+    create_table :shows, id: :uuid do |t|
+      t.string :code, null: false, index: { unique: true }
+      t.string :name, null: false, index: { unique: true }
 
       t.timestamps
     end
