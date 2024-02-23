@@ -92,6 +92,10 @@ Metrics/MethodLength:
 Rails/FilePath:
   EnforcedStyle: arguments
 
+# Worry about this once you're big enough to be global.
+Rails/I18nLocaleTexts:
+  Enabled: false
+
 # Allow writing to stdout in sample and seed tasks.
 Rails/Output:
   Exclude:
