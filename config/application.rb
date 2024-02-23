@@ -36,13 +36,17 @@ module Bwaylotbot
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    # Don't generate system test files.
-    config.generators.system_tests = nil
-    # Don't generate helper files.
-    config.generators.helper false
-    # Don't generate jbuilder files.
-    config.generators.jbuilder false
-    # Use UUID primary keys.
-    config.generators.orm :active_record, primary_key_type: :uuid
+    config.generators do |g|
+      # Use UUID primary keys.
+      g.orm :active_record, primary_key_type: :uuid
+      # Don't generate helper files.
+      g.helper false
+      # Don't generate jbuilder files.
+      g.jbuilder false
+      # Don't generate request, routing, and view specs.
+      g.request_specs false
+      g.routing_specs false
+      g.view_specs false
+    end
   end
 end
