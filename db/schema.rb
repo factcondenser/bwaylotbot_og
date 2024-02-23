@@ -16,7 +16,7 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_23_012840) do
 
   create_table "lotteries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "show_id", null: false
-    t.time "show_time", null: false
+    t.datetime "show_time", null: false
     t.integer "price_per_ticket", null: false
     t.integer "ticket_limit", null: false
     t.datetime "created_at", null: false
@@ -66,8 +66,12 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_23_012840) do
     t.string "last_name", null: false
     t.string "password_digest", null: false
     t.string "password_confirmation", null: false
+    t.string "confirm_token"
+    t.datetime "confirm_token_generated_at"
+    t.datetime "confirmed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["confirm_token"], name: "index_users_on_confirm_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 

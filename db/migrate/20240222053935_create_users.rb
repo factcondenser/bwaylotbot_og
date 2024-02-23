@@ -6,6 +6,9 @@ class CreateUsers < ActiveRecord::Migration[7.1]
       t.string :last_name, null: false
       t.string :password_digest, null: false
       t.string :password_confirmation, null: false
+      t.string :confirm_token, index: { unique: true }
+      t.datetime :confirm_token_generated_at
+      t.datetime :confirmed_at
 
       t.timestamps
     end
