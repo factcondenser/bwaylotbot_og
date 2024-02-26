@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   # get 'up' => 'rails/health#show', :as => :rails_health_check
 
   # Defines the root path route ("/")
-  root 'users#show'
+  root 'static_pages#home'
 
   resources :sessions, only: %i[new create destroy]
   resources :users

@@ -14,11 +14,11 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: true
   validates :first_name, :last_name, presence: true
 
-  alias confirmed? confirmed_at?
-
   def admin?
     ADMIN_EMAILS.include?(email)
   end
+
+  def confirmed? = confirmed_at?
 
   def confirm!
     update!(confirm_token: nil, confirm_token_generated_at: nil, confirmed_at: Time.current)
