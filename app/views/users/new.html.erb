@@ -3,5 +3,7 @@
 
   <%= render "form", user: @user %>
 
-  Already have an account? <%= link_to "Sign in.", new_session_path, class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+  <div class="my-5">
+    Already have an account? <%= link_to "Sign in.", new_session_path, class: "text-blue-500" %>
+  </div>
 </div>

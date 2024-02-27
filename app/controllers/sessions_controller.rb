@@ -1,17 +1,16 @@
 class SessionsController < ApplicationController
-  before_action :set_user, only: %i[create destroy]
-
   def new
-    @user = User.new
+    @session = Session.new
   end
 
   def create
-    if @user&.authenticate(user_params[:password])
-      session[:user_id] = @user.id
+    @session = Session.new(session_params)
+
+    if @session.valid?
+      session[:user_id] = @session.user.id
       redirect_to root_path
     else
-      flash[:alert] = 'Sign in failed.'
-      redirect_to new_session_path
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -22,11 +21,7 @@ class SessionsController < ApplicationController
 
   private
 
-  def set_user
-    @user = User.find_by(email: user_params[:email])
-  end
-
-  def user_params
-    params.require(:user).permit(:email, :password)
+  def session_params
+    params.require(:session).permit(:email, :password)
   end
 end

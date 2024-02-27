@@ -1,0 +1,17 @@
+
+
+<nav class="bg-yellow-200">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <%= link_to root_path, class: "flex items-center space-x-1 rtl:space-x-reverse" do %>
+      <%= image_tag "black_star.png", class: "h-7", alt: "BwayLotBot Logo" %>
+      <span class="self-center text-2xl font-semibold whitespace-nowrap text-black">BwayLotBot</span>
+    <% end %>
+    <ul class="flex flex-col font-medium p-4 md:p-0 mt-4 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0">
+      <% if current_user %>
+        <li>
+          <%= button_to "Sign out", session_path(current_user), method: :delete, class: "block py-2 px-3 text-black md:hover:text-gray-500 md:p-0" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</nav>

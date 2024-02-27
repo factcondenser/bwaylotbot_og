@@ -1,7 +1,9 @@
 <div class="mx-auto md:w-2/3 w-full">
   <h1 class="font-bold text-4xl">Sign in</h1>
 
-  <%= render "form", user: @user %>
+  <%= render "form", session: @session %>
 
-  New to Bway Lot Bot? <%= link_to "Create an account.", new_user_path, class: "ml-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
+  <div class="my-5">
+    New to BwayLotBot? <%= link_to "Create an account.", new_user_path, class: "text-blue-500" %>
+  </div>
 </div>
