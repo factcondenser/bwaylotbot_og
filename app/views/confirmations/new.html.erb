@@ -1,0 +1,9 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Resend confirmation email</h1>
+
+  <%= render "form", confirmation: @confirmation %>
+
+  <div class="my-5">
+    Already confirmed? <%= link_to "Sign in.", new_session_path, class: "text-blue-500" %>
+  </div>
+</div>

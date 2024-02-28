@@ -1,0 +1,11 @@
+<h1>Welcome to BwayLotBot!</h1>
+
+<p>
+  Hi <%= @user.first_name %>,
+</p>
+<p>
+  Thanks for signing up for BwayLotBot! Please confirm your email by clicking the URL below.
+</p>
+<p>
+  <%= confirmation_url(@user.confirm_token) %>
+</p>

@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root 'static_pages#home'
 
+  resources :confirmations, only: %i[show new create]
   resources :sessions, only: %i[new create destroy]
   resources :users
 end

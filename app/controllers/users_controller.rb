@@ -1,4 +1,6 @@
 class UsersController < ApplicationController
+  skip_before_action :authenticate_user!, only: %i[new create]
+
   before_action :set_user, only: %i[show edit update destroy]
 
   # GET /users
@@ -22,7 +24,8 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
 
     if @user.save
-      redirect_to @user, notice: 'Success!'
+      @user.send_confirmation_email!
+      redirect_to root_path, notice: "A confirmation email has been sent to #{@user.email}."
     else
       render :new, status: :unprocessable_entity
     end
@@ -31,7 +34,7 @@ class UsersController < ApplicationController
   # PATCH/PUT /users/1
   def update
     if @user.update(user_params)
-      redirect_to @user, notice: 'Changes saved.', status: :see_other
+      redirect_to @user, notice: 'Changes saved.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -40,7 +43,7 @@ class UsersController < ApplicationController
   # DELETE /users/1
   def destroy
     @user.destroy!
-    redirect_to users_url, notice: 'Account removed.', status: :see_other
+    redirect_to root_path, notice: 'Account removed.'
   end
 
   private
