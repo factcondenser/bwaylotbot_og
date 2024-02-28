@@ -6,13 +6,13 @@ class ConfirmationsController < ApplicationController
 
     if user
       if user.confirm_token_expired?
-        redirect_to root_path, alert: 'Sorry, that confirmation link was too old.'
+        redirect_to new_confirmation_path, alert: 'Sorry, that confirmation link was too old. Try resending the confirmation email'
       else
         user.confirm!
-        redirect_to root_path, notice: 'Your email has been confirmed. Please sign in to continue.'
+        redirect_to new_session_path, notice: 'Your email has been confirmed. Please sign in to continue.'
       end
     else
-      redirect_to root_path, alert: 'Sorry, that confirmation link was invalid.'
+      redirect_to new_confirmation_path, alert: 'Sorry, that confirmation link was invalid. Try resending the confirmation email.'
     end
   end
 
@@ -25,8 +25,8 @@ class ConfirmationsController < ApplicationController
 
     if @confirmation.valid?
       @confirmation.send!
-      notice = "A confirmation email will be sent to #{@confirmation.email} if it is associated with an existing, unconfirmed account."
-      redirect_to root_path, notice:
+      flash.now.notice = "A confirmation email will be sent to #{@confirmation.email} if it is associated with an existing, unconfirmed account."
+      render :new, status: :see_other
     else
       render :new, status: :unprocessable_entity
     end

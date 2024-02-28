@@ -2,7 +2,7 @@ class User < ApplicationRecord
   ADMIN_EMAILS = %w[
     markpan@hey.com
   ].freeze
-  CONFIRM_PERIOD = 1.day
+  CONFIRM_PERIOD = 2.days
   VALID_EMAIL_REGEX = /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}\z/
 
   has_secure_password
