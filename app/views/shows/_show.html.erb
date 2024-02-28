@@ -1,0 +1,11 @@
+<li>
+  <%= form_with(model: ShowSelection.new, class: "contents") do |form| %>
+    <%= form.hidden_field :show_id, value: show.id %>
+    <%= form.hidden_field :user_id, value: user.id %>
+    <%= form.check_box :selected,
+                       checked: selected_show_ids.include?(show.id),
+                       class: "appearance-none checked:bg-blue-600 checked:border-transparent",
+                       onclick: "this.form.submit()" %>
+    <%= form.label :selected, show.name %>
+  <% end %>
+</li>

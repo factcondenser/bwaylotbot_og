@@ -9,7 +9,10 @@ class UsersController < ApplicationController
   end
 
   # GET /users/1
-  def show; end
+  def show
+    @shows = Show.all
+    @selected_show_ids = @user.shows.pluck(:id)
+  end
 
   # GET /users/new
   def new

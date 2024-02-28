@@ -10,5 +10,6 @@ Rails.application.routes.draw do
 
   resources :confirmations, only: %i[show new create]
   resources :sessions, only: %i[new create destroy]
+  resources :show_selections, only: %i[create]
   resources :users
 end
