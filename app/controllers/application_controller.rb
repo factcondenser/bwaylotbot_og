@@ -2,6 +2,9 @@ class ApplicationController < ActionController::Base
   include Pundit::Authorization
 
   before_action :authenticate_user!
+  after_action :verify_authorized
+
+  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
   helper_method :current_user
 
@@ -14,5 +17,12 @@ class ApplicationController < ActionController::Base
   def current_user
     # If session[:user_id] is nil, set it to nil, otherwise find the user by id.
     @current_user ||= session[:user_id] && User.find_by(id: session[:user_id])
+  end
+
+  private
+
+  def user_not_authorized
+    flash[:alert] = 'You are not authorized to perform this action.'
+    redirect_back(fallback_location: root_path)
   end
 end

@@ -1,11 +1,12 @@
 class UsersController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[new create]
 
+  before_action :authorize_user, only: %i[index new create]
   before_action :set_user, only: %i[show edit update destroy]
 
   # GET /users
   def index
-    @users = User.all
+    @users = policy_scope(User)
   end
 
   # GET /users/1
@@ -51,8 +52,12 @@ class UsersController < ApplicationController
 
   private
 
+  def authorize_user
+    authorize User
+  end
+
   def set_user
-    @user = User.find(params[:id])
+    @user = authorize User.find(params[:id])
   end
 
   def user_params

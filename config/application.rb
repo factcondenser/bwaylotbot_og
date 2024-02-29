@@ -36,7 +36,7 @@ module Bwaylotbot
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    config.action_mailer.preview_paths << "#{Rails.root}/spec"
+    config.action_mailer.preview_paths << Rails.root.join('spec')
     config.generators do |g|
       # Use UUID primary keys.
       g.orm :active_record, primary_key_type: :uuid
