@@ -10,17 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_02_23_012840) do
+ActiveRecord::Schema[7.2].define(version: 2024_02_23_012840) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "lotteries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "show_id", null: false
     t.datetime "show_time", null: false
-    t.integer "price_per_ticket", null: false
-    t.integer "ticket_limit", null: false
     t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.index ["show_id"], name: "index_lotteries_on_show_id"
     t.index ["show_time", "show_id"], name: "index_lotteries_on_show_time_and_show_id", unique: true
   end
@@ -34,12 +31,27 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_23_012840) do
     t.index ["user_id"], name: "index_lottery_entries_on_user_id"
   end
 
-  create_table "lucky_seat_passwords", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+  create_table "lottery_infos", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "lottery_id", null: false
+    t.integer "price_per_ticket_cents", default: 0, null: false
+    t.string "price_per_ticket_currency", default: "USD", null: false
+    t.integer "ticket_limit", null: false
+    t.integer "status", null: false
+    t.datetime "opens_at"
+    t.datetime "closes_at"
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_lottery_infos_on_created_at"
+    t.index ["lottery_id"], name: "index_lottery_infos_on_lottery_id"
+  end
+
+  create_table "lucky_seat_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "user_id", null: false
+    t.string "email", null: false
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_lucky_seat_passwords_on_user_id", unique: true
+    t.index ["email"], name: "index_lucky_seat_accounts_on_email", unique: true
+    t.index ["user_id"], name: "index_lucky_seat_accounts_on_user_id", unique: true
   end
 
   create_table "show_selections", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -54,10 +66,12 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_23_012840) do
   create_table "shows", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "code", null: false
     t.string "name", null: false
+    t.string "path", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_shows_on_code", unique: true
     t.index ["name"], name: "index_shows_on_name", unique: true
+    t.index ["path"], name: "index_shows_on_path", unique: true
   end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -77,7 +91,8 @@ ActiveRecord::Schema[7.1].define(version: 2024_02_23_012840) do
   add_foreign_key "lotteries", "shows"
   add_foreign_key "lottery_entries", "lotteries"
   add_foreign_key "lottery_entries", "users"
-  add_foreign_key "lucky_seat_passwords", "users"
+  add_foreign_key "lottery_infos", "lotteries"
+  add_foreign_key "lucky_seat_accounts", "users"
   add_foreign_key "show_selections", "shows"
   add_foreign_key "show_selections", "users"
 end

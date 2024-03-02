@@ -5,7 +5,7 @@ class Show < ApplicationRecord
   has_many :show_selections, dependent: :destroy
   has_many :users, through: :show_selections
 
-  validates :code, :name, presence: true, uniqueness: true
+  validates :code, :name, :path, presence: true, uniqueness: true
   validate :code_is_not_existing_class_method
 
   class << self

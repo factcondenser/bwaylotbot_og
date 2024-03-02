@@ -1,3 +1,12 @@
-User#confirmation
+Hello from BwayLotBot!
 
-<%= @greeting %>, find me in app/views/user_mailer/confirmation.text.erb
+Help us secure your Bwaylotbot account by verifying your email address: <%= @user.email %>
+
+Please click on the following link to verify your email address: <%= confirmation_url(@user.confirm_token) %>
+
+------------------
+
+You're receiving this email because you recently added a new email address. If this wasn't you, please ignore this email.
+
+Thanks,
+The BwayLotBot Team

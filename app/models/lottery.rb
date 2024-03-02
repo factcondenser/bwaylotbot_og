@@ -1,11 +1,21 @@
 class Lottery < ApplicationRecord
+  include Immutable
+
   belongs_to :show
 
+  has_many :lottery_infos, -> { order(created_at: :desc) }, dependent: :destroy
   has_many :lottery_entries, dependent: :destroy
   has_many :users, through: :lottery_entries
 
-  validates :show, uniqueness: { scope: :show_time }
+  # See https://edgeapi.rubyonrails.org/classes/ActiveRecord/Relation.html#method-i-create_or_find_by
+  # for why this uniqueness validation must be commented out.
+  # validates :show, uniqueness: { scope: :show_time }
   validates :show_time, presence: true
-  validates :price_per_ticket, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
-  validates :ticket_limit, presence: true, numericality: { only_integer: true, greater_than: 0 }
+
+  delegate :status, :closed?, :open?, :upcoming?, :closes_at, :opens_at,
+           :price_per_ticket, :ticket_limit, to: :lottery_info, allow_nil: true
+
+  def lottery_info
+    lottery_infos.first
+  end
 end

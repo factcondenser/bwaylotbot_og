@@ -1,11 +1,19 @@
-<h1>Welcome to BwayLotBot!</h1>
-
 <p>
-  Hi <%= @user.first_name %>,
+  Hello from BwayLotBot!
 </p>
 <p>
-  Thanks for signing up for BwayLotBot! Please confirm your email by clicking the URL below.
+  Help us secure your Bwaylotbot account by verifying your email address: <%= @user.email %>
 </p>
 <p>
-  <%= confirmation_url(@user.confirm_token) %>
+  Please click on the following link to verify your email address: <%= confirmation_url(@user.confirm_token) %>
 </p>
+<p>
+  ------------------
+</p>
+<p>
+  You're receiving this email because you recently added a new email address. If this wasn't you, please ignore this email.
+</p>
+<p>
+  Thanks,
+  <br>The BwayLotBot Team
+<p>

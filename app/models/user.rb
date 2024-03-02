@@ -3,7 +3,6 @@ class User < ApplicationRecord
     markpan@hey.com
   ].freeze
   CONFIRM_PERIOD = 2.days
-  VALID_EMAIL_REGEX = /\A[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}\z/
 
   has_secure_password
 
@@ -11,8 +10,9 @@ class User < ApplicationRecord
   has_many :lotteries, through: :lottery_entries
   has_many :show_selections, dependent: :destroy
   has_many :shows, through: :show_selections
-  has_one :lucky_seat_password, dependent: :destroy
+  has_one :lucky_seat_account, dependent: :destroy
 
+  validates :confirm_token, uniqueness: true
   validates :email, uniqueness: true, format: VALID_EMAIL_REGEX
   validates :first_name, :last_name, presence: true
 

@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 ruby '3.2.2'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem 'rails', '~> 7.1.3'
+gem 'rails', github: 'rails/rails', branch: 'main'
 
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem 'propshaft'
@@ -44,16 +44,20 @@ gem 'bootsnap', require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 
+gem 'faraday', '~> 2.9.0'
 gem 'pundit', '~> 2.3.1'
+gem 'rollbar', '~> 3.5.2'
 gem 'selenium-webdriver', '~> 4.17'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', platforms: %i[mri windows]
 
+  gem 'dotenv', '~> 3.1.0'
   gem 'factory_bot_rails', '~> 6.4.3'
   gem 'faker', '~> 3.2.3'
   gem 'letter_opener', '~> 1.9.0'
+  gem 'money-rails', '~> 1.15.0'
   gem 'rspec-rails', '~> 6.1.1'
   gem 'shoulda-matchers', '~> 6.1.0'
 end
@@ -76,10 +80,10 @@ end
 # https://lottery.broadwaydirect.com/
 
 # Lucky Seat
-#
-
 # For The Book of Mormon, Hadestown, Moulin Rouge! The Muscial, and Spamalot:
-# 1) Create a Lucky Seat account at https://www.luckyseat.com/account/signup.
+# name must match photo ID
+# 1) Create a Lucky Seat account at https://www.luckyseat.com/account/signup. NOTE: If you plan to claim your tickets in person,
+#    ensure the name on your account matches the name of the photo ID you will show when claiming your tickets.
 # 2) Sign in to your Lucky Seat account at least once.
 # 3) Provide your Lucky Seat email and password. These won't be stored by Broadway Lottery Bot and will only be used
 #    to access your Lucky Seat account to enter lotteries on your behalf.

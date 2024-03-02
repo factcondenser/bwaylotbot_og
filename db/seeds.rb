@@ -8,17 +8,17 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-{
-  aladdin: 'Aladdin',
-  book_of_mormon: 'The Book of Mormon',
-  hadestown: 'Hadestown',
-  mj: 'MJ: The Musical',
-  moulin_rouge: 'Moulin Rouge! The Musical',
-  six: 'Six: The Musical',
-  sweeney_todd: 'Sweeney Todd: The Demon Barber of Fleet Street',
-  lion_king: 'The Lion King',
-  spamalot: "Monty Python's Spamalot",
-  wicked: 'Wicked'
-}.each do |code, name|
-  Show.create_with(name:).find_or_create_by!(code:)
+[
+  [:aladdin, 'Aladdin', 'aladdin'],
+  [:book_of_mormon, 'The Book of Mormon', 'thebookofmormon-newyork'],
+  [:hadestown, 'Hadestown', 'hadestown-newyork'],
+  [:mj, 'MJ: The Musical', 'mj-ny'],
+  [:moulin_rouge, 'Moulin Rouge! The Musical', 'moulinrouge!themusical-newyork'],
+  [:six, 'Six: The Musical', 'six-ny'],
+  [:sweeney_todd, 'Sweeney Todd: The Demon Barber of Fleet Street', 'sweeney-todd-ny'],
+  [:lion_king, 'The Lion King', 'the-lion-king'],
+  [:spamalot, "Monty Python's Spamalot", 'montypythonsspamalot-newyork-2023Aug'],
+  [:wicked, 'Wicked', 'wicked']
+].each do |code, name, path|
+  Show.create_with(name:, path:).find_or_create_by!(code:)
 end

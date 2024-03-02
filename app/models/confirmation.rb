@@ -3,7 +3,7 @@ class Confirmation
 
   attr_accessor :email
 
-  validates :email, format: User::VALID_EMAIL_REGEX
+  validates :email, format: VALID_EMAIL_REGEX
 
   def send!
     user&.send_confirmation_email!
