@@ -28,15 +28,12 @@ module LotteryBots
         args: [
           '--headless=new',
           "--user-agent=#{HEADFUL_USER_AGENT}"
+          # '--disable-blink-features=AutomationControlled'
         ]
-
-        # TODO: try different options
-        # options.add_experimental_option("excludeSwitches", ["enable-automation"])
-        # options.add_experimental_option('useAutomationExtension', False)
-        # options.add_argument("--disable-blink-features=AutomationControlled")
-
-        # options.setExperimentalOption("useAutomationExtension", false); options.addArguments("--disable-blink-features=AutomationControlled");
       )
+      # options.add_option('useAutomationExtension', false)
+      # options.exclude_switches << 'enable-automation'
+      # options
     end
 
     def wait

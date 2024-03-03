@@ -46,6 +46,7 @@ gem 'bootsnap', require: false
 
 gem 'faraday', '~> 2.9.0'
 gem 'pundit', '~> 2.3.1'
+gem 'pycall', '~> 1.5.1'
 gem 'rollbar', '~> 3.5.2'
 gem 'selenium-webdriver', '~> 4.17'
 
