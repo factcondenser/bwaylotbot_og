@@ -14,7 +14,8 @@ class User < ApplicationRecord
 
   validates :confirm_token, uniqueness: true
   validates :email, uniqueness: true, format: VALID_EMAIL_REGEX
-  validates :first_name, :last_name, presence: true
+  validates :first_name, :last_name, :date_of_birth, presence: true
+  validates :zipcode, length: { is: 5 }
 
   def admin?
     ADMIN_EMAILS.include?(email)
@@ -36,6 +37,10 @@ class User < ApplicationRecord
   def confirm!
     update!(confirm_token: nil, confirm_token_generated_at: nil, confirmed_at: Time.current)
   end
+
+  def dob_day = date_of_birth.strftime('%d')
+  def dob_month = date_of_birth.strftime('%m')
+  def dob_year = date_of_birth.strftime('%Y')
 
   private
 

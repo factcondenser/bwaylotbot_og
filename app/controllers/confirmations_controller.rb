@@ -1,5 +1,6 @@
 class ConfirmationsController < ApplicationController
   skip_before_action :authenticate_user!
+  skip_after_action :verify_authorized
 
   def show
     user = User.find_by(confirm_token: params[:id])

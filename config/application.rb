@@ -49,3 +49,8 @@ module Bwaylotbot
     end
   end
 end
+
+# TODO:
+# 1) Audit authorization logic for all endpoints
+# 2) Rearrange home page UI (maybe redirect to ShowSelectionsController#index isntead of current user page)
+# 3) Don't require zipcode and dob on sign up(?)

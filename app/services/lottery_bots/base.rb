@@ -1,43 +1,33 @@
+require 'pycall/import'
+
 module LotteryBots
   class Base
+    extend PyCall::Import
+
+    pyfrom 'selenium.webdriver.remote.webdriver', import: :By
+    pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
+
     TIMEOUT_IN_SECONDS = 30
     HEADFUL_USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) ' \
                          'Chrome/122.0.0.0 Safari/537.36'.freeze
 
-    class << self
-      def for_show(show)
-        new(show:)
-      end
-    end
-
-    def initialize(show:)
+    def initialize(user:, show:, driver:)
+      @user = user
       @show = show
+      @driver = driver
     end
-    private_class_method :new
 
     private
 
-    attr_reader :show
-
-    def driver
-      @driver ||= Selenium::WebDriver.for(:chrome, options: driver_options)
-    end
-
-    def driver_options
-      Selenium::WebDriver::Chrome::Options.new(
-        args: [
-          '--headless=new',
-          "--user-agent=#{HEADFUL_USER_AGENT}"
-          # '--disable-blink-features=AutomationControlled'
-        ]
-      )
-      # options.add_option('useAutomationExtension', false)
-      # options.exclude_switches << 'enable-automation'
-      # options
-    end
+    attr_reader :user, :show, :driver
 
     def wait
-      @wait ||= Selenium::WebDriver::Wait.new(timeout: TIMEOUT_IN_SECONDS)
+      @wait ||= WebDriverWait.new(driver, timeout: TIMEOUT_IN_SECONDS)
+      # @wait ||= Selenium::WebDriver::Wait.new(timeout: TIMEOUT_IN_SECONDS)
+    end
+
+    def expected
+      @expected ||= PyCall.import_module('selenium.webdriver.support.expected_conditions')
     end
   end
 end

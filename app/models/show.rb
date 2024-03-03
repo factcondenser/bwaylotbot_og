@@ -8,6 +8,9 @@ class Show < ApplicationRecord
   validates :code, :name, :path, presence: true, uniqueness: true
   validate :code_is_not_existing_class_method
 
+  scope :broadway_direct, -> { where(code: LotteryBots::BroadwayDirect::SUPPORTED_SHOWS) }
+  scope :lucky_seat, -> { where(code: LotteryBots::LuckySeat::SUPPORTED_SHOWS) }
+
   class << self
     Show.pluck(:code).each do |code|
       raise CodeError, "Defining `Show.#{code}` would override existing class method." if Show.respond_to?(code)

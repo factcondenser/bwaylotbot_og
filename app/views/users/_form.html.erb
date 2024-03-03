@@ -11,14 +11,40 @@
     </div>
   <% end %>
 
+  <% placeholder_name = [
+    ['Alexander', 'Hamilton'],
+    ['Bustopher', 'Jones'],
+    ['Christine', 'Daaé'],
+    ['Effie', 'White'],
+    ['Elphaba', 'Thropp'],
+    ['Eva', 'Peron'],
+    ['Jean', 'Valjean'],
+    ['Kevin', 'Price'],
+    ['Matilda', 'Wormwood'],
+    ['María', 'Vasquez'],
+    ['Mary', 'Poppins'],
+    ['Roxie', 'Hart'],
+    ['Sweeney', 'Todd'],
+  ].sample %>
+
   <div class="my-5">
     <%= form.label :first_name %>
-    <%= form.text_field :first_name, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.text_field :first_name, placeholder: placeholder_name.first, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
   <div class="my-5">
     <%= form.label :last_name %>
-    <%= form.text_field :last_name, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.text_field :last_name, placeholder: placeholder_name.last, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :date_of_birth, 'Date of birth' %>
+    <%= form.date_field :date_of_birth, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :zipcode %>
+    <%= form.text_field :zipcode, placeholder: '10001', maxlength: 5, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
   <div class="my-5">

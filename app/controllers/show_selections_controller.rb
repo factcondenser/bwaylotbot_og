@@ -1,6 +1,6 @@
 class ShowSelectionsController < ApplicationController
   def create
-    @show_selection = ShowSelection.find_or_initialize_by(show_selection_params)
+    @show_selection = authorize ShowSelection.find_or_initialize_by(show_selection_params)
 
     if selected?
       if @show_selection.save
