@@ -50,6 +50,7 @@ gem 'pycall', '~> 1.5.1'
 gem 'rollbar', '~> 3.5.2'
 gem 'selenium-webdriver', '~> 4.17'
 gem 'sidekiq', '~> 7.2.2'
+gem 'sidekiq-cron', '~> 1.12.0'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

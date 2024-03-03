@@ -79,7 +79,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_02_23_012840) do
     t.string "first_name", null: false
     t.string "last_name", null: false
     t.date "date_of_birth", null: false
-    t.string "zipcode", limit: 5, null: false
+    t.string "zip_code", limit: 6, null: false
     t.string "password_digest", null: false
     t.string "confirm_token"
     t.datetime "confirm_token_generated_at"

@@ -12,58 +12,153 @@ AllCops:
 Layout/ClassStructure:
   Enabled: true
   Categories:
-    module_inclusion:
+    # MODULE INCLUSION
+    include:
       - include
+    prepend:
       - prepend
+    extend:
       - extend
-    callbacks:
+    # CALLBACKS
+    after_initialize:
       - after_initialize
+    after_find:
       - after_find
+    before_validation:
       - before_validation
+    after_validation:
       - after_validation
+    before_save:
       - before_save
+    around_save:
       - around_save
+    before_create:
       - before_create
+    around_create:
       - around_create
+    before_update:
       - before_update
+    around_update:
       - around_update
+    after_create:
       - after_create
+    after_update:
       - after_update
+    after_save:
       - after_save
+    before_destroy:
       - before_destroy
+    around_destroy:
       - around_destroy
+    after_destroy:
       - after_destroy
+    before_commit:
       - before_commit
+    after_commit:
       - after_commit
+    after_rollback:
       - after_rollback
-    associations:
+    # ASSOCIATIONS
+    belongs_to:
       - belongs_to
+    has_and_belongs_to_many:
       - has_and_belongs_to_many
+    has_many:
       - has_many
+    has_one:
       - has_one
-    attribute_macros:
-      - attribute
-      - attr_accessor
-      - attr_reader
-      - attr_writer
-    validations:
+    # VALIDATIONS
+    validates:
       - validates
+    validate:
       - validate
+    monetize:
+      - monetize
+    enum:
+      - enum
+    # SCOPES
+    default_scope:
+      - default_scope
+    scope:
+      - scope
+    # ATTRIBUTE MACROS
+    attribute:
+      - attribute
+    attr_accessor:
+      - attr_accessor
+    attr_reader:
+      - attr_reader
+    attr_writer:
+      - attr_writer
+
   ExpectedOrder:
-    - module_inclusion
-    - callbacks
+    # MODULE INCLUSION
+    - include
+    - prepend
+    - extend
+    # CALLBACKS
+    - after_initialize
+    - after_find
+    - before_validation
+    - after_validation
+    - before_save
+    - around_save
+    - before_create
+    - around_create
+    - before_update
+    - around_update
+    - after_create
+    - after_update
+    - after_save
+    - before_destroy
+    - around_destroy
+    - after_destroy
+    - before_commit
+    - after_commit
+    - after_rollback
+    # CONSTANTS
     - constants
-    - associations
-    - public_attribute_macros
-    - public_delegate
-    - validations
+    # ASSOCIATIONS
+    - belongs_to
+    - has_and_belongs_to_many
+    - has_many
+    - has_one
+    # VALIDATIONS
+    - validates
+    - validate
+    - monetize
+    - enum
+    # SCOPES
+    - default_scope
+    - scope
+    # CLASS METHODS (no distinction for private or class << self)
     - public_class_methods
+    # PUBLIC ATTRIBUTE MACROS
+    - public_attribute
+    - public_attr_accessor
+    - public_attr_reader
+    - public_attr_writer
+    # PUBLIC DELEGATE
+    - public_delegate
+    # INITIALIZER
     - initializer
+    # PUBLIC METHODS
     - public_methods
-    - protected_attribute_macros
+    # PROTECTED ATTRIBUTE MACROS
+    - protected_attribute
+    - protected_attr_accessor
+    - protected_attr_reader
+    - protected_attr_writer
+    # PROTECTED METHODS
     - protected_methods
-    - private_attribute_macros
+    # PRIVATE ATTRIBUTE_MACROS
+    - private_attribute
+    - private_attr_accessor
+    - private_attr_reader
+    - private_attr_writer
+    # PRIVATE DELEGATE
     - private_delegate
+    # PRIVATE METHODS
     - private_methods
 
 # Commonly used screens these days easily fit more than 80 characters.

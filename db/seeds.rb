@@ -22,3 +22,8 @@
 ].each do |code, name, path|
   Show.create_with(name:, path:).find_or_create_by!(code:)
 end
+
+if Rails.env.development?
+  User.create_with(first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
+                   password: '1111', confirmed_at: Time.current).find_or_create_by!(email: 'markpan@live.com')
+end
