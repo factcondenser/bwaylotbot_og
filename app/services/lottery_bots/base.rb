@@ -24,7 +24,6 @@ module LotteryBots
 
     def wait
       @wait ||= WebDriverWait.new(driver, timeout: TIMEOUT_IN_SECONDS)
-      # @wait ||= Selenium::WebDriver::Wait.new(timeout: TIMEOUT_IN_SECONDS)
     end
 
     def expected

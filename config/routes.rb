@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   root 'static_pages#home'
 
   resources :confirmations, only: %i[show new create]
+  resources :lucky_seat_accounts, only: %i[new edit create update destroy]
   resources :sessions, only: %i[new create destroy]
   resources :show_selections, only: %i[create]
   resources :users

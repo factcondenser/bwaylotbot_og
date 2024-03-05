@@ -1,4 +1,17 @@
 class ApplicationPolicy
+  class Scope
+    def initialize(user, scope)
+      @user = user
+      @scope = scope
+    end
+
+    def resolve = raise NotImplementedError, "You must define #resolve in #{self.class}"
+
+    private
+
+    attr_reader :user, :scope
+  end
+
   attr_reader :user, :resource
 
   def initialize(user, resource)
@@ -6,46 +19,16 @@ class ApplicationPolicy
     @resource = resource
   end
 
-  def index?
-    false
-  end
+  def index? = false
+  def show? = false
+  def new? = create?
+  def edit? = update?
+  def create? = false
+  def update? = false
+  def destroy? = false
 
-  def show?
-    false
-  end
+  private
 
-  def new?
-    create?
-  end
-
-  def edit?
-    update?
-  end
-
-  def create?
-    false
-  end
-
-  def update?
-    false
-  end
-
-  def destroy?
-    false
-  end
-
-  class Scope
-    def initialize(user, scope)
-      @user = user
-      @scope = scope
-    end
-
-    def resolve
-      raise NotImplementedError, "You must define #resolve in #{self.class}"
-    end
-
-    private
-
-    attr_reader :user, :scope
-  end
+  def admin? = user.admin?
+  def own? = user == resource.user
 end

@@ -1,5 +1,5 @@
 class EnterLotteriesJob < ApplicationJob
-  def perform(show_id, user_id:)
+  def perform(show_id:, user_id:)
     return if ENV['ENTER_LOTTERIES_JOB_DISABLED'].present?
 
     show = Show.find_by(id: show_id)

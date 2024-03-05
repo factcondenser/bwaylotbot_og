@@ -11,8 +11,9 @@ class UsersController < ApplicationController
 
   # GET /users/1
   def show
-    @shows = Show.all
+    @shows = Show.order(:name)
     @selected_show_ids = @user.shows.pluck(:id)
+    @lucky_seat_account = @user.lucky_seat_account
   end
 
   # GET /users/new
