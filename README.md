@@ -1,7 +1,34 @@
 # README
-
+## Usage
+### Setup
+Setup the database:
+```zsh
+$ bin/rails db:create db:migrate db:seed # from scratch
+$ bin/rails db:reset # reset
+$ bin/rails db:migrate:reset db:seed # reset with migrations
+```
+Start the Rails server:
+```zsh
+$ bin/rails s
+```
+Start Foreman to continuously rebuild Tailwind CSS:
+```zsh
+$ bin/dev
+```
+Start Sidekiq:
+```zsh
+$ bundle exec sidekiq
+```
+### Track lotteries
+```zsh
+$ TrackLotteriesSchedulerJob.perform_now
+```
+### Enter lotteries
+```zsh
+$ EnterLotteriesSchedulerJob.perform_now
+```
 ## TODO:
-- [ ] Use Resque to perform jobs in background processes while waiting for PyCall to be made thread-safe so that Sidekiq can be used instead.
+- [ ] Use Resque to perform jobs in background processes while waiting for PyCall to be made thread-safe (https://github.com/mrkn/pycall.rb/issues/96) so that Sidekiq can be used instead.
 - [ ] Support Lucky Seat lotteries
 - [ ] Audit authorization logic for all endpoints.
 - [ ] Add specs for signup/signin, confirmation, models, services, jobs
@@ -12,13 +39,3 @@
 - [ ] Notify user (via email - or push one day) about lotteries they were entered into that day.
 - [ ] Don't require dob on sign up(?) - might need to keep if Lucky Seat also requires this.
 - [ ] Only require zip code if no Lucky Seat account(?)
-
-## Usage
-#### Track lotteries
-```zsh
-$ TrackLotteriesSchedulerJob.perform_now
-```
-#### Enter lotteries
-```zsh
-$ EnterLotteriesSchedulerJob.perform_now
-```
