@@ -8,7 +8,7 @@ module LotteryBots
     pyfrom 'selenium.webdriver.support.ui', import: :Select
     pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
 
-    TIMEOUT_IN_SECONDS = 30
+    TIMEOUT_IN_SECONDS = 20
 
     def initialize(show:, user: nil)
       @show = show

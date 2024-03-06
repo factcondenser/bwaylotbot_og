@@ -6,6 +6,7 @@ module LotteryBots
     def track_lotteries
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
+      login
       debugger
     ensure
       driver.quit
@@ -17,6 +18,22 @@ module LotteryBots
       debugger
     ensure
       driver.quit
+    end
+
+    private
+
+    def login
+      wait.until(expected.presence_of_element_located([By.CSS_SELECTOR, "input[name='email']"]))
+
+      login_input('email').send_keys(admin_user.lucky_seat_account.email)
+      login_input('password').send_keys(admin_user.lucky_seat_account.password)
+
+      submit_button = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
+      submit_button.click
+    end
+
+    def login_input(name)
+      driver.find_element(By.CSS_SELECTOR, "input[name='#{name}']")
     end
 
     def admin_user
