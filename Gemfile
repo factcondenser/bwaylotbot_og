@@ -44,6 +44,7 @@ gem 'bootsnap', require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 
+gem 'discard', '~> 1.3.0'
 gem 'faraday', '~> 2.9.0'
 gem 'pundit', '~> 2.3.1'
 gem 'pycall', '~> 1.5.1'

@@ -39,9 +39,10 @@ ActiveRecord::Schema[7.2].define(version: 2024_02_23_012840) do
     t.integer "status", null: false
     t.datetime "opens_at"
     t.datetime "closes_at"
+    t.datetime "discarded_at"
     t.datetime "created_at", null: false
-    t.index ["created_at"], name: "index_lottery_infos_on_created_at"
-    t.index ["lottery_id"], name: "index_lottery_infos_on_lottery_id"
+    t.index ["discarded_at"], name: "index_lottery_infos_on_discarded_at"
+    t.index ["lottery_id", "discarded_at"], name: "index_lottery_infos_on_lottery_id_and_discarded_at"
   end
 
   create_table "lucky_seat_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

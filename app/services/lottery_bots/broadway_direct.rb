@@ -2,6 +2,7 @@ module LotteryBots
   class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength
     BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
     DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
+    EASTERN_TIME_ZONE = 'America/New_York'.freeze
     SUPPORTED_SHOWS = %w[aladdin mj six sweeney_todd lion_king wicked].freeze
 
     def track_lotteries
@@ -34,8 +35,12 @@ module LotteryBots
 
       lottery = Lottery.create_or_find_by!(show:, show_time:)
       lottery_info = build_lottery_info(lottery_details)
+      return unless lottery_will_change?(lottery, lottery_info)
 
-      lottery.lottery_infos << lottery_info if lottery_changed?(lottery, lottery_info)
+      ActiveRecord::Base.transaction do
+        lottery.lottery_info&.discard!
+        lottery.lottery_infos << lottery_info
+      end
     end
 
     def build_lottery_info(lottery_details)
@@ -46,7 +51,7 @@ module LotteryBots
       LotteryInfo.new(status:, opens_at:, closes_at:, ticket_limit:, price_per_ticket:)
     end
 
-    def lottery_changed?(lottery, lottery_info)
+    def lottery_will_change?(lottery, lottery_info)
       (lottery.status != lottery_info.status) ||
         (lottery.opens_at != lottery_info.opens_at) ||
         (lottery.closes_at != lottery_info.closes_at) ||
@@ -55,7 +60,7 @@ module LotteryBots
     end
 
     def parse_show_time(element)
-      Time.strptime(element.text.strip, DATE_TIME_FORMAT)
+      Time.strptime(element.text.strip, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
     end
 
     def parse_status(element)
@@ -77,9 +82,9 @@ module LotteryBots
       opens_at = string.delete_prefix('Opens ').gsub(' at ', ' ')
 
       begin
-        Time.strptime(opens_at, DATE_TIME_FORMAT)
+        Time.strptime(opens_at, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
       rescue ArgumentError
-        Time.zone.parse(opens_at)
+        Time.zone.parse(opens_at).in_time_zone(EASTERN_TIME_ZONE)
       end
     end
 
@@ -87,9 +92,9 @@ module LotteryBots
       closes_at = string.delete_prefix('Active/ Closes ').gsub(' at ', ' ')
 
       begin
-        Time.strptime(closes_at, DATE_TIME_FORMAT)
+        Time.strptime(closes_at, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
       rescue ArgumentError
-        Time.zone.parse(closes_at)
+        Time.zone.parse(closes_at).in_time_zone(EASTERN_TIME_ZONE)
       end
     end
 
