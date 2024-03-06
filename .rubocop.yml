@@ -165,6 +165,10 @@ Layout/ClassStructure:
 Layout/LineLength:
   Max: 160
 
+# Keep hashes tight to distinguish more easily from blocks.
+Layout/SpaceInsideHashLiteralBraces:
+  EnforcedStyle: no_space
+
 # Shadowing outer local variables with block parameters is often useful
 # to not reinvent a new name for the same thing, it highlights the relation
 # between the outer variable and the parameter. The cases where it's actually

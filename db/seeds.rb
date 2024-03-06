@@ -8,22 +8,28 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-[
-  [:aladdin, 'Aladdin', 'aladdin'],
-  [:book_of_mormon, 'The Book of Mormon', 'thebookofmormon-newyork'],
-  [:hadestown, 'Hadestown', 'hadestown-newyork'],
-  [:mj, 'MJ: The Musical', 'mj-ny'],
-  [:moulin_rouge, 'Moulin Rouge! The Musical', 'moulinrouge!themusical-newyork'],
-  [:six, 'Six: The Musical', 'six-ny'],
-  [:sweeney_todd, 'Sweeney Todd: The Demon Barber of Fleet Street', 'sweeney-todd-ny'],
-  [:lion_king, 'The Lion King', 'the-lion-king'],
-  [:spamalot, "Monty Python's Spamalot", 'montypythonsspamalot-newyork-2023Aug'],
-  [:wicked, 'Wicked', 'wicked']
-].each do |code, name, path|
-  Show.create_with(name:, path:).find_or_create_by!(code:)
-end
+Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this in seeds.rb.
+  [
+    {code: :aladdin, name: 'Aladdin', path: 'aladdin'},
+    {code: :book_of_mormon, name: 'The Book of Mormon', path: 'thebookofmormon-newyork'},
+    {code: :hadestown, name: 'Hadestown', path: 'hadestown-newyork'},
+    {code: :mj, name: 'MJ: The Musical', path: 'mj-ny'},
+    {code: :moulin_rouge, name: 'Moulin Rouge! The Musical', path: 'moulinrouge!themusical-newyork'},
+    {code: :six, name: 'Six: The Musical', path: 'six-ny'},
+    {code: :sweeney_todd, name: 'Sweeney Todd: The Demon Barber of Fleet Street', path: 'sweeney-todd-ny'},
+    {code: :lion_king, name: 'The Lion King', path: 'the-lion-king'},
+    {code: :spamalot, name: "Monty Python's Spamalot", path: 'montypythonsspamalot-newyork-2023Aug'},
+    {code: :wicked, name: 'Wicked', path: 'wicked'}
+  ]
+)
 
 if Rails.env.development?
-  User.create_with(first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
-                   password: '1111', confirmed_at: Time.current).find_or_create_by!(email: 'markpan@live.com')
+  user = User.create_with(first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
+                          password: '1111', confirmed_at: Time.current).find_or_create_by!(email: 'markpan@live.com')
+
+  ShowSelection.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this in seeds.rb.
+    Show.pluck(:id).map do |show_id|
+      {show_id:, user_id: user.id}
+    end
+  )
 end

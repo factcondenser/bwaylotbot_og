@@ -1,6 +1,8 @@
 # README
 
 ## TODO:
+- [ ] Use Resque to perform jobs in background processes while waiting for PyCall to be made thread-safe so that Sidekiq can be used instead.
+- [ ] Support Lucky Seat lotteries
 - [ ] Audit authorization logic for all endpoints.
 - [ ] Add specs for signup/signin, confirmation, models, services, jobs
 - [ ] Rearrange home page UI (maybe redirect to ShowSelectionsController#index isntead of current user page).
@@ -10,3 +12,13 @@
 - [ ] Notify user (via email - or push one day) about lotteries they were entered into that day.
 - [ ] Don't require dob on sign up(?) - might need to keep if Lucky Seat also requires this.
 - [ ] Only require zip code if no Lucky Seat account(?)
+
+## Usage
+#### Track lotteries
+```zsh
+$ TrackLotteriesSchedulerJob.perform_now
+```
+#### Enter lotteries
+```zsh
+$ EnterLotteriesSchedulerJob.perform_now
+```

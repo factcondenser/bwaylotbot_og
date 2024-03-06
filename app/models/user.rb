@@ -1,6 +1,5 @@
 class User < ApplicationRecord
   ADMIN_EMAILS = %w[
-    markpan@hey.com
     markpan@live.com
   ].freeze
   CONFIRM_PERIOD = 2.days
@@ -16,7 +15,7 @@ class User < ApplicationRecord
   validates :confirm_token, uniqueness: true, allow_blank: true
   validates :email, uniqueness: true, format: VALID_EMAIL_REGEX
   validates :first_name, :last_name, :date_of_birth, presence: true
-  validates :zip_code, length: { minimum: 5, maximum: 6 }
+  validates :zip_code, length: {minimum: 5, maximum: 6}
 
   def admin?
     ADMIN_EMAILS.include?(email)

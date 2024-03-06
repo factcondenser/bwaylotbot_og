@@ -10,13 +10,14 @@ module LotteryBots
 
     TIMEOUT_IN_SECONDS = 30
 
-    def initialize(show:)
+    def initialize(show:, user: nil)
       @show = show
+      @user = user
     end
 
     private
 
-    attr_reader :show
+    attr_reader :show, :user
 
     def driver
       @driver ||= uc.Chrome.new

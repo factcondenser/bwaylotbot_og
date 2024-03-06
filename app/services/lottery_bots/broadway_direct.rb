@@ -1,5 +1,5 @@
 module LotteryBots
-  class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength
+  class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength # It's easier to read this if it's not split up.
     BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
     DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
     EASTERN_TIME_ZONE = 'America/New_York'.freeze
@@ -13,10 +13,12 @@ module LotteryBots
       driver.quit
     end
 
-    def enter_lotteries(user:)
+    def enter_lotteries
+      raise LotteryBotMissingUserError unless user
+
       driver.get("#{BASE_URL}/show/#{show.path}")
 
-      lottery_rows.map { |lottery_row| enter_lottery(lottery_row, user) }
+      lottery_rows.map { |lottery_row| enter_lottery(lottery_row) }
     ensure
       driver.quit
     end
@@ -31,9 +33,7 @@ module LotteryBots
 
     def track_lottery(lottery_row)
       lottery_details = lottery_row.find_elements(By.TAG_NAME, 'td')
-      show_time = parse_show_time(lottery_details[0])
-
-      lottery = Lottery.create_or_find_by!(show:, show_time:)
+      lottery = materialize_lottery(lottery_details)
       lottery_info = build_lottery_info(lottery_details)
       return unless lottery_will_change?(lottery, lottery_info)
 
@@ -43,10 +43,15 @@ module LotteryBots
       end
     end
 
+    def materialize_lottery(lottery_details)
+      show_time = parse_show_time(lottery_details)
+      Lottery.create_or_find_by!(show:, show_time:)
+    end
+
     def build_lottery_info(lottery_details)
-      status, opens_at, closes_at = parse_status(lottery_details[1])
-      ticket_limit = parse_ticket_limit(lottery_details[2])
-      price_per_ticket = parse_price_per_ticket(lottery_details[3])
+      status, opens_at, closes_at = parse_status(lottery_details)
+      ticket_limit = parse_ticket_limit(lottery_details)
+      price_per_ticket = parse_price_per_ticket(lottery_details)
 
       LotteryInfo.new(status:, opens_at:, closes_at:, ticket_limit:, price_per_ticket:)
     end
@@ -59,12 +64,13 @@ module LotteryBots
         (lottery.price_per_ticket != lottery_info.price_per_ticket)
     end
 
-    def parse_show_time(element)
-      Time.strptime(element.text.strip, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
+    def parse_show_time(lottery_details)
+      show_time_text = lottery_details[0].text.strip
+      Time.strptime(show_time_text, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
     end
 
-    def parse_status(element)
-      status_text = element.text.strip
+    def parse_status(lottery_details)
+      status_text = lottery_details[1].text.strip
 
       case status_text
       when /\AOpens/
@@ -98,44 +104,46 @@ module LotteryBots
       end
     end
 
-    def parse_ticket_limit(element)
-      element.text.strip.to_i
+    def parse_ticket_limit(lottery_details)
+      lottery_details[2].text.strip.to_i
     end
 
-    def parse_price_per_ticket(element)
-      element.text.strip.to_money
+    def parse_price_per_ticket(lottery_details)
+      lottery_details[3].text.strip.to_money
     end
 
-    def enter_lottery(lottery_row, user)
+    def enter_lottery(lottery_row)
+      entry_link = lottery_row.find_element(By.CLASS_NAME, 'enter-lottery-link')
+      return unless entry_link
+
       lottery_details = lottery_row.find_elements(By.TAG_NAME, 'td')
-      show_time = parse_show_time(lottery_details[0])
+      lottery = materialize_lottery(lottery_details)
+      return if LotteryEntry.exists?(lottery:, user:)
 
-      lottery = Lottery.create_or_find_by!(show:, show_time:)
-      return unless lottery.open?
+      entry_link.click
 
-      link = lottery_row.find_element(By.CLASS_NAME, 'enter-lottery-link')
-      link.click
+      ticket_limit = parse_ticket_limit(lottery_details)
+      fill_and_submit_entry_form(ticket_limit)
+      LotteryEntry.create!(lottery:, user:)
+    end
 
+    def fill_and_submit_entry_form(ticket_limit)
       switch_to_entry_iframe
-      fill_in_entry_inputs(user)
-      fill_in_entry_selects(lottery, user)
+      fill_in_entry_inputs
+      fill_in_entry_selects(ticket_limit)
       submit_entry_form
     end
 
     def switch_to_entry_iframe
-      wait.until(expected.presence_of_element_located([By.TAG_NAME, 'iframe']))
+      iframe = wait.until(expected.presence_of_element_located([By.CLASS_NAME, 'fancybox-iframe']))
 
-      iframes = driver.find_elements(By.TAG_NAME, 'iframe')
-      iframe = iframes.find { |ifr| ifr.get_attribute('src').match?(/enter-lottery/) }
       driver.switch_to.frame(iframe)
     end
 
-    def fill_in_entry_inputs(user)
+    def fill_in_entry_inputs # rubocop:disable Metrics/AbcSize # It's easier to read this if it's not split up.
       wait.until(expected.presence_of_element_located([By.ID, 'dlslot_name_first']))
 
-      driver.maximize_window # ensure agree checkbox is visible in iframe
-      inputs = driver.find_elements(By.TAG_NAME, 'input')
-                     .index_by { |element| element.get_attribute(By.ID) }
+      inputs = find_entry_inputs
       inputs['dlslot_name_first'].send_keys(user.first_name)
       inputs['dlslot_name_last'].send_keys(user.last_name)
       inputs['dlslot_email'].send_keys(user.email)
@@ -143,27 +151,34 @@ module LotteryBots
       inputs['dlslot_dob_day'].send_keys(user.dob_day)
       inputs['dlslot_dob_year'].send_keys(user.dob_year)
       inputs['dlslot_zip'].send_keys(user.zip_code)
-      inputs['dlslot_agree'] # TODO: click this somehow # maybe driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-
-      debugger
-      # element = driver.find_element(By.ID, 'dlslot_agree')
-      # driver.switch_to.active_element
-      # element.click
+      ensure_agree_input_is_clickable
+      inputs['dlslot_agree'].click
     end
 
-    def fill_in_entry_selects(lottery, user)
+    def find_entry_inputs
+      driver.find_elements(By.TAG_NAME, 'input').index_by { |element| element.get_attribute(By.ID) }
+    end
+
+    def ensure_agree_input_is_clickable
+      driver.maximize_window
+      driver.execute_script("document.getElementById('dlslot_agree').style.zIndex = 1000")
+    end
+
+    def fill_in_entry_selects(ticket_limit)
       wait.until(expected.presence_of_element_located([By.ID, 'dlslot_ticket_qty']))
 
-      selects = driver.find_elements(By.TAG_NAME, 'select').index_by { |element| element.get_attribute(By.ID) }
-      debugger
-      Select.new(selects['dlslot_ticket_qty']).select_by_visible_text(lottery.ticket_limit)
+      selects = find_entry_selects
+      Select.new(selects['dlslot_ticket_qty']).select_by_visible_text(ticket_limit)
       Select.new(selects['dlslot_country']).select_by_visible_text(user.zip_code.length == 5 ? 'USA' : 'CANADA')
-      debugger
-      'done'
+    end
+
+    def find_entry_selects
+      driver.find_elements(By.TAG_NAME, 'select').index_by { |element| element.get_attribute(By.ID) }
     end
 
     def submit_entry_form
-
+      submit_button = driver.find_element(By.CSS_SELECTOR, "input[type='submit']")
+      submit_button.click
     end
   end
 end

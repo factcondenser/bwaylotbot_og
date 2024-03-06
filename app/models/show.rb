@@ -1,6 +1,4 @@
 class Show < ApplicationRecord
-  class CodeError < StandardError; end
-
   has_many :lotteries, dependent: :destroy
   has_many :show_selections, dependent: :destroy
   has_many :users, through: :show_selections
@@ -13,7 +11,7 @@ class Show < ApplicationRecord
 
   class << self
     Show.pluck(:code).each do |code|
-      raise CodeError, "Defining `Show.#{code}` would override existing class method." if Show.respond_to?(code)
+      raise ShowCodeError, "Defining `Show.#{code}` would override existing class method." if Show.respond_to?(code)
 
       define_method(code) do
         find_by(code:)

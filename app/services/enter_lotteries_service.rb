@@ -5,7 +5,7 @@ class EnterLotteriesService
   end
 
   def call
-    LotteryBot.for(show:).enter_lotteries(user:)
+    LotteryBot.for(show:, user:).enter_lotteries
   end
 
   private

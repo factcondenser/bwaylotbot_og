@@ -1,0 +1,1 @@
+class LotteryBotMissingUserError < StandardError; end
