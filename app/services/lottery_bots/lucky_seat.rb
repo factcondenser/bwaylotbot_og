@@ -6,7 +6,7 @@ module LotteryBots
     def track_lotteries
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
-      # debugger
+      debugger
     ensure
       driver.quit
     end
@@ -14,9 +14,13 @@ module LotteryBots
     def enter_lotteries(user:)
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
-      # debugger
+      debugger
     ensure
       driver.quit
+    end
+
+    def admin_user
+      @admin_user ||= User.admin.sample
     end
   end
 end

@@ -79,15 +79,3 @@ group :development do
   gem 'rubocop-rails', '~> 2.23.1'
   gem 'rubocop-rspec', '~> 2.26.1'
 end
-
-# Broadway Direct
-# https://lottery.broadwaydirect.com/
-
-# Lucky Seat
-# For The Book of Mormon, Hadestown, Moulin Rouge! The Muscial, and Spamalot:
-# name must match photo ID
-# 1) Create a Lucky Seat account at https://www.luckyseat.com/account/signup. NOTE: If you plan to claim your tickets in person,
-#    ensure the name on your account matches the name of the photo ID you will show when claiming your tickets.
-# 2) Sign in to your Lucky Seat account at least once.
-# 3) Provide your Lucky Seat email and password. These won't be stored by Broadway Lottery Bot and will only be used
-#    to access your Lucky Seat account to enter lotteries on your behalf.

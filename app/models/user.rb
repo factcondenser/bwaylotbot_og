@@ -17,6 +17,8 @@ class User < ApplicationRecord
   validates :first_name, :last_name, :date_of_birth, presence: true
   validates :zip_code, length: {minimum: 5, maximum: 6}
 
+  scope :admin, -> { where(email: ADMIN_EMAILS) }
+
   def admin?
     ADMIN_EMAILS.include?(email)
   end

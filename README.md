@@ -27,6 +27,15 @@ $ TrackLotteriesSchedulerJob.perform_now
 ```zsh
 $ EnterLotteriesSchedulerJob.perform_now
 ```
+
+> [!NOTE]
+> **Special instructions for Lucky Seat lotteries**
+> For The Book of Mormon, Hadestown, Moulin Rouge!, and Spamalot:
+> 1) Create a Lucky Seat account at https://www.luckyseat.com/account/signup. NOTE: If you plan to claim your tickets in person,
+>    ensure the name on your account matches the name of the photo ID you will show when claiming your tickets.
+> 2) Sign in to your Lucky Seat account at least once.
+> 3) Provide your Lucky Seat email and password. These will only be used to enter Lucky Seat lotteries on your behalf.
+
 ## TODO:
 ### Production deployment
 - [ ] Use [Resque](http://tutorials.jumpstartlab.com/topics/performance/background_jobs.html) to perform jobs in background processes while waiting for PyCall to be made thread-safe (https://github.com/mrkn/pycall.rb/issues/96) so that Sidekiq can be used instead.

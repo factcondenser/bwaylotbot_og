@@ -25,7 +25,11 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
 
 if Rails.env.development?
   user = User.create_with(first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
-                          password: '1111', confirmed_at: Time.current).find_or_create_by!(email: 'markpan@live.com')
+                          password: ENV['ADMIN_PASSWORD'], confirmed_at: Time.current)
+             .find_or_create_by!(email: ENV['ADMIN_EMAIL'])
+
+  LuckySeatAccount.create_with(email: ENV['LUCKY_SEAT_EMAIL'], password: ENV['LUCKY_SEAT_PASSWORD'])
+                  .find_or_create_by!(user_id: user.id)
 
   ShowSelection.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this in seeds.rb.
     Show.pluck(:id).map do |show_id|
