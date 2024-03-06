@@ -66,7 +66,7 @@ module LotteryBots
 
     def parse_show_time(lottery_details)
       show_time_text = lottery_details[0].text.strip
-      Time.strptime(show_time_text, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
+      Time.use_zone(EASTERN_TIME_ZONE) { Time.strptime(show_time_text, DATE_TIME_FORMAT) }
     end
 
     def parse_status(lottery_details)
@@ -88,9 +88,9 @@ module LotteryBots
       opens_at = string.delete_prefix('Opens ').gsub(' at ', ' ')
 
       begin
-        Time.strptime(opens_at, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
+        Time.use_zone(EASTERN_TIME_ZONE) { Time.strptime(opens_at, DATE_TIME_FORMAT) }
       rescue ArgumentError
-        Time.zone.parse(opens_at).in_time_zone(EASTERN_TIME_ZONE)
+        Time.use_zone(EASTERN_TIME_ZONE) { Time.parse(opens_at) }
       end
     end
 
@@ -98,9 +98,9 @@ module LotteryBots
       closes_at = string.delete_prefix('Active/ Closes ').gsub(' at ', ' ')
 
       begin
-        Time.strptime(closes_at, DATE_TIME_FORMAT).in_time_zone(EASTERN_TIME_ZONE)
+        Time.use_zone(EASTERN_TIME_ZONE) { Time.strptime(closes_at, DATE_TIME_FORMAT) }
       rescue ArgumentError
-        Time.zone.parse(closes_at).in_time_zone(EASTERN_TIME_ZONE)
+        Time.use_zone(EASTERN_TIME_ZONE) { Time.parse(closes_at) }
       end
     end
 
