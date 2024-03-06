@@ -54,6 +54,7 @@ $ EnterLotteriesSchedulerJob.perform_now
 - [ ] Don't require dob on sign up(?) - might need to keep if Lucky Seat also requires this.
 - [ ] Only require zip code if no Lucky Seat account(?)
 ### Code quality
+- [ ] Use `has_secure_token :confirm_token` instead of rolling my own token.
 - [ ] Audit authorization logic for all endpoints.
 - [ ] Add specs for signup/signin, confirmation, models, services, and jobs.
 

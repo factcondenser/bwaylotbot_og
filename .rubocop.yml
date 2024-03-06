@@ -67,6 +67,13 @@ Layout/ClassStructure:
       - has_many
     has_one:
       - has_one
+    # ENCRYPTED ATTRIBUTE MACROS
+    encrypts:
+      - encrypts
+    has_secure_password:
+      - has_secure_password
+    has_secure_token:
+      - has_secure_token
     # VALIDATIONS
     validates:
       - validates
@@ -123,6 +130,10 @@ Layout/ClassStructure:
     - has_and_belongs_to_many
     - has_many
     - has_one
+    # ENCRYPTED ATTRIBUTE MACROS
+    - encrypts
+    - has_secure_password
+    - has_secure_token
     # VALIDATIONS
     - validates
     - validate

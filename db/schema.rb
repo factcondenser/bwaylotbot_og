@@ -48,7 +48,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_02_23_012840) do
   create_table "lucky_seat_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "user_id", null: false
     t.string "email", null: false
-    t.string "password_digest", null: false
+    t.string "password", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_lucky_seat_accounts_on_email", unique: true

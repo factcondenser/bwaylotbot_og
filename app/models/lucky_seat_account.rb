@@ -1,7 +1,7 @@
 class LuckySeatAccount < ApplicationRecord
-  has_secure_password
-
   belongs_to :user
+
+  encrypts :password
 
   validates :email, uniqueness: true, format: VALID_EMAIL_REGEX
   validates :user, uniqueness: true

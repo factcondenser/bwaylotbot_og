@@ -4,13 +4,13 @@ class User < ApplicationRecord
   ].freeze
   CONFIRM_PERIOD = 2.days
 
-  has_secure_password
-
   has_many :lottery_entries, dependent: :destroy
   has_many :lotteries, through: :lottery_entries
   has_many :show_selections, dependent: :destroy
   has_many :shows, through: :show_selections
   has_one :lucky_seat_account, dependent: :destroy
+
+  has_secure_password
 
   validates :confirm_token, uniqueness: true, allow_blank: true
   validates :email, uniqueness: true, format: VALID_EMAIL_REGEX
