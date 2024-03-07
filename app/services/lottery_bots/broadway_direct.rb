@@ -113,7 +113,7 @@ module LotteryBots
     end
 
     def enter_lottery(lottery_row)
-      entry_link = lottery_row.find_element(By.CLASS_NAME, 'enter-lottery-link')
+      entry_link = lottery_row.find_elements(By.CLASS_NAME, 'enter-lottery-link').first
       return unless entry_link
 
       lottery_details = lottery_row.find_elements(By.TAG_NAME, 'td')
@@ -168,7 +168,7 @@ module LotteryBots
       wait.until(expected.presence_of_element_located([By.ID, 'dlslot_ticket_qty']))
 
       selects = find_entry_selects
-      Select.new(selects['dlslot_ticket_qty']).select_by_visible_text(ticket_limit)
+      Select.new(selects['dlslot_ticket_qty']).select_by_visible_text(ticket_limit.to_s)
       Select.new(selects['dlslot_country']).select_by_visible_text(user.zip_code.length == 5 ? 'USA' : 'CANADA')
     end
 
