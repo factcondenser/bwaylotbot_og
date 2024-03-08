@@ -19,8 +19,21 @@ class Lottery < ApplicationRecord
   scope :upcoming, -> { upcoming_as_of(Time.current) }
   scope :upcoming_as_of, ->(time) { joins(:lottery_infos).merge(LotteryInfo.kept.upcoming_as_of(time)) }
 
+  delegate :code, :name, to: :show, prefix: true
   delegate :status, :closes_at, :opens_at, :price_per_ticket, :ticket_limit,
            to: :lottery_info, allow_nil: true
+
+  def info
+    {
+      show_name:,
+      show_time: pretty_time(show_time),
+      status:,
+      closes_at: pretty_time(closes_at),
+      opens_at: pretty_time(opens_at),
+      price_per_ticket: price_per_ticket.format,
+      ticket_limit:
+    }.compact
+  end
 
   def closed?
     lottery_infos.kept.closed_as_of(Time.current).exists?
@@ -34,7 +47,15 @@ class Lottery < ApplicationRecord
     lottery_infos.kept.upcoming_as_of(Time.current).exists?
   end
 
+  private
+
   def lottery_info
     lottery_infos.kept.first
+  end
+
+  def pretty_time(time)
+    return unless time
+
+    time.in_time_zone(Constants::EASTERN_TIME_ZONE).strftime('%a %b %e %Y at %l:%M %P ET').squish
   end
 end

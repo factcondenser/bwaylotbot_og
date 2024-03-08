@@ -2,7 +2,6 @@ module LotteryBots
   class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength # It's easier to read this if it's not split up.
     BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
     DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
-    EASTERN_TIME_ZONE = 'America/New_York'.freeze
     SUPPORTED_SHOWS = %w[aladdin mj six sweeney_todd lion_king wicked].freeze
 
     def track_lotteries
@@ -14,7 +13,7 @@ module LotteryBots
     end
 
     def enter_lotteries
-      raise LotteryBotMissingUserError unless user
+      raise MissingUserError unless user
 
       driver.get("#{BASE_URL}/show/#{show.path}")
 
@@ -26,7 +25,7 @@ module LotteryBots
     private
 
     def lottery_rows
-      wait.until(expected.presence_of_element_located([By.CLASS_NAME, 'lotteries-row']))
+      wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'lotteries-row']))
 
       driver.find_elements(By.CLASS_NAME, 'lotteries-row')
     end
@@ -66,7 +65,7 @@ module LotteryBots
 
     def parse_show_time(lottery_details)
       show_time_text = lottery_details[0].text.strip
-      Time.use_zone(EASTERN_TIME_ZONE) { Time.strptime(show_time_text, DATE_TIME_FORMAT) }
+      Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.strptime(show_time_text, DATE_TIME_FORMAT) }
     end
 
     def parse_status(lottery_details)
@@ -88,9 +87,9 @@ module LotteryBots
       opens_at = string.delete_prefix('Opens ').gsub(' at ', ' ')
 
       begin
-        Time.use_zone(EASTERN_TIME_ZONE) { Time.strptime(opens_at, DATE_TIME_FORMAT) }
+        Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.strptime(opens_at, DATE_TIME_FORMAT) }
       rescue ArgumentError
-        Time.use_zone(EASTERN_TIME_ZONE) { Time.parse(opens_at) }
+        Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.parse(opens_at) }
       end
     end
 
@@ -98,9 +97,9 @@ module LotteryBots
       closes_at = string.delete_prefix('Active/ Closes ').gsub(' at ', ' ')
 
       begin
-        Time.use_zone(EASTERN_TIME_ZONE) { Time.strptime(closes_at, DATE_TIME_FORMAT) }
+        Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.strptime(closes_at, DATE_TIME_FORMAT) }
       rescue ArgumentError
-        Time.use_zone(EASTERN_TIME_ZONE) { Time.parse(closes_at) }
+        Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.parse(closes_at) }
       end
     end
 
@@ -113,7 +112,7 @@ module LotteryBots
     end
 
     def enter_lottery(lottery_row)
-      entry_link = lottery_row.find_elements(By.CLASS_NAME, 'enter-lottery-link').first
+      entry_link = find_entry_link(lottery_row)
       return unless entry_link
 
       lottery_details = lottery_row.find_elements(By.TAG_NAME, 'td')
@@ -124,24 +123,33 @@ module LotteryBots
 
       ticket_limit = parse_ticket_limit(lottery_details)
       fill_and_submit_entry_form(ticket_limit)
+
       LotteryEntry.create!(lottery:, user:)
     end
 
+    def find_entry_link(lottery_row)
+      lottery_row.find_element(By.CLASS_NAME, 'enter-lottery-link')
+    rescue StandardError => e
+      raise e unless e.message.include?('NoSuchElementException')
+
+      nil
+    end
+
     def fill_and_submit_entry_form(ticket_limit)
-      switch_to_entry_iframe
+      driver.switch_to.frame(entry_iframe)
+
       fill_in_entry_inputs
       fill_in_entry_selects(ticket_limit)
       submit_entry_form
+      verify_entry_success
     end
 
-    def switch_to_entry_iframe
-      iframe = wait.until(expected.presence_of_element_located([By.CLASS_NAME, 'fancybox-iframe']))
-
-      driver.switch_to.frame(iframe)
+    def entry_iframe
+      @entry_iframe |= wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'fancybox-iframe']))
     end
 
     def fill_in_entry_inputs # rubocop:disable Metrics/AbcSize # It's easier to read this if it's not split up.
-      wait.until(expected.presence_of_element_located([By.ID, 'dlslot_name_first']))
+      wait_for(expected.presence_of_element_located([By.ID, 'dlslot_name_first']))
 
       inputs = find_entry_inputs
       inputs['dlslot_name_first'].send_keys(user.first_name)
@@ -152,7 +160,7 @@ module LotteryBots
       inputs['dlslot_dob_year'].send_keys(user.dob_year)
       inputs['dlslot_zip'].send_keys(user.zip_code)
       ensure_agree_input_is_clickable
-      inputs['dlslot_agree'].click
+      tries(3) { inputs['dlslot_agree'].click }
     end
 
     def find_entry_inputs
@@ -165,7 +173,7 @@ module LotteryBots
     end
 
     def fill_in_entry_selects(ticket_limit)
-      wait.until(expected.presence_of_element_located([By.ID, 'dlslot_ticket_qty']))
+      wait_for(expected.presence_of_element_located([By.ID, 'dlslot_ticket_qty']))
 
       selects = find_entry_selects
       Select.new(selects['dlslot_ticket_qty']).select_by_visible_text(ticket_limit.to_s)
@@ -177,8 +185,29 @@ module LotteryBots
     end
 
     def submit_entry_form
+      click_recaptcha_if_present
       submit_button = driver.find_element(By.CSS_SELECTOR, "input[type='submit']")
       submit_button.click
+    end
+
+    def click_recaptcha_if_present
+      return unless recaptcha_iframe
+
+      driver.switch_to.frame(recaptcha_iframe)
+
+      checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
+      debugger
+      checkbox.click
+
+      driver.switch_to(entry_iframe) # TODO: verify that entry_iframe is still discoverable even though we've gone one level deeper.
+    end
+
+    def recaptcha_iframe
+      @recaptcha_iframe ||= pause_for(expected.presence_of_element_located([By.CSS_SELECTOR, "iframe[title='reCAPTCHA']"]))
+    end
+
+    def verify_entry_success
+      wait_for(expected.presence_of_element_located([By.XPATH, "// h3[contains(text(), 'Your lottery entry has been received!')]"]))
     end
   end
 end
