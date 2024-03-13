@@ -29,6 +29,8 @@ $ EnterLotteriesSchedulerJob.perform_now
 ```
 
 > [!NOTE]
+> **Must validate first lottery registration for Broadway Direct**
+> 1) Enter a Broadway Direct lottery one time on your own and click on the validation link in the email they send you.
 > **Special instructions for Lucky Seat lotteries**
 > For The Book of Mormon, Hadestown, Moulin Rouge!, and Spamalot:
 > 1) Create a Lucky Seat account at https://www.luckyseat.com/account/signup. NOTE: If you plan to claim your tickets in person,

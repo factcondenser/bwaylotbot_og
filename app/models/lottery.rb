@@ -18,10 +18,31 @@ class Lottery < ApplicationRecord
   scope :open_as_of, ->(time) { joins(:lottery_infos).merge(LotteryInfo.kept.open_as_of(time)) }
   scope :upcoming, -> { upcoming_as_of(Time.current) }
   scope :upcoming_as_of, ->(time) { joins(:lottery_infos).merge(LotteryInfo.kept.upcoming_as_of(time)) }
+  scope :broadway_direct, -> { joins(:show).merge(Show.broadway_direct) }
+  scope :lucky_seat, -> { joins(:show).merge(Show.lucky_seat) }
 
   delegate :code, :name, to: :show, prefix: true
   delegate :status, :closes_at, :opens_at, :price_per_ticket, :ticket_limit,
            to: :lottery_info, allow_nil: true
+
+  class << self
+    Show.pluck(:code).each do |code|
+      raise ShowCodeError, "Defining `Lottery.#{code}` would override existing class method." if Lottery.respond_to?(code)
+
+      define_method(code) do
+        joins(:show).where(show: {code:})
+      end
+    end
+  end
+
+  def track!(lottery_info:)
+    return unless will_be_changed_by?(lottery_info:)
+
+    ActiveRecord::Base.transaction do
+      self.lottery_info&.discard!
+      self.lottery_infos << lottery_info
+    end
+  end
 
   def info
     {
@@ -33,6 +54,10 @@ class Lottery < ApplicationRecord
       price_per_ticket: price_per_ticket.format,
       ticket_limit:
     }.compact
+  end
+
+  def lottery_info
+    lottery_infos.kept.first
   end
 
   def closed?
@@ -49,8 +74,12 @@ class Lottery < ApplicationRecord
 
   private
 
-  def lottery_info
-    lottery_infos.kept.first
+  def will_be_changed_by?(lottery_info:)
+    (status != lottery_info.status) ||
+      (opens_at != lottery_info.opens_at) ||
+      (closes_at != lottery_info.closes_at) ||
+      (ticket_limit != lottery_info.ticket_limit) ||
+      (price_per_ticket != lottery_info.price_per_ticket)
   end
 
   def pretty_time(time)

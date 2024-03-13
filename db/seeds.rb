@@ -24,16 +24,27 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
 )
 
 if Rails.env.development?
-  user = User.create_with(first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
-                          password: ENV['ADMIN_PASSWORD'], confirmed_at: Time.current)
-             .find_or_create_by!(email: ENV['ADMIN_EMAIL'])
-
-  LuckySeatAccount.create_with(email: ENV['LUCKY_SEAT_EMAIL'], password: ENV['LUCKY_SEAT_PASSWORD'])
-                  .find_or_create_by!(user_id: user.id)
+  [
+    {first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
+      email: ENV['ADMIN_EMAIL'], password: ENV['ADMIN_PASSWORD'], confirmed_at: Time.current},
+    {first_name: 'Tianyuan', last_name: 'Cui', date_of_birth: 'December 16, 1993', zip_code: '10001',
+      email: 'annycuisz@gmail.com', password: 'password', confirmed_at: Time.current},
+    {first_name: 'Evan', last_name: 'Copestick', date_of_birth: 'April 20, 2001', zip_code: '10022',
+      email: 'evan.copestick@gmail.com', password: 'password', confirmed_at: Time.current},
+    {first_name: 'Megan', last_name: 'Vogelgesang', date_of_birth: 'April 29, 2000', zip_code: '10022',
+      email: 'vogelgesangmeg@gmail.com', password: 'password', confirmed_at: Time.current},
+    # {first_name: 'Sujin', last_name: 'Kim', date_of_birth: 'October 1, 1995', zip_code: '10001',
+    #   email: 'PENDING', password: 'password', confirmed_at: Time.current},
+  ].each do |attrs|
+    User.create_with(attrs.except(:email)).find_or_create_by!(email: attrs[:email])
+  end
 
   ShowSelection.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this in seeds.rb.
-    Show.pluck(:id).map do |show_id|
-      {show_id:, user_id: user.id}
-    end
+    Show.broadway_direct.pluck(:id).flat_map { |show_id| User.pluck(:id).map { |user_id| {show_id:, user_id:} } }
   )
+
+  admin_user = User.find_by(email: ENV['ADMIN_EMAIL'])
+
+  LuckySeatAccount.create_with(email: ENV['LUCKY_SEAT_EMAIL'], password: ENV['LUCKY_SEAT_PASSWORD'])
+                  .find_or_create_by!(user_id: admin_user)
 end

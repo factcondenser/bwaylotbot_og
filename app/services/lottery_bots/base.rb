@@ -9,7 +9,7 @@ module LotteryBots
     pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
 
     PAUSE_TIMEOUT_IN_SECONDS = 3
-    WAIT_TIMEOUT_IN_SECONDS = 20
+    WAIT_TIMEOUT_IN_SECONDS = 15
 
     def initialize(show:, user: nil)
       @show = show
@@ -22,6 +22,14 @@ module LotteryBots
 
     def driver
       @driver ||= uc.Chrome.new
+    end
+
+    def uc
+      PyCall.import_module('undetected_chromedriver')
+    end
+
+    def recaptcha_iframe
+      pause_for(expected.frame_to_be_available_and_switch_to_it([By.CSS_SELECTOR, "iframe[title='reCAPTCHA']"]))
     end
 
     def tries(num)
@@ -56,10 +64,6 @@ module LotteryBots
 
     def expected
       @expected ||= PyCall.import_module('selenium.webdriver.support.expected_conditions')
-    end
-
-    def uc
-      PyCall.import_module('undetected_chromedriver')
     end
   end
 end
