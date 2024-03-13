@@ -36,7 +36,7 @@ module LotteryBots
       num.times do |i|
         yield
       rescue StandardError => e
-        raise e if i == num
+        raise e if i == (num - 1)
 
         sleep 1
       end

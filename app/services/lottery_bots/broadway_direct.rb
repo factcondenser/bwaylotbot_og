@@ -126,6 +126,7 @@ module LotteryBots
 
     def fill_and_submit_entry_form!(ticket_limit)
       switch_to_entry_iframe
+      driver.maximize_window
       click_recaptcha_if_present
       # raise RecaptchaDetectedError if recaptcha_iframe
 
@@ -147,7 +148,7 @@ module LotteryBots
       checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
 
       driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
-      driver.execute_script("for(let el of els) { el.style.zIndex = 1000; }")
+      driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
 
       tries(3) { checkbox.click }
       debugger # TODO: solve the reCAPTCHA
@@ -165,17 +166,12 @@ module LotteryBots
       inputs['dlslot_dob_day'].send_keys(user.dob_day)
       inputs['dlslot_dob_year'].send_keys(user.dob_year)
       inputs['dlslot_zip'].send_keys(user.zip_code)
-      ensure_agree_input_is_clickable
+      driver.execute_script("document.getElementById('dlslot_agree').style.zIndex = 1000")
       tries(3) { inputs['dlslot_agree'].click }
     end
 
     def find_entry_inputs
       driver.find_elements(By.TAG_NAME, 'input').index_by { |element| element.get_attribute(By.ID) }
-    end
-
-    def ensure_agree_input_is_clickable
-      driver.maximize_window
-      driver.execute_script("document.getElementById('dlslot_agree').style.zIndex = 1000")
     end
 
     def fill_in_entry_selects(ticket_limit)
@@ -198,9 +194,10 @@ module LotteryBots
     def verify_entry_success
       wait_for(expected.presence_of_element_located([By.XPATH, "// h3[contains(text(), 'Your lottery entry has been received!')]"]))
     rescue StandardError => e
+      # TODO: figure out how to make this work (case where user has not yet verified email with Broadway Direct)
       raise e unless e.message.include?('TimeoutException')
 
-      wait_for(expected.presence_of_element_located([By.XPATH, "// h2[contains(text(), 'You\'re almost done!')]"]))
+      wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "You\'re almost done!")]']))
     end
   end
 end
