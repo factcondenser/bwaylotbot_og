@@ -8,7 +8,7 @@ module LotteryBots
     pyfrom 'selenium.webdriver.support.ui', import: :Select
     pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
 
-    PAUSE_TIMEOUT_IN_SECONDS = 3
+    PAUSE_TIMEOUT_IN_SECONDS = 1
     WAIT_TIMEOUT_IN_SECONDS = 15
 
     def initialize(show:, user: nil)
@@ -35,6 +35,7 @@ module LotteryBots
     def tries(num)
       num.times do |i|
         yield
+        break
       rescue StandardError => e
         raise e if i == (num - 1)
 

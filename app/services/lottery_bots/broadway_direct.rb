@@ -106,7 +106,7 @@ module LotteryBots
       lottery = materialize_lottery(lottery_details)
       return if LotteryEntry.exists?(lottery:, user:)
 
-      entry_link.click
+      tries(3) { entry_link.click }
 
       ticket_limit = parse_ticket_limit(lottery_details)
       fill_and_submit_entry_form!(ticket_limit)
@@ -136,6 +136,7 @@ module LotteryBots
       verify_entry_success
 
       driver.switch_to.parent_frame
+      close_entry_form_link.click
     end
 
     def switch_to_entry_iframe
@@ -198,6 +199,10 @@ module LotteryBots
       raise e unless e.message.include?('TimeoutException')
 
       wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "You\'re almost done!")]']))
+    end
+
+    def close_entry_form_link
+      driver.find_element(By.CLASS_NAME, 'fancybox-close')
     end
   end
 end
