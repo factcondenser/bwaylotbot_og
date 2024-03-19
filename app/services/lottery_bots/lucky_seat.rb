@@ -6,10 +6,9 @@ module LotteryBots
     SUPPORTED_SHOWS = %w[book_of_mormon hadestown moulin_rouge spamalot].freeze
 
     def track_lotteries
-      return
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
-      login
+      login(admin_user)
 
       lottery_rows.map(&method(:track_lottery))
     ensure
@@ -17,21 +16,34 @@ module LotteryBots
     end
 
     def enter_lotteries
-      return
+      # EnterLotteriesJob.perform_now(show_id: Show.book_of_mormon.id, user_id: User.find_by(first_name: 'Mark').id)
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
+      login(user)
+
+      dismiss_cookie_policy
+      select_all_lotteries
+      select_number_of_tickets
       click_recaptcha_if_present
+      # raise RecaptchaRequiresSolvingError if recaptcha_iframe
+
+      click_submit_button
+      click_confirm_and_submit_button
+      verify_entry_success
+      record_lottery_entries
+    rescue RecaptchaRequiresSolvingError
+      nil
     ensure
       driver.quit
     end
 
     private
 
-    def login
-      wait.until(expected.presence_of_element_located([By.CSS_SELECTOR, "input[name='email']"]))
+    def login(login_user)
+      wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "input[name='email']"]))
 
-      login_input('email').send_keys(admin_user.lucky_seat_account.email)
-      login_input('password').send_keys(admin_user.lucky_seat_account.password)
+      login_input('email').send_keys(login_user.lucky_seat_account.email)
+      login_input('password').send_keys(login_user.lucky_seat_account.password)
 
       submit_button = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
       submit_button.click
@@ -101,12 +113,34 @@ module LotteryBots
                                                                 end
     end
 
+    def dismiss_cookie_policy
+      return unless cookie_policy
+
+      dismiss_button = cookie_policy.find_element(By.CLASS_NAME, 'dismissButton')
+      dismiss_button.click
+    end
+
+    def cookie_policy
+      @cookie_policy ||= pause_for(expected.presence_of_element_located([By.TAG_NAME, 'app-cookie-policy']))
+    end
+
+    def select_all_lotteries
+      select_all = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'selectAll']))
+
+      action.move_to_element(select_all)
+      tries(3) { select_all.click }
+    end
+
+    def select_number_of_tickets
+      tickets = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'tickets']))
+
+      action.move_to_element(tickets)
+      buttons = tickets.find_elements(By.TAG_NAME, 'button')
+      add_button = buttons.find { |button| button.text == 'add_circle_outline'}
+      ticket_limit.times { tries(3) { add_button.click } }
+    end
+
     def click_recaptcha_if_present
-      wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'tickets']))
-
-      driver.execute_script("tickets = document.querySelector('.tickets');")
-      driver.execute_script('tickets.scrollIntoView();')
-
       return unless recaptcha_iframe
 
       checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
@@ -117,6 +151,33 @@ module LotteryBots
       tries(3) { checkbox.click }
       debugger # TODO: solve the reCAPTCHA
       driver.switch_to.parent_frame
+    end
+
+    def click_submit_button
+      submit_button = wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "button[type='submit']"]))
+
+      action.move_to_element(submit_button)
+      tries(3) { submit_button.click }
+    end
+
+    def click_confirm_and_submit_button
+      confirm_and_submit_button = wait_for(expected.presence_of_element_located([By.XPATH, "// span[contains(text(), 'Confirm and Submit')]"]))
+
+      tries(3) { confirm_and_submit_button.click }
+    end
+
+    def verify_entry_success
+      wait_for(expected.presence_of_element_located([By.XPATH, "// h2[contains(text(), 'We have received your entry!')]"]))
+    end
+
+    def record_lottery_entries
+      lotteries = lottery_rows.flat_map do |lottery_row|
+        parse_show_times(lottery_row).map do |show_time|
+          materialize_lottery(show_time)
+        end
+      end
+
+      LotteryEntry.insert_all(lotteries.map { |lottery| {lottery_id: lottery.id, user_id: user.id} })
     end
   end
 end

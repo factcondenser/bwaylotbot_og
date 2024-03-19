@@ -109,10 +109,10 @@ module LotteryBots
       tries(3) { entry_link.click }
 
       ticket_limit = parse_ticket_limit(lottery_details)
-      fill_and_submit_entry_form!(ticket_limit)
+      fill_and_submit_entry_form(ticket_limit)
 
       LotteryEntry.create!(lottery:, user:)
-    rescue RecaptchaDetectedError
+    rescue RecaptchaRequiresSolvingError
       nil
     end
 
@@ -124,17 +124,16 @@ module LotteryBots
       nil
     end
 
-    def fill_and_submit_entry_form!(ticket_limit)
+    def fill_and_submit_entry_form(ticket_limit)
       switch_to_entry_iframe
       driver.maximize_window
       click_recaptcha_if_present
-      # raise RecaptchaDetectedError if recaptcha_iframe
+      # raise RecaptchaRequiresSolvingError if recaptcha_iframe
 
       fill_in_entry_inputs
       fill_in_entry_selects(ticket_limit)
       submit_entry_form
       verify_entry_success
-
       driver.switch_to.parent_frame
       close_entry_form_link.click
     end
@@ -197,8 +196,9 @@ module LotteryBots
     rescue StandardError => e
       # TODO: figure out how to make this work (case where user has not yet verified email with Broadway Direct)
       raise e unless e.message.include?('TimeoutException')
-
-      wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "You\'re almost done!")]']))
+      debugger
+      # tmp = driver.find_element(By.XPATH, '// h2[contains(text(), "YOU’RE ALMOST DONE!")]')
+      wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "YOU’RE ALMOST DONE!")]']))
     end
 
     def close_entry_form_link

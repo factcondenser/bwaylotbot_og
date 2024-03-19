@@ -4,12 +4,13 @@ module LotteryBots
   class Base
     extend PyCall::Import
 
+    pyfrom 'selenium.webdriver.common.action_chains', import: :ActionChains
     pyfrom 'selenium.webdriver.remote.webdriver', import: :By
     pyfrom 'selenium.webdriver.support.ui', import: :Select
     pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
 
     PAUSE_TIMEOUT_IN_SECONDS = 1
-    WAIT_TIMEOUT_IN_SECONDS = 15
+    WAIT_TIMEOUT_IN_SECONDS = 10
 
     def initialize(show:, user: nil)
       @show = show
@@ -41,6 +42,10 @@ module LotteryBots
 
         sleep 1
       end
+    end
+
+    def action
+      @action ||= ActionChains.new(driver)
     end
 
     def pause_for(expectation)

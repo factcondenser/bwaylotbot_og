@@ -1,7 +1,6 @@
 class EnterLotteriesSchedulerJob < ApplicationJob
   def perform
-    # TODO: remove broadway_direct once entering lucky_seat is supported
-    currently_open_lotteries_by_show_id = Lottery.broadway_direct.open.group_by(&:show_id)
+    currently_open_lotteries_by_show_id = Lottery.open.group_by(&:show_id)
     currently_open_show_ids = currently_open_lotteries_by_show_id.keys
 
     ShowSelection.where(show_id: currently_open_show_ids).find_each do |show_selection|

@@ -33,8 +33,12 @@ if Rails.env.development?
       email: 'evan.copestick@gmail.com', password: 'password', confirmed_at: Time.current},
     {first_name: 'Megan', last_name: 'Vogelgesang', date_of_birth: 'April 29, 2000', zip_code: '10022',
       email: 'vogelgesangmeg@gmail.com', password: 'password', confirmed_at: Time.current},
-    # {first_name: 'Sujin', last_name: 'Kim', date_of_birth: 'October 1, 1995', zip_code: '10001',
-    #   email: 'PENDING', password: 'password', confirmed_at: Time.current},
+    {first_name: 'Douglas', last_name: 'Yao', date_of_birth: 'February 3, 1996', zip_code: '10001',
+      email: 'dooglas.yao@gmail.com', password: 'password', confirmed_at: Time.current},
+    {first_name: 'Jeremy', last_name: 'Ou', date_of_birth: 'November 28, 1996', zip_code: '10001',
+      email: 'dog@berkeley.edu', password: 'password', confirmed_at: Time.current},
+    {first_name: 'Andrea', last_name: 'Seet', date_of_birth: 'July 30, 1996', zip_code: '10001',
+      email: 'careerbyday@gmail.com', password: 'password', confirmed_at: Time.current},
   ].each do |attrs|
     User.create_with(attrs.except(:email)).find_or_create_by!(email: attrs[:email])
   end
