@@ -23,13 +23,7 @@ module LotteryBots
       login(user)
 
       dismiss_cookie_policy
-      select_all_lotteries
-      select_number_of_tickets
-      click_recaptcha_if_present
-      # raise RecaptchaRequiresSolvingError if recaptcha_iframe
-
-      click_submit_button
-      click_confirm_and_submit_button
+      fill_and_submit_form
       verify_entry_success
       record_lottery_entries
     rescue RecaptchaRequiresSolvingError
@@ -123,6 +117,16 @@ module LotteryBots
 
     def cookie_policy
       @cookie_policy ||= pause_for(expected.presence_of_element_located([By.TAG_NAME, 'app-cookie-policy']))
+    end
+
+    def fill_and_submit_form
+      select_all_lotteries
+      select_number_of_tickets
+      click_recaptcha_if_present
+      # raise RecaptchaRequiresSolvingError if recaptcha_iframe
+
+      click_submit_button
+      click_confirm_and_submit_button
     end
 
     def select_all_lotteries
