@@ -47,8 +47,8 @@ if Rails.env.development?
     Show.broadway_direct.pluck(:id).flat_map { |show_id| User.pluck(:id).map { |user_id| {show_id:, user_id:} } }
   )
 
-  admin_user = User.find_by(email: ENV['ADMIN_EMAIL'])
+  admin_user = User.find_by(email: ENV.fetch('ADMIN_EMAIL'))
 
-  LuckySeatAccount.create_with(email: ENV['LUCKY_SEAT_EMAIL'], password: ENV['LUCKY_SEAT_PASSWORD'])
+  LuckySeatAccount.create_with(email: ENV.fetch('LUCKY_SEAT_EMAIL'), password: ENV.fetch('LUCKY_SEAT_PASSWORD'))
                   .find_or_create_by!(user_id: admin_user)
 end
