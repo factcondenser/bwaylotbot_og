@@ -9,7 +9,7 @@ module LotteryBots
     pyfrom 'selenium.webdriver.support.ui', import: :Select
     pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
 
-    PAUSE_TIMEOUT_IN_SECONDS = 1
+    PAUSE_TIMEOUT_IN_SECONDS = 2
     WAIT_TIMEOUT_IN_SECONDS = 10
 
     def initialize(show:, user: nil)
@@ -27,6 +27,23 @@ module LotteryBots
 
     def uc
       PyCall.import_module('undetected_chromedriver')
+    end
+
+    def click_recaptcha_if_present
+      return unless recaptcha_iframe
+
+      checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
+
+      driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
+      driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
+
+      tries(3) { checkbox.click }
+
+      checked_checkbox = pause_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checked']))
+
+      debugger unless checked_checkbox # TODO: solve the reCAPTCHA
+
+      driver.switch_to.parent_frame
     end
 
     def recaptcha_iframe

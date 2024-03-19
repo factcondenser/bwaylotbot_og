@@ -16,7 +16,8 @@ module LotteryBots
     end
 
     def enter_lotteries
-      raise MissingUserError unless user&.lucky_seat_account
+      raise MissingUserError unless User
+      return unless user.lucky_seat_account
 
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
@@ -143,19 +144,6 @@ module LotteryBots
       buttons = tickets.find_elements(By.TAG_NAME, 'button')
       add_button = buttons.find { |button| button.text == 'add_circle_outline' }
       ticket_limit.times { tries(3) { add_button.click } }
-    end
-
-    def click_recaptcha_if_present
-      return unless recaptcha_iframe
-
-      checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
-
-      driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
-      driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
-
-      tries(3) { checkbox.click }
-      debugger # TODO: solve the reCAPTCHA
-      driver.switch_to.parent_frame
     end
 
     def click_submit_button

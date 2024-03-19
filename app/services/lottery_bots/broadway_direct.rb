@@ -142,19 +142,6 @@ module LotteryBots
       wait_for(expected.frame_to_be_available_and_switch_to_it([By.CLASS_NAME, 'fancybox-iframe']))
     end
 
-    def click_recaptcha_if_present
-      return unless recaptcha_iframe
-
-      checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
-
-      driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
-      driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
-
-      tries(3) { checkbox.click }
-      debugger # TODO: solve the reCAPTCHA
-      driver.switch_to.parent_frame
-    end
-
     def fill_in_entry_inputs # rubocop:disable Metrics/AbcSize # It's easier to read this if it's not split up.
       wait_for(expected.presence_of_element_located([By.ID, 'dlslot_name_first']))
 
