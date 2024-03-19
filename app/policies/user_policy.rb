@@ -12,4 +12,8 @@ class UserPolicy < ApplicationPolicy
   def create? = true
   def update? = admin? || own?
   def destroy? = admin?
+
+  private
+
+  def own? = user == resource
 end

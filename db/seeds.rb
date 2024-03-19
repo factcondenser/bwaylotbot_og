@@ -26,19 +26,19 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
 if Rails.env.development?
   [
     {first_name: 'Mark', last_name: 'Pan', date_of_birth: 'March 31, 1993', zip_code: '10001',
-      email: ENV['ADMIN_EMAIL'], password: ENV['ADMIN_PASSWORD'], confirmed_at: Time.current},
+     email: ENV.fetch('ADMIN_EMAIL', nil), password: ENV.fetch('ADMIN_PASSWORD', nil), confirmed_at: Time.current},
     {first_name: 'Tianyuan', last_name: 'Cui', date_of_birth: 'December 16, 1993', zip_code: '10001',
-      email: 'annycuisz@gmail.com', password: 'password', confirmed_at: Time.current},
+     email: 'annycuisz@gmail.com', password: 'password', confirmed_at: Time.current},
     {first_name: 'Evan', last_name: 'Copestick', date_of_birth: 'April 20, 2001', zip_code: '10022',
-      email: 'evan.copestick@gmail.com', password: 'password', confirmed_at: Time.current},
+     email: 'evan.copestick@gmail.com', password: 'password', confirmed_at: Time.current},
     {first_name: 'Megan', last_name: 'Vogelgesang', date_of_birth: 'April 29, 2000', zip_code: '10022',
-      email: 'vogelgesangmeg@gmail.com', password: 'password', confirmed_at: Time.current},
+     email: 'vogelgesangmeg@gmail.com', password: 'password', confirmed_at: Time.current},
     {first_name: 'Douglas', last_name: 'Yao', date_of_birth: 'February 3, 1996', zip_code: '10001',
-      email: 'dooglas.yao@gmail.com', password: 'password', confirmed_at: Time.current},
+     email: 'dooglas.yao@gmail.com', password: 'password', confirmed_at: Time.current},
     {first_name: 'Jeremy', last_name: 'Ou', date_of_birth: 'November 28, 1996', zip_code: '10001',
-      email: 'dog@berkeley.edu', password: 'password', confirmed_at: Time.current},
+     email: 'dog@berkeley.edu', password: 'password', confirmed_at: Time.current},
     {first_name: 'Andrea', last_name: 'Seet', date_of_birth: 'July 30, 1996', zip_code: '10001',
-      email: 'careerbyday@gmail.com', password: 'password', confirmed_at: Time.current},
+     email: 'careerbyday@gmail.com', password: 'password', confirmed_at: Time.current}
   ].each do |attrs|
     User.create_with(attrs.except(:email)).find_or_create_by!(email: attrs[:email])
   end

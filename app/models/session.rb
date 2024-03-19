@@ -1,10 +1,10 @@
 class Session
   include ActiveModel::API
 
-  attr_writer :email, :password
-
   validate :email_and_password_are_correct
   validate :user_is_confirmed
+
+  attr_writer :email, :password
 
   def user
     return @user if defined?(@user)

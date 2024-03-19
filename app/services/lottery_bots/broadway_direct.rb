@@ -196,6 +196,7 @@ module LotteryBots
     rescue StandardError => e
       # TODO: figure out how to make this work (case where user has not yet verified email with Broadway Direct)
       raise e unless e.message.include?('TimeoutException')
+
       debugger
       # tmp = driver.find_element(By.XPATH, '// h2[contains(text(), "YOU’RE ALMOST DONE!")]')
       wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "YOU’RE ALMOST DONE!")]']))

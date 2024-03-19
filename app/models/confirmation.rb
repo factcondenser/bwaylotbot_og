@@ -1,9 +1,9 @@
 class Confirmation
   include ActiveModel::API
 
-  attr_accessor :email
-
   validates :email, format: ApplicationRecord::VALID_EMAIL_REGEX
+
+  attr_accessor :email
 
   def send!
     user&.send_confirmation_email!

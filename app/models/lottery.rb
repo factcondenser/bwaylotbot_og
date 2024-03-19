@@ -40,7 +40,7 @@ class Lottery < ApplicationRecord
 
     ActiveRecord::Base.transaction do
       self.lottery_info&.discard!
-      self.lottery_infos << lottery_info
+      lottery_infos << lottery_info
     end
   end
 

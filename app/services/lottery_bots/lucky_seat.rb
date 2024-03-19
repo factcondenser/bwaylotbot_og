@@ -1,5 +1,5 @@
 module LotteryBots
-  class LuckySeat < Base
+  class LuckySeat < Base # rubocop:disable Metrics/ClassLength # It's easier to read this if it's not split up.
     BASE_URL = 'https://www.luckyseat.com/dash'.freeze
     DATE_TIME_FORMAT = '%A, %B %e, %Y %l:%M %p'.freeze # e.g. 'Friday, March 9, 2024 7:00 PM'
     TIME_REGEX = /1?\d:[0-5]\d [AP]M/
@@ -16,7 +16,8 @@ module LotteryBots
     end
 
     def enter_lotteries
-      # EnterLotteriesJob.perform_now(show_id: Show.book_of_mormon.id, user_id: User.find_by(first_name: 'Mark').id)
+      raise MissingUserError unless user&.lucky_seat_account
+
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
       login(user)
@@ -107,10 +108,10 @@ module LotteryBots
 
     def info_texts
       @info_texts ||= driver.find_elements(By.CLASS_NAME, 'row').map(&:text)
-                                                                .each_with_object({}) do |text, hsh|
-                                                                  key, val = text.split("\n")
-                                                                  hsh[key] = val
-                                                                end
+                            .each_with_object({}) do |text, hsh|
+                              key, val = text.split("\n")
+                              hsh[key] = val
+                            end
     end
 
     def dismiss_cookie_policy
@@ -136,7 +137,7 @@ module LotteryBots
 
       action.move_to_element(tickets)
       buttons = tickets.find_elements(By.TAG_NAME, 'button')
-      add_button = buttons.find { |button| button.text == 'add_circle_outline'}
+      add_button = buttons.find { |button| button.text == 'add_circle_outline' }
       ticket_limit.times { tries(3) { add_button.click } }
     end
 
@@ -146,7 +147,7 @@ module LotteryBots
       checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
 
       driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
-      driver.execute_script("for(let el of els) { el.style.zIndex = 1000; }")
+      driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
 
       tries(3) { checkbox.click }
       debugger # TODO: solve the reCAPTCHA
@@ -177,7 +178,7 @@ module LotteryBots
         end
       end
 
-      LotteryEntry.insert_all(lotteries.map { |lottery| {lottery_id: lottery.id, user_id: user.id} })
+      LotteryEntry.insert_all(lotteries.map { |lottery| {lottery_id: lottery.id, user_id: user.id} }) # rubocop:disable Rails/SkipsModelValidations
     end
   end
 end
