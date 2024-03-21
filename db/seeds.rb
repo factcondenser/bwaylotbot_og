@@ -44,10 +44,6 @@ if Rails.env.development?
     User.create_with(attrs.except(:email)).find_or_create_by!(email: attrs[:email])
   end
 
-  ShowSelection.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this in seeds.rb.
-    Show.broadway_direct.pluck(:id).flat_map { |show_id| User.pluck(:id).map { |user_id| {show_id:, user_id:} } }
-  )
-
   admin_user = User.find_by(email: ENV.fetch('ADMIN_EMAIL'))
 
   LuckySeatAccount.create_with(email: ENV.fetch('LUCKY_SEAT_EMAIL'), password: ENV.fetch('LUCKY_SEAT_PASSWORD'))

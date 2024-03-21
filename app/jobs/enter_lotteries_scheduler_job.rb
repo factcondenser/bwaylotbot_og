@@ -7,7 +7,6 @@ class EnterLotteriesSchedulerJob < ApplicationJob
       show_id = show_selection.show_id
       user_id = show_selection.user_id
       lotteries = currently_open_lotteries_by_show_id[show_id]
-      next if user_id == 'e52c13ca-42e8-44ca-a7e6-232c4130a814' # skip Megan
       next if lotteries.all? { |lottery| LotteryEntry.exists?(lottery_id: lottery.id, user_id:) }
 
       # TODO: change to perform_later once Resque or Sidekiq is supported
