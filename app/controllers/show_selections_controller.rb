@@ -4,13 +4,13 @@ class ShowSelectionsController < ApplicationController
 
     if selected?
       if @show_selection.save
-        redirect_to current_user
+        redirect_back fallback_location: root_path
       else
-        redirect_to current_user, alert: 'Show selection not saved.', status: :unprocessable_entity
+        redirect_back fallback_location: root_path, alert: 'Show selection not saved.', status: :unprocessable_entity
       end
     else
       @show_selection.destroy!
-      redirect_to current_user
+      redirect_back fallback_location: root_path
     end
   end
 
