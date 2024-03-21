@@ -2,7 +2,7 @@ module LotteryBots
   class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength # It's easier to read this if it's not split up.
     BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
     DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
-    SUPPORTED_SHOWS = %w[aladdin mj six sweeney_todd lion_king wicked].freeze
+    SUPPORTED_SHOWS = %w[aladdin lion_king mj six sweeney_todd tommy wicked].freeze
 
     def track_lotteries
       driver.get("#{BASE_URL}/show/#{show.path}")

@@ -19,6 +19,7 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
     {code: :sweeney_todd, name: 'Sweeney Todd: The Demon Barber of Fleet Street', path: 'sweeney-todd-ny'},
     {code: :lion_king, name: 'The Lion King', path: 'the-lion-king'},
     {code: :spamalot, name: "Monty Python's Spamalot", path: 'montypythonsspamalot-newyork-2023Aug'},
+    {code: :tommy, name: "The Who's Tommy", path: 'tommy-ny'},
     {code: :wicked, name: 'Wicked', path: 'wicked'}
   ]
 )
