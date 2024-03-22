@@ -44,13 +44,17 @@ class Lottery < ApplicationRecord
     end
   end
 
+  def show_time_pretty = pretty_time(show_time)
+  def closes_at_pretty = pretty_time(closes_at)
+  def opens_at_pretty = pretty_time(opens_at)
+
   def info
     {
       show_name:,
-      show_time: pretty_time(show_time),
+      show_time: show_time_pretty,
       status:,
-      closes_at: pretty_time(closes_at),
-      opens_at: pretty_time(opens_at),
+      closes_at: closes_at_pretty,
+      opens_at: opens_at_pretty,
       price_per_ticket: price_per_ticket.format,
       ticket_limit:
     }.compact
@@ -60,17 +64,9 @@ class Lottery < ApplicationRecord
     lottery_infos.kept.first
   end
 
-  def closed?
-    lottery_infos.kept.closed_as_of(Time.current).exists?
-  end
-
-  def open?
-    lottery_infos.kept.open_as_of(Time.current).exists?
-  end
-
-  def upcoming?
-    lottery_infos.kept.upcoming_as_of(Time.current).exists?
-  end
+  def closed? = lottery_infos.kept.closed_as_of(Time.current).exists?
+  def open? = lottery_infos.kept.open_as_of(Time.current).exists?
+  def upcoming? = lottery_infos.kept.upcoming_as_of(Time.current).exists?
 
   private
 
