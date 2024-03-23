@@ -11,6 +11,7 @@ module LotteryBots
 
     PAUSE_TIMEOUT_IN_SECONDS = 2
     WAIT_TIMEOUT_IN_SECONDS = 10
+    RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS = 30.minutes.to_i
 
     def initialize(show:, user: nil)
       @show = show
@@ -39,15 +40,18 @@ module LotteryBots
 
       tries(3) { checkbox.click }
 
-      checked_checkbox = pause_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checked']))
-
-      debugger unless checked_checkbox # TODO: solve the reCAPTCHA
+      checked_checkbox = pause_for(expected_recaptcha_checkmark)
+      wait_for(expected_recaptcha_checkmark, RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS) unless checked_checkbox # TODO: solve reCAPTCHA
 
       driver.switch_to.parent_frame
     end
 
     def recaptcha_iframe
       pause_for(expected.frame_to_be_available_and_switch_to_it([By.CSS_SELECTOR, "iframe[title='reCAPTCHA']"]))
+    end
+
+    def expected_recaptcha_checkmark
+      expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checked'])
     end
 
     def tries(num)
@@ -65,8 +69,10 @@ module LotteryBots
       @action ||= ActionChains.new(driver)
     end
 
-    def pause_for(expectation)
-      pause.until(expectation)
+    def pause_for(expectation, seconds = nil)
+      return pause.until(expectation) unless seconds
+
+      WebDriverWait.new(driver, timeout: seconds).until(expectation)
     rescue StandardError => e
       raise e unless e.message.include?('TimeoutException')
 
@@ -77,8 +83,10 @@ module LotteryBots
       @pause ||= WebDriverWait.new(driver, timeout: PAUSE_TIMEOUT_IN_SECONDS)
     end
 
-    def wait_for(expectation)
-      wait.until(expectation)
+    def wait_for(expectation, seconds = nil)
+      return wait.until(expectation) unless seconds
+
+      WebDriverWait.new(driver, timeout: seconds).until(expectation)
     end
 
     def wait
