@@ -39,7 +39,7 @@ module LotteryBots
 
     def materialize_lottery(lottery_details)
       show_time = parse_show_time(lottery_details)
-      Lottery.create_or_find_by!(show:, show_time:)
+      Lottery.unscoped.create_or_find_by!(show:, show_time:)
     end
 
     def build_lottery_info(lottery_details)
