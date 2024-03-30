@@ -9,7 +9,7 @@ module LotteryBots
     pyfrom 'selenium.webdriver.support.ui', import: :Select
     pyfrom 'selenium.webdriver.support.wait', import: :WebDriverWait
 
-    PAUSE_TIMEOUT_IN_SECONDS = 2
+    PAUSE_TIMEOUT_IN_SECONDS = 1
     WAIT_TIMEOUT_IN_SECONDS = 10
     RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS = 30.minutes.to_i
 

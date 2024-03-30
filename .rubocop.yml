@@ -224,7 +224,7 @@ Style/AsciiComments:
 Style/CollectionMethods:
   Enabled: true
   PreferredMethods:
-    reduce: "inject"
+    reduce: inject
 
 # Check with YARD instead.
 Style/Documentation:
@@ -232,7 +232,7 @@ Style/Documentation:
 
 # See https://web.archive.org/web/20220819043854/https://www.jakeworth.com/frozen-string-comment-yagni/
 Style/FrozenStringLiteralComment:
-  EnforcedStyle: 'never'
+  EnforcedStyle: never
 
 # Mixing the styles looks just silly.
 Style/HashSyntax:
@@ -244,3 +244,12 @@ Style/HashSyntax:
 # value to a local variable for those cases.
 Style/MethodCalledOnDoEndBlock:
   Enabled: true
+
+Style/TrailingCommaInArguments:
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/TrailingCommaInArrayLiteral:
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: consistent_comma
