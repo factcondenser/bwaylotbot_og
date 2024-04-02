@@ -1,3 +1,4 @@
+require 'resque/server'
 require 'sidekiq/web'
 require 'sidekiq/cron/web'
 
@@ -10,6 +11,7 @@ Rails.application.routes.draw do
 
   constraints(AdminConstraint.new) do
     namespace :admin do
+      mount Resque::Server.new, at: '/resque'
       mount Sidekiq::Web => '/sidekiq'
     end
   end

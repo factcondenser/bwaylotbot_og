@@ -15,9 +15,13 @@ Start Foreman to continuously rebuild Tailwind CSS:
 ```zsh
 $ bin/dev
 ```
-Start Sidekiq:
+<!-- Start Sidekiq (visible at /admin/sidekiq):
 ```zsh
 $ bundle exec sidekiq
+``` -->
+Start Resque (visible at /admin/resque):
+```zsh
+$ COUNT=2 QUEUE=* rake resque:workers
 ```
 ### Track lotteries
 ```zsh
