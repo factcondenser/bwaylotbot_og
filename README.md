@@ -21,14 +21,14 @@ $ bundle exec sidekiq
 ``` -->
 Start Resque (visible at /admin/resque):
 ```zsh
-$ COUNT=2 QUEUE=* rake resque:workers
+$ COUNT=2 QUEUE=* bin/rails resque:workers
 ```
 ### Track lotteries
-```zsh
+```ruby
 $ TrackLotteriesSchedulerJob.perform_now
 ```
 ### Enter lotteries
-```zsh
+```ruby
 $ EnterLotteriesSchedulerJob.perform_now
 ```
 

@@ -9,7 +9,7 @@ module LotteryBots
 
       lottery_rows.map(&method(:track_lottery))
     ensure
-      driver.quit
+      quit
     end
 
     def enter_lotteries
@@ -19,7 +19,7 @@ module LotteryBots
 
       lottery_rows.map { |lottery_row| enter_lottery(lottery_row) }
     ensure
-      driver.quit
+      quit
     end
 
     private

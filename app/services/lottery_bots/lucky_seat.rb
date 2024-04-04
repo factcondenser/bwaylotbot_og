@@ -12,7 +12,7 @@ module LotteryBots
 
       lottery_rows.map(&method(:track_lottery))
     ensure
-      driver.quit
+      quit
     end
 
     def enter_lotteries
@@ -30,7 +30,7 @@ module LotteryBots
     rescue RecaptchaRequiresSolvingError
       nil
     ensure
-      driver.quit
+      quit
     end
 
     private

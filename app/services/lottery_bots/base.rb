@@ -30,6 +30,12 @@ module LotteryBots
       PyCall.import_module('undetected_chromedriver')
     end
 
+    def quit
+      driver.quit
+    rescue StandardError
+      nil
+    end
+
     def click_recaptcha_if_present
       return unless recaptcha_iframe
 
@@ -41,9 +47,9 @@ module LotteryBots
       tries(3) { checkbox.click }
 
       checked_checkbox = pause_for(expected_recaptcha_checkmark)
-      raise RecaptchaRequiresSolvingError unless checked_checkbox
+      # raise RecaptchaRequiresSolvingError unless checked_checkbox
 
-      # wait_for(expected_recaptcha_checkmark, RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS) unless checked_checkbox # TODO: solve reCAPTCHA
+      wait_for(expected_recaptcha_checkmark, RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS) unless checked_checkbox # TODO: solve reCAPTCHA
 
       driver.switch_to.parent_frame
     end
