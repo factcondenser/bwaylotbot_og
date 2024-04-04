@@ -41,7 +41,9 @@ module LotteryBots
       tries(3) { checkbox.click }
 
       checked_checkbox = pause_for(expected_recaptcha_checkmark)
-      wait_for(expected_recaptcha_checkmark, RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS) unless checked_checkbox # TODO: solve reCAPTCHA
+      raise RecaptchaRequiresSolvingError unless checked_checkbox
+
+      # wait_for(expected_recaptcha_checkmark, RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS) unless checked_checkbox # TODO: solve reCAPTCHA
 
       driver.switch_to.parent_frame
     end

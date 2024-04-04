@@ -124,7 +124,6 @@ module LotteryBots
       select_all_lotteries
       select_number_of_tickets
       click_recaptcha_if_present
-      # raise RecaptchaRequiresSolvingError if recaptcha_iframe
 
       click_submit_button
       click_confirm_and_submit_button

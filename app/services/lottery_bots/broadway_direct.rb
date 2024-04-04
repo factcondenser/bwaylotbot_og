@@ -128,7 +128,6 @@ module LotteryBots
       switch_to_entry_iframe
       driver.maximize_window
       click_recaptcha_if_present
-      # raise RecaptchaRequiresSolvingError if recaptcha_iframe
 
       fill_in_entry_inputs
       fill_in_entry_selects(ticket_limit)
