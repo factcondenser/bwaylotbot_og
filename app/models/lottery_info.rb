@@ -15,7 +15,7 @@ class LotteryInfo < ApplicationRecord
   enum :status, {
     closed: 0,
     open: 1,
-    upcoming: 2
+    upcoming: 2,
   }, validate: true
 
   scope :closed_as_of, ->(time) { closed.or(open.where('closes_at <= ?', time)) }

@@ -38,7 +38,7 @@ class Lottery < ApplicationRecord
   def track!(lottery_info:)
     return unless will_be_changed_by?(lottery_info:)
 
-    ActiveRecord::Base.transaction do
+    ApplicationRecord.transaction do
       self.lottery_info&.discard!
       lottery_infos << lottery_info
     end
@@ -56,7 +56,7 @@ class Lottery < ApplicationRecord
       closes_at: closes_at_pretty,
       opens_at: opens_at_pretty,
       price_per_ticket: price_per_ticket.format,
-      ticket_limit:
+      ticket_limit:,
     }.compact
   end
 

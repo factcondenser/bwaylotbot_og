@@ -4,11 +4,13 @@ module LotteryBots
     DATE_TIME_FORMAT = '%A, %B %e, %Y %l:%M %p'.freeze # e.g. 'Friday, March 9, 2024 7:00 PM'
     TIME_REGEX = /1?\d:[0-5]\d [AP]M/
     SUPPORTED_SHOWS = %w[book_of_mormon hadestown moulin_rouge spamalot].freeze
+    LOTTERIES_CLOSED_REGEX = /CHECK BACK LATER!/
 
     def track_lotteries
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
       login(admin_user)
+      return if lotteries_closed?
 
       lottery_rows.map(&method(:track_lottery))
     ensure
@@ -16,16 +18,14 @@ module LotteryBots
     end
 
     def enter_lotteries
-      raise MissingUserError unless User
+      raise MissingUserError unless user
       return unless user.lucky_seat_account
 
       driver.get("#{BASE_URL}/shows/#{show.path}")
 
       login(user)
 
-      dismiss_cookie_policy
-      fill_and_submit_form
-      verify_entry_success
+      fill_and_submit_entry_form
       record_lottery_entries
     rescue RecaptchaRequiresSolvingError
       nil
@@ -53,6 +53,13 @@ module LotteryBots
       @admin_user ||= User.admin.sample
     end
 
+    def lotteries_closed?
+      wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'rowHeader']))
+
+      row_headers = driver.find_elements(By.CLASS_NAME, 'rowHeader')
+      row_headers.first.text.match?(LOTTERIES_CLOSED_REGEX)
+    end
+
     def lottery_rows
       rows = entry_form.find_elements(By.CLASS_NAME, 'row')
       rows.select { |row| row.text.match?(TIME_REGEX) }
@@ -77,7 +84,7 @@ module LotteryBots
     def build_lottery_info(show_time)
       closes_at = (show_time - 1.day).change(hour: next_closes_at.hour, min: next_closes_at.min)
 
-      LotteryInfo.new(status: 'open', closes_at:, ticket_limit:, price_per_ticket:)
+      LotteryInfo.new(status: LotteryInfo.statuses.fetch(:open), closes_at:, ticket_limit:, price_per_ticket:)
     end
 
     def parse_show_times(lottery_row)
@@ -120,13 +127,15 @@ module LotteryBots
       @cookie_policy ||= pause_for(expected.presence_of_element_located([By.TAG_NAME, 'app-cookie-policy']))
     end
 
-    def fill_and_submit_form
+    def fill_and_submit_entry_form
+      dismiss_cookie_policy
       select_all_lotteries
       select_number_of_tickets
       click_recaptcha_if_present
 
       click_submit_button
       click_confirm_and_submit_button
+      verify_entry_success
     end
 
     def select_all_lotteries
