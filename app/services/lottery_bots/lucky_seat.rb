@@ -120,7 +120,7 @@ module LotteryBots
       return unless cookie_policy
 
       dismiss_button = cookie_policy.find_element(By.CLASS_NAME, 'dismissButton')
-      dismiss_button.click
+      tries(3) { dismiss_button.click }
     end
 
     def cookie_policy
