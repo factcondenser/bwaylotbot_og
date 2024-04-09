@@ -20,8 +20,9 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
     {code: :lion_king, name: 'The Lion King', path: 'the-lion-king'},
     {code: :spamalot, name: "Monty Python's Spamalot", path: 'montypythonsspamalot-newyork-2023Aug'},
     {code: :tommy, name: "The Who's Tommy", path: 'tommy-ny'},
-    {code: :wicked, name: 'Wicked', path: 'wicked'}
-  ]
+    {code: :wicked, name: 'Wicked', path: 'wicked'},
+    {code: :wiz, name: 'The Wiz', path: 'the-wiz-ny'},
+  ],
 )
 
 if Rails.env.development?
@@ -39,7 +40,7 @@ if Rails.env.development?
     {first_name: 'Jeremy', last_name: 'Ou', date_of_birth: 'November 28, 1996', zip_code: '10001',
      email: 'dog@berkeley.edu', password: 'password', confirmed_at: Time.current},
     {first_name: 'Andrea', last_name: 'Seet', date_of_birth: 'July 30, 1996', zip_code: '10001',
-     email: 'careerbyday@gmail.com', password: 'password', confirmed_at: Time.current}
+     email: 'careerbyday@gmail.com', password: 'password', confirmed_at: Time.current},
   ].each do |attrs|
     User.create_with(attrs.except(:email)).find_or_create_by!(email: attrs[:email])
   end

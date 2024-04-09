@@ -1,4 +1,6 @@
 class Show < ApplicationRecord
+  include Discard::Model
+
   has_many :lotteries, dependent: :destroy
   has_many :show_selections, dependent: :destroy
   has_many :users, through: :show_selections
@@ -6,6 +8,7 @@ class Show < ApplicationRecord
   validates :code, :name, :path, presence: true, uniqueness: true
   validate :code_is_not_existing_class_method
 
+  default_scope { kept }
   scope :broadway_direct, -> { where(code: LotteryBots::BroadwayDirect::SUPPORTED_SHOWS) }
   scope :lucky_seat, -> { where(code: LotteryBots::LuckySeat::SUPPORTED_SHOWS) }
 

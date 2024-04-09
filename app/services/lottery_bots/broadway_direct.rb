@@ -2,7 +2,7 @@ module LotteryBots
   class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength # It's easier to read this if it's not split up.
     BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
     DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
-    SUPPORTED_SHOWS = %w[aladdin lion_king mj six sweeney_todd tommy wicked].freeze
+    SUPPORTED_SHOWS = %w[aladdin lion_king mj six sweeney_todd tommy wicked wiz].freeze
 
     def track_lotteries
       driver.get("#{BASE_URL}/show/#{show.path}")
@@ -180,12 +180,10 @@ module LotteryBots
     def verify_entry_success
       wait_for(expected.presence_of_element_located([By.XPATH, "// h3[contains(text(), 'Your lottery entry has been received!')]"]))
     rescue StandardError => e
-      # TODO: figure out how to make this work (case where user has not yet verified email with Broadway Direct)
       raise e unless e.message.include?('TimeoutException')
 
-      debugger
-      # tmp = driver.find_element(By.XPATH, '// h2[contains(text(), "YOU’RE ALMOST DONE!")]')
-      wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "YOU’RE ALMOST DONE!")]']))
+      # The user has not yet verified email with Broadway Direct.
+      wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "You’re almost done!")]']))
     end
 
     def close_entry_form_link
