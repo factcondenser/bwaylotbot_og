@@ -127,7 +127,7 @@ module LotteryBots
     def fill_and_submit_entry_form(ticket_limit)
       switch_to_entry_iframe
       driver.maximize_window
-      click_recaptcha_if_present
+      click_and_verify_recaptcha_if_present
 
       fill_in_entry_inputs
       fill_in_entry_selects(ticket_limit)

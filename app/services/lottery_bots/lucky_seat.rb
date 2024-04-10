@@ -131,7 +131,7 @@ module LotteryBots
       dismiss_cookie_policy
       select_all_lotteries
       select_number_of_tickets
-      click_recaptcha_if_present
+      click_and_verify_recaptcha_if_present
 
       click_submit_button
       click_confirm_and_submit_button

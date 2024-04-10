@@ -41,6 +41,8 @@ if Rails.env.development?
      email: 'dog@berkeley.edu', password: 'password', confirmed_at: Time.current},
     {first_name: 'Andrea', last_name: 'Seet', date_of_birth: 'July 30, 1996', zip_code: '10001',
      email: 'careerbyday@gmail.com', password: 'password', confirmed_at: Time.current},
+    {first_name: 'Yun Yeong', last_name: 'Jang', date_of_birth: 'April 28, 2000', zip_code: '10001',
+     email: 'dianajang13@gmail.com', password: 'password', confirmed_at: Time.current},
   ].each do |attrs|
     User.create_with(attrs.except(:email)).find_or_create_by!(email: attrs[:email])
   end
