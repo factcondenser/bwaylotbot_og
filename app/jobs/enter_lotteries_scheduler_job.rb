@@ -5,7 +5,7 @@ class EnterLotteriesSchedulerJob < ApplicationJob
       show_id = show_selection.show_id
       next if user_already_entered_all_lotteries_for_show?(user_id:, show_id:)
 
-      EnterLotteriesJob.perform_now(show_id:, user_id:)
+      EnterLotteriesJob.perform_later(show_id:, user_id:)
     end
   end
 

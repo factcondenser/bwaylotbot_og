@@ -178,12 +178,14 @@ module LotteryBots
     end
 
     def verify_entry_success
-      wait_for(expected.presence_of_element_located([By.XPATH, "// h3[contains(text(), 'Your lottery entry has been received!')]"]))
-    rescue StandardError => e
-      raise e unless e.message.include?('TimeoutException')
+      return if pause_for(expected_entry_success_header, WAIT_TIMEOUT_IN_SECONDS)
 
-      # The user has not yet verified email with Broadway Direct.
+      # The user has not yet verified their email with Broadway Direct.
       wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "You’re almost done!")]']))
+    end
+
+    def expected_entry_success_header
+      expected.presence_of_element_located([By.XPATH, "// h3[contains(text(), 'Your lottery entry has been received!')]"])
     end
 
     def close_entry_form_link

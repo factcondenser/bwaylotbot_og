@@ -11,7 +11,7 @@ module LotteryBots
 
     PAUSE_TIMEOUT_IN_SECONDS = 1
     WAIT_TIMEOUT_IN_SECONDS = 10
-    RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS = 30.minutes.to_i
+    MANUAL_RECAPTCHA_PAUSE_TIMEOUT_IN_SECONDS = 30.minutes.to_i
 
     def initialize(show:, user: nil)
       @show = show
@@ -31,31 +31,35 @@ module LotteryBots
     end
 
     def quit
-      driver.quit
-    rescue StandardError
-      nil
+      driver.quit if defined?(@driver)
     end
 
-    def click_recaptcha_if_present
-      return unless recaptcha_iframe
+    def click_and_verify_recaptcha_if_present
+      return unless pause_for(expected_recaptcha_iframe)
 
+      click_recaptcha
+      verify_recaptcha
+      driver.switch_to.parent_frame
+    end
+
+    def expected_recaptcha_iframe
+      expected.frame_to_be_available_and_switch_to_it([By.CSS_SELECTOR, "iframe[title='reCAPTCHA']"])
+    end
+
+    def click_recaptcha
       checkbox = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checkmark']))
 
       driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
       driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
 
       tries(3) { checkbox.click }
-
-      checked_checkbox = pause_for(expected_recaptcha_checkmark)
-      # raise RecaptchaRequiresSolvingError unless checked_checkbox
-
-      wait_for(expected_recaptcha_checkmark, RECAPTCHA_SOLVE_TIMEOUT_IN_SECONDS) unless checked_checkbox # TODO: solve reCAPTCHA
-
-      driver.switch_to.parent_frame
     end
 
-    def recaptcha_iframe
-      pause_for(expected.frame_to_be_available_and_switch_to_it([By.CSS_SELECTOR, "iframe[title='reCAPTCHA']"]))
+    def verify_recaptcha
+      return if pause_for(expected_recaptcha_checkmark)
+
+      # TODO: Auto-solve reCAPTCHA instead of doing this.
+      pause_for(expected_recaptcha_checkmark, MANUAL_RECAPTCHA_PAUSE_TIMEOUT_IN_SECONDS) || raise(RecaptchaRequiresSolvingError)
     end
 
     def expected_recaptcha_checkmark
