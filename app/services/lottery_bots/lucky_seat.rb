@@ -172,13 +172,9 @@ module LotteryBots
     end
 
     def record_lottery_entries
-      lotteries = lottery_rows.flat_map do |lottery_row|
-        parse_show_times(lottery_row).map do |show_time|
-          materialize_lottery(show_time)
-        end
-      end
+      lottery_ids = show.lotteries.open.pluck(:id)
 
-      LotteryEntry.insert_all(lotteries.map { |lottery| {lottery_id: lottery.id, user_id: user.id} }) # rubocop:disable Rails/SkipsModelValidations
+      LotteryEntry.insert_all(lottery_ids.map { |lottery_id| {lottery_id:, user_id: user.id} }) # rubocop:disable Rails/SkipsModelValidations
     end
   end
 end
