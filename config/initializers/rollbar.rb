@@ -5,7 +5,7 @@ Rollbar.configure do |config|
   config.access_token = ENV.fetch('ROLLBAR_ACCESS_TOKEN')
 
   # Here we'll disable in 'test':
-  config.enabled = false if ENV['ROLLBAR_DISABLED'].present? || !Rails.env.production?
+  config.enabled = false if ENV['ROLLBAR_DISABLED'].present? # || !Rails.env.production? TODO: uncomment this after deploying to prod
 
   # By default, Rollbar will try to call the `current_user` controller method
   # to fetch the logged-in user object, and then call that object's `id`
