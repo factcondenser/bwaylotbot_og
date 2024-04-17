@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_04_09_031040) do
+ActiveRecord::Schema[7.2].define(version: 2024_04_16_135447) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -71,10 +71,10 @@ ActiveRecord::Schema[7.2].define(version: 2024_04_09_031040) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "discarded_at"
+    t.integer "provider", limit: 2, null: false
     t.index ["code"], name: "index_shows_on_code", unique: true
     t.index ["discarded_at"], name: "index_shows_on_discarded_at"
-    t.index ["name"], name: "index_shows_on_name", unique: true
-    t.index ["path"], name: "index_shows_on_path", unique: true
+    t.index ["provider"], name: "index_shows_on_provider"
   end
 
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
