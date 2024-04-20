@@ -3,7 +3,6 @@ module LotteryBots
     BASE_URL = 'https://www.luckyseat.com/dash'.freeze
     DATE_TIME_FORMAT = '%A, %B %e, %Y %l:%M %p'.freeze # e.g. 'Friday, March 9, 2024 7:00 PM'
     TIME_REGEX = /1?\d:[0-5]\d [AP]M/
-    SUPPORTED_SHOWS = %w[book_of_mormon hadestown moulin_rouge spamalot].freeze
     LOTTERIES_CLOSED_REGEX = /CHECK BACK LATER!/
 
     def track_lotteries

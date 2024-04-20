@@ -11,8 +11,8 @@ class Show < ApplicationRecord
   enum :provider, {broadway_direct: 0, lucky_seat: 1}
 
   default_scope { kept }
-  scope :broadway_direct, -> { where(code: LotteryBots::BroadwayDirect::SUPPORTED_SHOWS) }
-  scope :lucky_seat, -> { where(code: LotteryBots::LuckySeat::SUPPORTED_SHOWS) }
+  scope :broadway_direct, -> { where(provider: providers.fetch(:broadway_direct)) }
+  scope :lucky_seat, -> { where(provider: providers.fetch(:lucky_seat)) }
 
   class << self
     Show.pluck(:code).each do |code|
