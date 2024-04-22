@@ -3,9 +3,9 @@ class LotteryBot
 
   def self.for(show:, user: nil)
     case show.provider
-    when Show.providers.fetch(:broadway_direct)
+    when 'broadway_direct'
       LotteryBots::BroadwayDirect.new(show:, user:)
-    when Show.providers.fetch(:lucky_seat)
+    when 'lucky_seat'
       LotteryBots::LuckySeat.new(show:, user:)
     else
       raise UnrecognizedShowError

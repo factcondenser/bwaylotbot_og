@@ -10,18 +10,18 @@
 
 Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this in seeds.rb.
   [
-    {code: :aladdin, name: 'Aladdin', path: 'aladdin', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :book_of_mormon, name: 'The Book of Mormon', path: 'thebookofmormon-newyork', provider: Show.providers.fetch(:lucky_seat)},
-    {code: :hadestown, name: 'Hadestown', path: 'hadestown-newyork', provider: Show.providers.fetch(:lucky_seat)},
-    {code: :mj, name: 'MJ: The Musical', path: 'mj-ny', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :moulin_rouge, name: 'Moulin Rouge! The Musical', path: 'moulinrouge!themusical-newyork', provider: Show.providers.fetch(:lucky_seat)},
-    {code: :six, name: 'Six: The Musical', path: 'six-ny', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :sweeney_todd, name: 'Sweeney Todd: The Demon Barber of Fleet Street', path: 'sweeney-todd-ny', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :lion_king, name: 'The Lion King', path: 'the-lion-king', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :spamalot, name: "Monty Python's Spamalot", path: 'montypythonsspamalot-newyork-2023Aug', provider: Show.providers.fetch(:lucky_seat)},
-    {code: :tommy, name: "The Who's Tommy", path: 'tommy-ny', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :wicked, name: 'Wicked', path: 'wicked', provider: Show.providers.fetch(:broadway_direct)},
-    {code: :wiz, name: 'The Wiz', path: 'the-wiz-ny', provider: Show.providers.fetch(:broadway_direct)},
+    {code: :aladdin, name: 'Aladdin', path: 'aladdin', provider: :broadway_direct},
+    {code: :book_of_mormon, name: 'The Book of Mormon', path: 'thebookofmormon-newyork', provider: :lucky_seat},
+    {code: :hadestown, name: 'Hadestown', path: 'hadestown-newyork', provider: :lucky_seat},
+    {code: :mj, name: 'MJ: The Musical', path: 'mj-ny', provider: :broadway_direct},
+    {code: :moulin_rouge, name: 'Moulin Rouge! The Musical', path: 'moulinrouge!themusical-newyork', provider: :lucky_seat},
+    {code: :six, name: 'Six: The Musical', path: 'six-ny', provider: :broadway_direct},
+    {code: :sweeney_todd, name: 'Sweeney Todd: The Demon Barber of Fleet Street', path: 'sweeney-todd-ny', provider: :broadway_direct},
+    {code: :lion_king, name: 'The Lion King', path: 'the-lion-king', provider: :broadway_direct},
+    {code: :spamalot, name: "Monty Python's Spamalot", path: 'montypythonsspamalot-newyork-2023Aug', provider: :lucky_seat},
+    {code: :tommy, name: "The Who's Tommy", path: 'tommy-ny', provider: :broadway_direct},
+    {code: :wicked, name: 'Wicked', path: 'wicked', provider: :broadway_direct},
+    {code: :wiz, name: 'The Wiz', path: 'the-wiz-ny', provider: :broadway_direct},
   ],
 )
 
