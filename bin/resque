@@ -1,3 +1,3 @@
 #!/usr/bin/env sh
 
-COUNT=2 QUEUE=* bin/rails resque:workers
+COUNT=4 QUEUE=* bin/rails resque:workers
