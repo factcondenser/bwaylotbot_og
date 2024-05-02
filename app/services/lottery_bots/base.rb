@@ -24,7 +24,7 @@ module LotteryBots
     attr_reader :show, :user
 
     def driver
-      @driver ||= uc.Chrome.new
+      @driver ||= uc.Chrome.new(user_multi_procs: true)
     end
 
     def uc
