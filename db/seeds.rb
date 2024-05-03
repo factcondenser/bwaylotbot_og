@@ -12,7 +12,9 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
   [
     {code: :aladdin, name: 'Aladdin', path: 'aladdin', provider: :broadway_direct},
     {code: :book_of_mormon, name: 'The Book of Mormon', path: 'thebookofmormon-newyork', provider: :lucky_seat},
+    {code: :cabaret, name: 'Cabaret at the Kit Kat Club', path: 'cabaretatthekitkatclub-newyork-2023Oct', provider: :lucky_seat},
     {code: :hadestown, name: 'Hadestown', path: 'hadestown-newyork', provider: :lucky_seat},
+    {code: :illinoise, name: 'Illinoise', path: 'illinoise-newyork-2024Apr', provider: :lucky_seat},
     {code: :mj, name: 'MJ: The Musical', path: 'mj-ny', provider: :broadway_direct},
     {code: :moulin_rouge, name: 'Moulin Rouge! The Musical', path: 'moulinrouge!themusical-newyork', provider: :lucky_seat},
     {code: :six, name: 'Six: The Musical', path: 'six-ny', provider: :broadway_direct},
