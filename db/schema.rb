@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_04_16_135447) do
+ActiveRecord::Schema[7.2].define(version: 2024_05_06_020659) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -77,6 +77,17 @@ ActiveRecord::Schema[7.2].define(version: 2024_04_16_135447) do
     t.index ["provider"], name: "index_shows_on_provider"
   end
 
+  create_table "telecharge_accounts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "email", null: false
+    t.string "password", null: false
+    t.integer "provider", limit: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_telecharge_accounts_on_email", unique: true
+    t.index ["user_id"], name: "index_telecharge_accounts_on_user_id", unique: true
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "email", null: false
     t.string "first_name", null: false
@@ -100,4 +111,5 @@ ActiveRecord::Schema[7.2].define(version: 2024_04_16_135447) do
   add_foreign_key "lucky_seat_accounts", "users"
   add_foreign_key "show_selections", "shows"
   add_foreign_key "show_selections", "users"
+  add_foreign_key "telecharge_accounts", "users"
 end

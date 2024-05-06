@@ -9,6 +9,7 @@ class User < ApplicationRecord
   has_many :show_selections, dependent: :destroy
   has_many :shows, through: :show_selections
   has_one :lucky_seat_account, dependent: :destroy
+  has_one :telecharge_account, dependent: :destroy
 
   has_secure_password
 

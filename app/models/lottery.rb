@@ -20,6 +20,7 @@ class Lottery < ApplicationRecord
   scope :upcoming_as_of, ->(time) { joins(:lottery_infos).merge(LotteryInfo.kept.upcoming_as_of(time)) }
   scope :broadway_direct, -> { joins(:show).merge(Show.broadway_direct) }
   scope :lucky_seat, -> { joins(:show).merge(Show.lucky_seat) }
+  scope :telecharge, -> { joins(:show).merge(Show.telecharge) }
 
   delegate :code, :name, to: :show, prefix: true
   delegate :status, :closes_at, :opens_at, :price_per_ticket, :ticket_limit,

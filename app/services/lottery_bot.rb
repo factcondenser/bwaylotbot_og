@@ -7,6 +7,8 @@ class LotteryBot
       LotteryBots::BroadwayDirect.new(show:, user:)
     when 'lucky_seat'
       LotteryBots::LuckySeat.new(show:, user:)
+    when 'telecharge'
+      LotteryBots::Telecharge.new(show:, user:)
     else
       raise UnrecognizedShowError
     end

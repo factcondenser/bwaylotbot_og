@@ -13,6 +13,7 @@ class Show < ApplicationRecord
   default_scope { kept }
   scope :broadway_direct, -> { where(provider: providers.fetch(:broadway_direct)) }
   scope :lucky_seat, -> { where(provider: providers.fetch(:lucky_seat)) }
+  scope :telecharge, -> { where(provider: providers.fetch(:telecharge)) }
 
   class << self
     Show.pluck(:code).each do |code|

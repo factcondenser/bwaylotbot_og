@@ -52,5 +52,7 @@ if Rails.env.development?
   admin_user = User.find_by(email: ENV.fetch('ADMIN_EMAIL'))
 
   LuckySeatAccount.create_with(email: ENV.fetch('LUCKY_SEAT_EMAIL'), password: ENV.fetch('LUCKY_SEAT_PASSWORD'))
-                  .find_or_create_by!(user_id: admin_user)
+                  .find_or_create_by!(user: admin_user)
+  TelechargeAccount.create_with(email: ENV.fetch('TELECHARGE_EMAIL'), password: ENV.fetch('TELECHARGE_PASSWORD'), provider: :facebook)
+                   .find_or_create_by!(user: admin_user)
 end

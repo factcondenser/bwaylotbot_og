@@ -1,6 +1,6 @@
 <div class="mx-auto md:w-2/3 w-full flex">
   <div class="mx-auto">
-    <%= render @user, shows: @shows, selected_show_ids: @selected_show_ids, lucky_seat_account: @lucky_seat_account %>
+    <%= render @user, shows: @shows, selected_show_ids: @selected_show_ids, lucky_seat_account: @lucky_seat_account, telecharge_account: @telecharge_account %>
 
     <% if policy(@user).edit? %>
       <%= link_to "Edit this user", edit_user_path(@user), class: "mt-2 rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
