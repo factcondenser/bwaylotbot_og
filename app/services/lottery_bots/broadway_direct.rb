@@ -2,9 +2,11 @@ module LotteryBots
   class BroadwayDirect < Base # rubocop:disable Metrics/ClassLength # It's easier to read this if it's not split up.
     BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
     DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
+    LOTTERIES_CLOSED_REGEX = /No upcoming lotteries/
 
     def track_lotteries
       driver.get("#{BASE_URL}/show/#{show.path}")
+      return if lotteries_closed?
 
       lottery_rows.map(&method(:track_lottery))
     ensure
@@ -23,10 +25,16 @@ module LotteryBots
 
     private
 
+    def lotteries_closed?
+      lottery_rows.first.text.match?(LOTTERIES_CLOSED_REGEX)
+    end
+
     def lottery_rows
+      return @lottery_rows if defined?(@lottery_rows)
+
       wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'lotteries-row']))
 
-      driver.find_elements(By.CLASS_NAME, 'lotteries-row')
+      @lottery_rows = driver.find_elements(By.CLASS_NAME, 'lotteries-row')
     end
 
     def track_lottery(lottery_row)

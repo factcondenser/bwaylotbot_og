@@ -33,14 +33,23 @@ $ EnterLotteriesSchedulerJob.perform_now
 ```
 
 > [!NOTE]
-> **Must validate first lottery registration for Broadway Direct**
-> 1) Enter a Broadway Direct lottery one time on your own and click on the validation link in the email they send you.
-> **Special instructions for Lucky Seat lotteries**
-> For The Book of Mormon, Hadestown, Moulin Rouge!, and Spamalot:
+> **Instructions for Broadway Direct lotteries**
+> For `Show.broadway_direct.pluck(&:name)`:
+> 1) The first time you enter a Broadway Direct lottery, you must click on the validation link in the email they send you. You
+>    only have to do this once.
+> **Instructions for Lucky Seat lotteries**
+> For `Show.lucky_seat.pluck(&:name)`:
 > 1) Create a Lucky Seat account at https://www.luckyseat.com/account/signup. NOTE: If you plan to claim your tickets in person,
 >    ensure the name on your account matches the name of the photo ID you will show when claiming your tickets.
 > 2) Sign in to your Lucky Seat account at least once.
 > 3) Provide your Lucky Seat email and password. These will only be used to enter Lucky Seat lotteries on your behalf.
+> **Instructions for Telecharge lotteries**
+> For `Show.telechard.pluck(&:name)`:
+> 1) Create a burner social media account using your real(?) first and last name and the email where you want to be notified
+>    about Telecharge lottery wins.
+> 2) Sign in to Telecharge lotteries using the burner social media account you created.
+> 3) Provide your Telecharge burner social media account email and password. These will only be used to enter Telecharge
+>    lotteries on your behalf.
 
 ## TODO:
 ### Production deployment
