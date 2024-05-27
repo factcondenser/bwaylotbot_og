@@ -74,7 +74,7 @@ module LotteryBots
       rescue StandardError => e
         raise e if i == (num - 1)
 
-        sleep 1
+        sleep 2**i
       end
     end
 

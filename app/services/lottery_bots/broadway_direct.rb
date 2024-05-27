@@ -113,7 +113,7 @@ module LotteryBots
       lottery = materialize_lottery(lottery_details)
       return if LotteryEntry.exists?(lottery:, user:)
 
-      tries(10) { entry_link.click }
+      tries(3) { entry_link.click }
 
       ticket_limit = parse_ticket_limit(lottery_details)
       fill_and_submit_entry_form(ticket_limit)
