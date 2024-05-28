@@ -53,7 +53,7 @@ module LotteryBots
       driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
       driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
 
-      tries(3) { checkbox.click }
+      tries(4) { checkbox.click }
     end
 
     def verify_recaptcha

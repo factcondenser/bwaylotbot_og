@@ -119,7 +119,7 @@ module LotteryBots
       return unless cookie_policy
 
       dismiss_button = cookie_policy.find_element(By.CLASS_NAME, 'dismissButton')
-      tries(3) { dismiss_button.click }
+      tries(4) { dismiss_button.click }
     end
 
     def cookie_policy
@@ -141,7 +141,7 @@ module LotteryBots
       select_all = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'selectAll']))
 
       action.move_to_element(select_all)
-      tries(3) { select_all.click }
+      tries(4) { select_all.click }
     end
 
     def select_number_of_tickets
@@ -150,20 +150,20 @@ module LotteryBots
       action.move_to_element(tickets)
       buttons = tickets.find_elements(By.TAG_NAME, 'button')
       add_button = buttons.find { |button| button.text == 'add_circle_outline' }
-      ticket_limit.times { tries(3) { add_button.click } }
+      ticket_limit.times { tries(4) { add_button.click } }
     end
 
     def click_submit_button
       submit_button = wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "button[type='submit']"]))
 
       action.move_to_element(submit_button)
-      tries(3) { submit_button.click }
+      tries(4) { submit_button.click }
     end
 
     def click_confirm_and_submit_button
       confirm_and_submit_button = wait_for(expected.presence_of_element_located([By.XPATH, "// span[contains(text(), 'Confirm and Submit')]"]))
 
-      tries(3) { confirm_and_submit_button.click }
+      tries(4) { confirm_and_submit_button.click }
     end
 
     def verify_entry_success

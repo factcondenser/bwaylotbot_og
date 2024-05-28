@@ -113,7 +113,7 @@ module LotteryBots
       lottery = materialize_lottery(lottery_details)
       return if LotteryEntry.exists?(lottery:, user:)
 
-      tries(3) { entry_link.click }
+      tries(4) { entry_link.click }
 
       ticket_limit = parse_ticket_limit(lottery_details)
       fill_and_submit_entry_form(ticket_limit)
@@ -160,7 +160,7 @@ module LotteryBots
       inputs['dlslot_dob_year'].send_keys(user.dob_year)
       inputs['dlslot_zip'].send_keys(user.zip_code)
       driver.execute_script("document.getElementById('dlslot_agree').style.zIndex = 1000")
-      tries(3) { inputs['dlslot_agree'].click }
+      tries(4) { inputs['dlslot_agree'].click }
     end
 
     def find_entry_inputs
