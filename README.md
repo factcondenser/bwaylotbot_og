@@ -31,6 +31,12 @@ $ TrackLotteriesSchedulerJob.perform_now
 ```ruby
 $ EnterLotteriesSchedulerJob.perform_now
 ```
+### Troubleshooting
+If you run into `This version of ChromeDriver only supports Chrome version X. Current browser version is Y` where Y is greater than X:
+1) Delete all files in `~/Library/Application\ Support/undetected_chromedriver`. This path will be different if not on MacOS.
+2) Set `user_multi_procs: false` in the driver constructor.
+3) Run the script once to regenerate the patched chromedriver we deleted in step 1.
+4) Set `user_multi_procs: true` in the driver constructor and try the script again.
 
 > [!NOTE]
 > **Instructions for Broadway Direct lotteries**

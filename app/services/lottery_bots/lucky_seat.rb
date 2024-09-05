@@ -140,14 +140,14 @@ module LotteryBots
     def select_all_lotteries
       select_all = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'selectAll']))
 
-      action.move_to_element(select_all)
+      driver.execute_script('arguments[0].scrollIntoView();', select_all) # action.scroll_to_element(select_all)
       tries(4) { select_all.click }
     end
 
     def select_number_of_tickets
       tickets = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'tickets']))
 
-      action.move_to_element(tickets)
+      driver.execute_script('arguments[0].scrollIntoView();', tickets) # action.scroll_to_element(tickets)
       buttons = tickets.find_elements(By.TAG_NAME, 'button')
       add_button = buttons.find { |button| button.text == 'add_circle_outline' }
       ticket_limit.times { tries(4) { add_button.click } }
@@ -156,7 +156,7 @@ module LotteryBots
     def click_submit_button
       submit_button = wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "button[type='submit']"]))
 
-      action.move_to_element(submit_button)
+      driver.execute_script('arguments[0].scrollIntoView();', submit_button) # action.scroll_to_element(submit_button)
       tries(4) { submit_button.click }
     end
 
