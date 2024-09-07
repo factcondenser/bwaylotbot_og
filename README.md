@@ -66,14 +66,17 @@ If you run into `This version of ChromeDriver only supports Chrome version X. Cu
   - [ ] If headful causes issues, make it work in headless mode: https://github.com/ultrafunkamsterdam/undetected-chromedriver/issues/589.
   - [ ] Set up Sidekiq/Resque on Heroku: https://gist.github.com/efrapp/1290af276c55086a40c92a3bef9573b5.
   - [ ] Integrate Sidekiq/Resque + Rollbar: https://docs.rollbar.com/docs/sidekiq-integration.
+  - [ ] Retry jobs on failure
 ### User features
-- [ ] Support Lucky Seat lotteries.
+- [x] Support Lucky Seat lotteries.
+- [ ] Support Telecharge lotteries.
 - [ ] Show most recent price and ticket limit in ShowSelection form.
 - [ ] Allow setting ticket qty (up to LotteryInfo#ticket_limit) for ShowSelection. If the ticket_limit changes, notify user and/or do best to accommodate. Currently always enters with max qty (user is required to buy all or none; excess can be sold on Theatr app).
 - [ ] Allow setting max price so user will only be entered in lotteries for which total cost <= max price.
 - [ ] Notify user (via email - or push one day) about lotteries they were entered into that day.
 - [ ] Don't require dob on sign up(?) - might need to keep if Lucky Seat also requires this.
 - [ ] Only require zip code if no Lucky Seat account(?)
+- [ ] Track `draws_at` and `purchase_period` when available
 ### Code quality
 - [ ] Use `has_secure_token :confirm_token` instead of rolling my own token.
 - [ ] Audit authorization logic for all endpoints.
