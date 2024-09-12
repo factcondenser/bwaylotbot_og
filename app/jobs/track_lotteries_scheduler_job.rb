@@ -1,7 +1,7 @@
 class TrackLotteriesSchedulerJob < ApplicationJob
   def perform
-    Show.pluck(:code).each do |show_code|
-      TrackLotteriesJob.perform_later(show_code:)
+    Show.providers.each_key do |provider|
+      TrackLotteriesJob.perform_later(provider:)
     end
   end
 end

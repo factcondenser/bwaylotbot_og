@@ -45,6 +45,16 @@ class User < ApplicationRecord
   def dob_month = date_of_birth.strftime('%m')
   def dob_year = date_of_birth.strftime('%Y')
 
+  def should_enter_lotteries_for_show?(show:)
+    return false if shows.exclude?(show)
+
+    unentered_open_lotteries_for_show(show:).any?
+  end
+
+  def unentered_open_lotteries_for_show(show:)
+    show.lotteries.open - lotteries.public_send(show.code)
+  end
+
   private
 
   def generate_confirm_token!

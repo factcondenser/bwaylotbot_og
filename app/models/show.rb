@@ -8,7 +8,7 @@ class Show < ApplicationRecord
   validates :code, :name, :path, presence: true, uniqueness: true
   validate :code_is_not_existing_class_method
 
-  enum :provider, {broadway_direct: 0, lucky_seat: 1}
+  enum :provider, {broadway_direct: 0, lucky_seat: 1, telecharge: 2}
 
   default_scope { kept }
   scope :broadway_direct, -> { where(provider: providers.fetch(:broadway_direct)) }

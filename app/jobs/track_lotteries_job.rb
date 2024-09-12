@@ -1,10 +1,7 @@
 class TrackLotteriesJob < ApplicationJob
-  def perform(show_code:)
+  def perform(provider:)
     return if ENV['TRACK_LOTTERIES_JOB_DISABLED'].present?
 
-    show = Show.find_by(code: show_code)
-    return unless show
-
-    TrackLotteriesService.new(show:).call
+    "LotteryBots::#{provider.camelize}::TrackLotteries".constantize.call
   end
 end
