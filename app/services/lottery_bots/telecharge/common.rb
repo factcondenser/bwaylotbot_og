@@ -24,7 +24,12 @@ module LotteryBots
         end
 
         switch_to_social_toaster_iframe
-        wait_for(expected.presence_of_element_located([By.XPATH, "//a[@href=\"#{LOTTERY_PAGE_PATH}\"]"]))
+        begin
+          wait_for(expected.presence_of_element_located([By.XPATH, "//a[@href=\"#{LOTTERY_PAGE_PATH}\"]"]))
+        rescue StandardError => e
+          # TODO: figure out a way to recover from this link not showing up
+          debugger
+        end
       end
 
       def switch_to_social_toaster_iframe

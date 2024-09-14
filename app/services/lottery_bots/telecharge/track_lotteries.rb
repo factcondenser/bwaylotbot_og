@@ -40,9 +40,9 @@ module LotteryBots
       def lottery_rows
         return @lottery_rows if defined?(@lottery_rows)
 
-        wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'lottery_show']))
+        lottery_events_block = wait_for(expected.presence_of_element_located([By.ID, 'lottery_block_events']))
 
-        @lottery_rows = driver.find_elements(By.CLASS_NAME, 'lottery_show')
+        @lottery_rows = lottery_events_block.find_elements(By.CLASS_NAME, 'lottery_show')
       end
 
       def track_lottery(lottery_row)
