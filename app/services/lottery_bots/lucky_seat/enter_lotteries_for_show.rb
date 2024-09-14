@@ -15,8 +15,6 @@ module LotteryBots
       private_class_method :new
 
       def call
-        return unless user.should_enter_lotteries_for_show?(show:)
-
         driver.get("#{BASE_URL}/shows/#{show.path}")
 
         fill_and_submit_entry_form

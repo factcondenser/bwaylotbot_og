@@ -15,8 +15,6 @@ module LotteryBots
       private_class_method :new
 
       def call
-        return unless user.should_enter_lotteries_for_show?(show:)
-
         driver.get("#{BASE_URL}/show/#{show.path}")
 
         lottery_rows.each { |lottery_row| enter_lottery(lottery_row) }

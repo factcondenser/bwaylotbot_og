@@ -20,6 +20,8 @@ module LotteryBots
         login(user)
 
         Show.lucky_seat.each do |show|
+          next unless user.should_enter_lotteries_for_show?(show:)
+
           EnterLotteriesForShow.call(user:, show:, driver:)
         end
       ensure

@@ -25,6 +25,10 @@ module LotteryBots
         show_time_text = lottery_details[0].text.strip
         Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.strptime(show_time_text, DATE_TIME_FORMAT) }
       end
+
+      def parse_ticket_limit(lottery_details)
+        lottery_details[2].text.strip.to_i
+      end
     end
   end
 end

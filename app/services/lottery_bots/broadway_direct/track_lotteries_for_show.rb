@@ -80,10 +80,6 @@ module LotteryBots
         end
       end
 
-      def parse_ticket_limit(lottery_details)
-        lottery_details[2].text.strip.to_i
-      end
-
       def parse_price_per_ticket(lottery_details)
         lottery_details[3].text.strip.to_money
       end
