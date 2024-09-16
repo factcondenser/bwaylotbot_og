@@ -73,13 +73,13 @@ module LotteryBots
       end
 
       def click_confirm_and_submit_button
-        confirm_and_submit_button = wait_for(expected.presence_of_element_located([By.XPATH, "// span[contains(text(), 'Confirm and Submit')]"]))
+        confirm_and_submit_button = wait_for(expected.presence_of_element_located([By.XPATH, "//span[contains(text(), 'Confirm and Submit')]"]))
 
         tries(4) { confirm_and_submit_button.click }
       end
 
       def verify_entry_success
-        wait_for(expected.presence_of_element_located([By.XPATH, "// h2[contains(text(), 'We have received your entry!')]"]))
+        wait_for(expected.presence_of_element_located([By.XPATH, "//h2[contains(text(), 'We have received your entry!')]"]))
       end
 
       def record_lottery_entries

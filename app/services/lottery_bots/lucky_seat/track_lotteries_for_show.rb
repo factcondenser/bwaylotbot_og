@@ -75,20 +75,8 @@ module LotteryBots
         @next_closes_at ||= Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.zone.parse(info_texts['ENTRIES CLOSE']) }
       end
 
-      def ticket_limit
-        @ticket_limit ||= info_texts['TICKET LIMIT'].to_i
-      end
-
       def price_per_ticket
         @price_per_ticket ||= info_texts['PRICE'].to_money
-      end
-
-      def info_texts
-        @info_texts ||= driver.find_elements(By.CLASS_NAME, 'row').map(&:text)
-                              .each_with_object({}) do |text, hsh|
-                                key, val = text.split("\n")
-                                hsh[key] = val
-                              end
       end
     end
   end

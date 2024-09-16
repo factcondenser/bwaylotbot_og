@@ -34,8 +34,7 @@ module LotteryBots
 
         tries(4) { entry_link.click }
 
-        ticket_limit = parse_ticket_limit(lottery_details)
-        fill_and_submit_entry_form(ticket_limit)
+        fill_and_submit_entry_form(lottery.ticket_limit)
 
         LotteryEntry.create!(lottery:, user:)
       rescue RecaptchaRequiresSolvingError
@@ -107,11 +106,11 @@ module LotteryBots
         return if pause_for(expected_entry_success_header, WAIT_TIMEOUT_IN_SECONDS)
 
         # The user has not yet verified their email with Broadway Direct.
-        wait_for(expected.presence_of_element_located([By.XPATH, '// h2[contains(text(), "You’re almost done!")]']))
+        wait_for(expected.presence_of_element_located([By.XPATH, '//h2[contains(text(), "You’re almost done!")]']))
       end
 
       def expected_entry_success_header
-        expected.presence_of_element_located([By.XPATH, "// h3[contains(text(), 'Your lottery entry has been received!')]"])
+        expected.presence_of_element_located([By.XPATH, "//h3[contains(text(), 'Your lottery entry has been received!')]"])
       end
 
       def close_entry_form_link

@@ -24,6 +24,18 @@ module LotteryBots
       def admin_user
         @admin_user ||= User.admin.sample
       end
+
+      def ticket_limit
+        @ticket_limit ||= info_texts['TICKET LIMIT'].to_i
+      end
+
+      def info_texts
+        @info_texts ||= driver.find_elements(By.CLASS_NAME, 'row').map(&:text)
+                              .each_with_object({}) do |text, hsh|
+                                key, val = text.split("\n")
+                                hsh[key] = val
+                              end
+      end
     end
   end
 end
