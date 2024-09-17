@@ -11,25 +11,11 @@ module LotteryBots
 
       private
 
-      def login(login_user)
+      def login(account)
         switch_to_social_toaster_iframe
 
-        switch_to_login_provider_window(login_user) do
-          wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "input[name='email']"]))
-
-          login_input('email').send_keys(login_user.telecharge_account.email)
-          login_input('pass').send_keys(login_user.telecharge_account.password)
-          login_input('login').click
-
-          begin
-            continue_button_wrapper = wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "div[role='button']:not([aria-disabled='true'])"]))
-          rescue StandardError => e
-            # TODO: figure out a way to recover from this link not showing up
-            debugger
-            # driver.get(LOTTERY_PAGE_URL)
-          end
-          continue_button = continue_button_wrapper.find_element(By.XPATH, "//span[contains(text(), 'Continue as ')]")
-          continue_button.click
+        switch_to_login_provider_window(account) do
+          send("fill_and_submit_login_form_#{account.provider}", account)
         end
 
         switch_to_social_toaster_iframe
@@ -43,11 +29,11 @@ module LotteryBots
         wait_for(expected.frame_to_be_available_and_switch_to_it([By.ID, 'st-window']))
       end
 
-      def switch_to_login_provider_window(login_user)
+      def switch_to_login_provider_window(account)
         original_window = driver.current_window_handle
         num_windows = driver.window_handles.count # TODO: maybe raise error if driver.window_handles.count != 1
 
-        login_button(login_user).click
+        login_button(account).click
         wait_for(expected.number_of_windows_to_be(num_windows + 1))
 
         new_window = driver.window_handles.find { |window_handle| window_handle != original_window }
@@ -58,22 +44,35 @@ module LotteryBots
         driver.switch_to.window(original_window)
       end
 
-      def login_button(login_user)
-        id = "st_campaign_cta_signup_button_#{login_user.telecharge_account.provider}"
+      def login_button(account)
+        id = "st_campaign_cta_signup_button_#{account.provider}"
         wait_for(expected.presence_of_element_located([By.ID, id]))
       end
 
-      def fill_and_submit_login_form(login_user)
+      def fill_and_submit_login_form_facebook(account)
         wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "input[name='email']"]))
 
-        login_input('email').send_keys(login_user.telecharge_account.email)
-        login_input('pass').send_keys(login_user.telecharge_account.password)
+        login_input('email').send_keys(account.email)
+        login_input('pass').send_keys(account.password)
         login_input('login').click
+
+        begin
+          continue_button = wait_for(expected.element_to_be_clickable([By.CSS_SELECTOR, "div[role='button'][aria-label^='Continue as ']"]))
+        rescue StandardError => e
+          # TODO: figure out a way to recover from this link not showing up
+          debugger
+          # driver.get(LOTTERY_PAGE_URL)
+        end
+        continue_button.click
       end
 
       def login_input(name)
         driver.find_element(By.CSS_SELECTOR, "input[name='#{name}']")
       end
+
+      def fill_and_submit_login_form_linkedin(account); end
+
+      def fill_and_submit_login_form_twitter(account); end
 
       def click_continue_as_button
         continue_button = wait_for(expected.presence_of_element_located([By.XPATH, "//span[contains(text(), 'Continue as ')]"]))

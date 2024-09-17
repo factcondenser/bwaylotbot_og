@@ -42,9 +42,9 @@
       <% end %>
     <% end %>
 
-    <% if telecharge_account %>
+    <% telecharge_accounts.each do |telecharge_account| %>
       <p class="my-5">
-        <strong class="font-medium mb-1">Telecharge email:</strong> <%= telecharge_account.email %>
+        <strong class="font-medium mb-1">Telecharge email (<%= telecharge_account.pretty_provider %>):</strong> <%= telecharge_account.email %>
         <% if policy(telecharge_account).edit? %>
           <%= link_to edit_telecharge_account_path(telecharge_account) do %>
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 stroke-blue-500 inline relative bottom-0.5">
@@ -60,12 +60,11 @@
           <% end %>
         <% end %>
       </p>
-    <% else %>
-      <% if policy(TelechargeAccount).new? %>
-        <p class="my-5">
-          <%= link_to "Add Telecharge account info", new_telecharge_account_path(user_id: user.id), class: "text-blue-500" %>
-        </p>
-      <% end %>
+    <% end %>
+    <% if policy(TelechargeAccount).new? && (telecharge_accounts.length < TelechargeAccount::MAX_ACCOUNTS) %>
+      <p class="my-5">
+        <%= link_to "Add Telecharge account info", new_telecharge_account_path(user_id: user.id), class: "text-blue-500" %>
+      </p>
     <% end %>
   <% end %>
 

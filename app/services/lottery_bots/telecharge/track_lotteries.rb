@@ -12,7 +12,7 @@ module LotteryBots
       def call
         driver.get(BASE_URL)
 
-        login(admin_user)
+        login(admin_user.telecharge_accounts.facebook.sole) # TODO: support other providers
 
         driver.get(LOTTERY_PAGE_URL)
 

@@ -8,8 +8,8 @@ class User < ApplicationRecord
   has_many :lotteries, through: :lottery_entries
   has_many :show_selections, dependent: :destroy
   has_many :shows, through: :show_selections
+  has_many :telecharge_accounts, dependent: :destroy
   has_one :lucky_seat_account, dependent: :destroy
-  has_one :telecharge_account, dependent: :destroy
 
   has_secure_password
 
