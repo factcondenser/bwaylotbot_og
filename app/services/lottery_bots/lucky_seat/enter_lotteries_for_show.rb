@@ -39,37 +39,45 @@ module LotteryBots
       end
 
       def dismiss_cookie_policy
-        return unless cookie_policy
+        dismiss_button = find_cookie_policy_dismiss_button
+        return unless dismiss_button
 
-        dismiss_button = cookie_policy.find_element(By.CLASS_NAME, 'dismissButton')
         tries(4) { dismiss_button.click }
       end
 
+      def find_cookie_policy_dismiss_button
+        cookie_policy&.find_element(By.CLASS_NAME, 'dismissButton')
+      rescue StandardError => e
+        raise e unless e.message.include?('NoSuchElementException')
+
+        nil
+      end
+
       def cookie_policy
-        @cookie_policy ||= pause_for(expected.presence_of_element_located([By.TAG_NAME, 'app-cookie-policy']))
+        pause_for(expected.presence_of_element_located([By.TAG_NAME, 'app-cookie-policy']))
       end
 
       def select_all_lotteries
         select_all = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'selectAll']))
 
-        driver.execute_script('arguments[0].scrollIntoView();', select_all) # action.scroll_to_element(select_all)
-        tries(4) { select_all.click }
+        scroll_to_element(select_all) # action.scroll_to_element(select_all)
+        tries(2) { select_all.click }
       end
 
       def select_number_of_tickets
         tickets = wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'tickets']))
-
-        driver.execute_script('arguments[0].scrollIntoView();', tickets) # action.scroll_to_element(tickets)
         buttons = tickets.find_elements(By.TAG_NAME, 'button')
         add_button = buttons.find { |button| button.text == 'add_circle_outline' }
-        ticket_limit.times { tries(4) { add_button.click } }
+
+        scroll_to_element(add_button) # action.scroll_to_element(tickets)
+        ticket_limit.times { tries(2) { add_button.click } }
       end
 
       def click_submit_button
         submit_button = wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "button[type='submit']"]))
 
-        driver.execute_script('arguments[0].scrollIntoView();', submit_button) # action.scroll_to_element(submit_button)
-        tries(4) { submit_button.click }
+        scroll_to_element(submit_button) # action.scroll_to_element(submit_button)
+        tries(2) { submit_button.click }
       end
 
       def click_confirm_and_submit_button

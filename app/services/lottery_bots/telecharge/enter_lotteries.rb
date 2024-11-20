@@ -45,10 +45,10 @@ module LotteryBots
         Select.new(ticket_select).select_by_visible_text("#{ticket_limit} tickets")
 
         entry_link = lottery_row.find_element(By.LINK_TEXT, 'ENTER')
-        driver.execute_script('arguments[0].scrollIntoView();', entry_link) # action.scroll_to_element(entry_link)
-        tries(4) { entry_link.click }
+        scroll_to_element(entry_link) # action.scroll_to_element(entry_link)
+        tries(2) { entry_link.click }
 
-        tries(4) { lottery_row.find_element(By.XPATH, '//div[contains(text(), "Lottery Entered!")]') }
+        tries(2) { lottery_row.find_element(By.XPATH, '//div[contains(text(), "Lottery Entered!")]') }
       end
     end
   end

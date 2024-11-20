@@ -46,10 +46,11 @@ gem 'bootsnap', require: false
 
 gem 'discard', '~> 1.3.0'
 gem 'faraday', '~> 2.9.0'
+gem 'money-rails', '~> 1.15.0'
 gem 'pundit', '~> 2.3.1'
 gem 'pycall', '~> 1.5.1'
 gem 'resque', '~> 2.6.0'
-# gem 'resque-scheduler', '~> 4.10.1'
+gem 'resque-scheduler', '~> 4.10.1'
 gem 'rollbar', '~> 3.5.2'
 gem 'selenium-webdriver', '~> 4.17'
 gem 'sidekiq', '~> 7.2.2'
@@ -63,7 +64,6 @@ group :development, :test do
   gem 'factory_bot_rails', '~> 6.4.3'
   gem 'faker', '~> 3.2.3'
   gem 'letter_opener', '~> 1.9.0'
-  gem 'money-rails', '~> 1.15.0'
   gem 'rspec-rails', '~> 6.1.1'
   gem 'shoulda-matchers', '~> 6.1.0'
 end

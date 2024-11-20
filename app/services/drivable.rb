@@ -10,6 +10,7 @@ module Drivable
 
   PAUSE_TIMEOUT_IN_SECONDS = 1
   WAIT_TIMEOUT_IN_SECONDS = 10
+  SCROLL_TO_ELEMENT_SLEEP_SECONDS = 1
   # MANUAL_RECAPTCHA_PAUSE_TIMEOUT_IN_SECONDS = 1
   MANUAL_RECAPTCHA_PAUSE_TIMEOUT_IN_SECONDS = 30.minutes.to_i
 
@@ -44,8 +45,9 @@ module Drivable
 
     driver.execute_script("els = document.getElementsByClassName('recaptcha-checkbox-checkmark');")
     driver.execute_script('for(let el of els) { el.style.zIndex = 1000; }')
+    scroll_to_element(checkbox)
 
-    tries(4) { checkbox.click }
+    tries(2) { checkbox.click }
   end
 
   def verify_recaptcha
@@ -57,6 +59,11 @@ module Drivable
 
   def expected_recaptcha_checkmark
     expected.presence_of_element_located([By.CLASS_NAME, 'recaptcha-checkbox-checked'])
+  end
+
+  def scroll_to_element(element)
+    driver.execute_script("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", element)
+    sleep SCROLL_TO_ELEMENT_SLEEP_SECONDS
   end
 
   def tries(num)
