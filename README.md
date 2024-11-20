@@ -19,9 +19,12 @@ $ bin/dev
 ```zsh
 $ bundle exec sidekiq
 ``` -->
-Start Resque (visible at /admin/resque):
+Start Resque and Resque Scheduler (visible at /admin/resque):
 ```zsh
-$ COUNT=2 QUEUE=* bin/rails resque:workers
+$ bin/resque
+```
+```zsh
+$ bin/schedule
 ```
 ### Track lotteries
 ```ruby
@@ -69,7 +72,10 @@ If you run into `This version of ChromeDriver only supports Chrome version X. Cu
   - [ ] Retry jobs on failure
 ### User features
 - [x] Support Lucky Seat lotteries.
-- [ ] Support Telecharge lotteries.
+- [x] Support Telecharge lotteries.
+- [ ] Support Lincoln Center lotteries?
+- [ ] Support TodayTix lotteries (appium).
+- [ ] Support Hamilton lottery (appium).
 - [ ] Show most recent price and ticket limit in ShowSelection form.
 - [ ] Allow setting ticket qty (up to LotteryInfo#ticket_limit) for ShowSelection. If the ticket_limit changes, notify user and/or do best to accommodate. Currently always enters with max qty (user is required to buy all or none; excess can be sold on Theatr app).
 - [ ] Allow setting max price so user will only be entered in lotteries for which total cost <= max price.
@@ -78,6 +84,8 @@ If you run into `This version of ChromeDriver only supports Chrome version X. Cu
 - [ ] Only require zip code if no Lucky Seat account(?)
 - [ ] Track `draws_at` and `purchase_period` when available
 ### Code quality
+- [ ] Consolidate `LuckySeatAccount` and `TelechargeAccount` (just `Login`; provider enum - lucky_seat, facebook, linkedin, twitter)
+  - [ ] Reuse Facebook and Twitter logins for both Telecharge and Lincoln Center
 - [ ] Use `has_secure_token :confirm_token` instead of rolling my own token.
 - [ ] Audit authorization logic for all endpoints.
 - [ ] Add specs for signup/signin, confirmation, models, services, and jobs.
