@@ -62,6 +62,7 @@ module Drivable
   end
 
   def scroll_to_element(element)
+    # TODO: (once it's fixed) replace with `action.scroll_to_element(element)`
     driver.execute_script("arguments[0].scrollIntoView({behavior: 'auto', block: 'center', inline: 'center'});", element)
     sleep SCROLL_TO_ELEMENT_SLEEP_SECONDS
   end

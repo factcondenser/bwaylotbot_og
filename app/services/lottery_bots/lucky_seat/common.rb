@@ -13,7 +13,7 @@ module LotteryBots
         login_input('email').send_keys(login_user.lucky_seat_account.email)
         login_input('password').send_keys(login_user.lucky_seat_account.password)
 
-        submit_button = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
+        submit_button = driver.find_element(By.CSS_SELECTOR, "input[type='submit']")
         submit_button.click
       end
 
@@ -26,15 +26,11 @@ module LotteryBots
       end
 
       def ticket_limit
-        @ticket_limit ||= info_texts['TICKET LIMIT'].to_i
+        @ticket_limit ||= info_text.match(/Ticket limit\n(\d+) per winner/).captures.first.to_i
       end
 
-      def info_texts
-        @info_texts ||= driver.find_elements(By.CLASS_NAME, 'row').map(&:text)
-                              .each_with_object({}) do |text, hsh|
-                                key, val = text.split("\n")
-                                hsh[key] = val
-                              end
+      def info_text
+        @info_text ||= driver.find_element(By.CLASS_NAME, 'more-info__text').text
       end
     end
   end

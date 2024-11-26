@@ -13,8 +13,7 @@ module LotteryBots
       private_class_method :new
 
       def call
-        return unless user.lucky_seat_account
-        return unless Show.lucky_seat.any? { |show| user.should_enter_lotteries_for_show?(show:) }
+        return unless user.should_enter_lotteries_for_lucky_seat?
 
         driver.get("#{BASE_URL}/account/login")
 

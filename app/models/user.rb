@@ -45,6 +45,10 @@ class User < ApplicationRecord
   def dob_month = date_of_birth.strftime('%m')
   def dob_year = date_of_birth.strftime('%Y')
 
+  def should_enter_lotteries_for_lucky_seat?
+    lucky_seat_account.present? && Show.lucky_seat.any? { |show| should_enter_lotteries_for_show?(show:) }
+  end
+
   def should_enter_lotteries_for_show?(show:)
     return false if shows.exclude?(show)
 

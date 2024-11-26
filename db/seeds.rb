@@ -12,6 +12,7 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
   [
     {code: :aladdin, name: 'Aladdin', path: 'aladdin', provider: :broadway_direct},
     {code: :back_to_the_future, name: 'Back to the Future: The Musical', path: nil, provider: :telecharge},
+    {code: :blood_quilt, name: 'The Blood Quilt', path: nil, provider: :telecharge},
     {code: :book_of_mormon, name: 'The Book of Mormon', path: 'thebookofmormon-newyork', provider: :lucky_seat},
     {code: :cabaret, name: 'Cabaret at the Kit Kat Club', path: 'cabaretatthekitkatclub-newyork-2023Oct', provider: :lucky_seat},
     {code: :dnd, name: 'Dungeons & Dragons: The Twenty-Sided Tavern', path: nil, provider: :telecharge},
@@ -45,6 +46,8 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
     {code: :suffs, name: 'Suffs', path: nil, provider: :telecharge},
     {code: :sunset_blvd, name: 'Sunset Blvd.', path: 'sunsetblvd-newyork-2024Sep', provider: :lucky_seat},
     {code: :sweeney_todd, name: 'Sweeney Todd: The Demon Barber of Fleet Street', path: 'sweeney-todd-ny', provider: :broadway_direct},
+    {code: :swept_away, name: 'Swept Away', path: nil, provider: :telecharge},
+    {code: :teeth, name: 'Teeth', path: nil, provider: :telecharge},
     {code: :tommy, name: "The Who's Tommy", path: 'tommy-ny', provider: :broadway_direct},
     {code: :water_for_elephants, name: 'Water for Elephants', path: nil, provider: :telecharge},
     {code: :wicked, name: 'Wicked', path: 'wicked', provider: :broadway_direct},

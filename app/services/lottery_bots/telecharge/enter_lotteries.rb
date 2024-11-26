@@ -45,7 +45,7 @@ module LotteryBots
         Select.new(ticket_select).select_by_visible_text("#{ticket_limit} tickets")
 
         entry_link = lottery_row.find_element(By.LINK_TEXT, 'ENTER')
-        scroll_to_element(entry_link) # action.scroll_to_element(entry_link)
+        scroll_to_element(entry_link)
         tries(2) { entry_link.click }
 
         tries(2) { lottery_row.find_element(By.XPATH, '//div[contains(text(), "Lottery Entered!")]') }

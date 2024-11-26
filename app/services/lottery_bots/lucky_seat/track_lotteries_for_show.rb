@@ -4,7 +4,9 @@ module LotteryBots
       include Common
 
       DATE_TIME_FORMAT = '%A, %B %e, %Y %l:%M %p'.freeze # e.g. 'Friday, March 9, 2024 7:00 PM'
+      DATE_REGEX = /(#{Date::DAYNAMES.join('|')}), (#{Date::MONTHNAMES.compact.join('|')}) (#{[*(1..31)].join('|')}), \d{4}/
       TIME_REGEX = /1?\d:[0-5]\d [AP]M/
+      DATE_TIME_REGEX = /#{DATE_REGEX.source}\s+#{TIME_REGEX.source}/
       LOTTERIES_CLOSED_REGEX = /CHECK BACK LATER!/
 
       def self.call(show:, driver:)
@@ -29,19 +31,20 @@ module LotteryBots
       attr_reader :show, :driver
 
       def lotteries_closed?
-        wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'rowHeader']))
+        false # TODO: Eventually reimplement this post Lucky Seat redesign
+        # wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'rowHeader']))
 
-        row_headers = driver.find_elements(By.CLASS_NAME, 'rowHeader')
-        row_headers.first.text.match?(LOTTERIES_CLOSED_REGEX)
+        # row_headers = driver.find_elements(By.CLASS_NAME, 'rowHeader')
+        # row_headers.first.text.match?(LOTTERIES_CLOSED_REGEX)
       end
 
       def lottery_rows
-        rows = entry_form.find_elements(By.CLASS_NAME, 'row')
-        rows.select { |row| row.text.match?(TIME_REGEX) }
+        divs = entry_form.find_elements(By.TAG_NAME, 'div')
+        divs.select { |div| div.text.match?(DATE_TIME_REGEX) }
       end
 
       def entry_form
-        wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'entryForm']))
+        wait_for(expected.presence_of_element_located([By.XPATH, "//div[@class='w-full']"]))
       end
 
       def track_lottery(lottery_row)
@@ -72,11 +75,19 @@ module LotteryBots
       end
 
       def next_closes_at
-        @next_closes_at ||= Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.zone.parse(info_texts['ENTRIES CLOSE']) }
+        @next_closes_at ||= Time.use_zone(Constants::EASTERN_TIME_ZONE) { Time.zone.parse(next_closes_at_string) }
+      end
+
+      def next_closes_at_string
+        info_text.match(/Entries close\n(#{DATE_TIME_REGEX.source})/).captures.first
       end
 
       def price_per_ticket
-        @price_per_ticket ||= info_texts['PRICE'].to_money
+        @price_per_ticket ||= price_per_ticket_text.match(/Enter for a chance to purchase (\$.+) Lucky Seats/).captures.first.to_money
+      end
+
+      def price_per_ticket_text
+        driver.find_element(By.XPATH, "//p[contains(text(), 'purchase $')]").text
       end
     end
   end
