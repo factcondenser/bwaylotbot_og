@@ -12,5 +12,5 @@ bundle exec rails assets:clean
 bundle exec rails db:migrate
 
 # Install required Python packages
-pip install selenium
-pip install undetected-chromedriver
+pip3 install selenium
+pip3 install undetected-chromedriver
