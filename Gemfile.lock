@@ -380,7 +380,7 @@ DEPENDENCIES
   importmap-rails
   letter_opener (~> 1.9.0)
   money-rails (~> 1.15.0)
-  pg (~> 1.1)
+  pg (~> 1.5)
   propshaft
   puma (>= 5.0)
   pundit (~> 2.3.1)

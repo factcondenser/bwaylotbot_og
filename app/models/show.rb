@@ -1,11 +1,15 @@
 class Show < ApplicationRecord
   include Discard::Model
 
+  CODE_TO_DISPLAY_NAME = {
+    mama_im_a_big_girl_now: "Mama, I'm a Big Girl Now!",
+  }.freeze
+
   has_many :lotteries, dependent: :destroy
   has_many :show_selections, dependent: :destroy
   has_many :users, through: :show_selections
 
-  validates :code, :name, :path, presence: true, uniqueness: true
+  validates :code, :name, presence: true, uniqueness: true
   validate :code_is_not_existing_class_method
 
   enum :provider, {broadway_direct: 0, lucky_seat: 1, telecharge: 2}
@@ -23,6 +27,10 @@ class Show < ApplicationRecord
         find_by(code:)
       end
     end
+  end
+
+  def display_name
+    CODE_TO_DISPLAY_NAME[code.to_sym] || name
   end
 
   private

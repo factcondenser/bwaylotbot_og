@@ -6,6 +6,6 @@
                        checked: selected_show_ids.include?(show.id),
                        class: "appearance-none checked:bg-blue-600 checked:border-transparent",
                        onclick: "this.form.submit()" %>
-    <%= form.label :selected, show.name %>
+    <%= form.label :selected, show.display_name %>
   <% end %>
 </li>
