@@ -11,5 +11,5 @@ bundle exec rails assets:clean
 # Uncomment the following line:
 bundle exec rails db:migrate
 
-# Install required Python packages
-# export PATH="/opt/render/project/poetry/bin:$PATH"
+poetry add selenium
+poetry add undetected-chromedriver

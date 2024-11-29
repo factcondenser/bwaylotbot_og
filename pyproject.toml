@@ -1,5 +1,0 @@
-[tool.poetry]
-packages = [
-    { include = "selenium" },
-    { include = "undetected-chromedriver" },
-]
