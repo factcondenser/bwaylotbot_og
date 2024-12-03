@@ -47,6 +47,7 @@ gem 'bootsnap', require: false
 gem 'discard', '~> 1.3.0'
 gem 'faraday', '~> 2.9.0'
 gem 'money-rails', '~> 1.15.0'
+gem 'postmark-rails', '~> 0.22.1'
 gem 'pundit', '~> 2.3.1'
 gem 'pycall', '~> 1.5.1'
 gem 'resque', '~> 2.6.0'

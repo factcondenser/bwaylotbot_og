@@ -66,6 +66,8 @@ Rails.application.configure do
   config.active_job.queue_name_prefix = 'bwaylotbot_production'
 
   config.action_mailer.default_url_options = {host: 'bwaylotbot.com'}
+  config.action_mailer.delivery_method = :postmark
+  config.action_mailer.postmark_settings = {api_token: ENV.fetch('POSTMARK_SERVER_API_TOKEN', nil)}
   config.action_mailer.perform_caching = false
 
   # Ignore bad email addresses and do not raise email delivery errors.
