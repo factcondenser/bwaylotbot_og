@@ -1,0 +1,9 @@
+<div class="mx-auto md:w-2/3 w-full">
+  <h1 class="font-bold text-4xl">Send password reset email</h1>
+
+  <%= render "form_for_create", password_reset: @password_reset %>
+
+  <div class="my-5">
+    <%= link_to "Back to sign in.", new_session_path, class: "text-blue-500" %>
+  </div>
+</div>

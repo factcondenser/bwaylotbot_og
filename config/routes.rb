@@ -20,6 +20,7 @@ Rails.application.routes.draw do
 
   resources :confirmations, only: %i[show new create]
   resources :lucky_seat_accounts, only: %i[new edit create update destroy]
+  resources :password_resets, only: %i[new edit create update]
   resources :sessions, only: %i[new create destroy]
   resources :show_selections, only: %i[create]
   resources :telecharge_accounts, only: %i[new edit create update destroy]

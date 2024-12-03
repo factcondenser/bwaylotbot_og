@@ -5,6 +5,10 @@ class UserMailer < ApplicationMailer
     mail(to: @user.email, subject: 'Welcome to BwayLotBot')
   end
 
+  def password_reset
+    mail(to: @user.email, subject: 'Reset your BwayLotBot password')
+  end
+
   private
 
   def set_user
