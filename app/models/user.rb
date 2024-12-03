@@ -3,6 +3,7 @@ class User < ApplicationRecord
     markpan@live.com
   ].freeze
   CONFIRM_PERIOD = 2.days
+  PASSWORD_RESET_PERIOD = 1.hour
 
   has_many :lottery_entries, dependent: :destroy
   has_many :lotteries, through: :lottery_entries
@@ -16,6 +17,7 @@ class User < ApplicationRecord
   validates :confirm_token, uniqueness: true, allow_blank: true
   validates :email, uniqueness: true, format: VALID_EMAIL_REGEX
   validates :first_name, :last_name, :date_of_birth, presence: true
+  validates :password_reset_token, uniqueness: true, allow_blank: true
   validates :zip_code, length: {minimum: 5, maximum: 6}
 
   scope :admin, -> { where(email: ADMIN_EMAILS) }
@@ -41,6 +43,15 @@ class User < ApplicationRecord
     update!(confirm_token: nil, confirm_token_generated_at: nil, confirmed_at: Time.current)
   end
 
+  def password_reset_token_expired?
+    password_reset_token_generated_at < PASSWORD_RESET_PERIOD.ago
+  end
+
+  def send_password_reset_email!
+    generate_password_reset_token!
+    UserMailer.with(user: self).password_reset.deliver
+  end
+
   def dob_day = date_of_birth.strftime('%d')
   def dob_month = date_of_birth.strftime('%m')
   def dob_year = date_of_birth.strftime('%Y')
@@ -63,5 +74,9 @@ class User < ApplicationRecord
 
   def generate_confirm_token!
     update!(confirm_token: SecureRandom.uuid, confirm_token_generated_at: Time.current)
+  end
+
+  def generate_password_reset_token!
+    update!(password_reset_token: SecureRandom.uuid, password_reset_token_generated_at: Time.current)
   end
 end
