@@ -26,7 +26,7 @@ class PasswordResetsController < ApplicationController
 
   def update
     handle_password_reset_user do
-      if @user.update(params_for_update)
+      if @user.update(**params_for_update, password_reset_token: nil)
         redirect_to new_session_path, notice: 'Your password has been reset. Please sign in to continue.'
       else
         render :edit, status: :unprocessable_entity
