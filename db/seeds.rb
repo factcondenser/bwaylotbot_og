@@ -21,6 +21,7 @@ Show.insert_all( # rubocop:disable Rails/SkipsModelValidations # Okay to do this
     {code: :elf, name: 'Elf', path: 'elf-ny', provider: :broadway_direct},
     {code: :empire, name: 'Empire: The Musical', path: nil, provider: :telecharge},
     {code: :gatsby, name: 'The Great Gatsby', path: nil, provider: :telecharge},
+    {code: :gypsy, name: 'Gypsy', path: nil, provider: :telecharge},
     {code: :hadestown, name: 'Hadestown', path: 'hadestown-newyork', provider: :lucky_seat},
     {code: :hells_kitchen, name: "Hell's Kitchen", path: nil, provider: :telecharge},
     {code: :hills_of_california, name: 'The Hills of California', path: nil, provider: :telecharge},
