@@ -17,12 +17,25 @@ module LotteryBots
       def call
         driver.get("#{BASE_URL}/show/#{show.path}")
 
+        dismiss_cookie_policy
+
         lottery_rows.each { |lottery_row| enter_lottery(lottery_row) }
       end
 
       private
 
       attr_reader :user, :show, :driver
+
+      def dismiss_cookie_policy
+        return if cookie_policy.get_attribute('aria-hidden') == 'true'
+
+        dismiss_button = cookie_policy.find_element(By.CSS_SELECTOR, "button[aria-label='Decline all']")
+        dismiss_button.click
+      end
+
+      def cookie_policy
+        wait_for(expected.presence_of_element_located([By.ID, 'coiConsentBanner']))
+      end
 
       def enter_lottery(lottery_row)
         entry_link = find_entry_link(lottery_row)
