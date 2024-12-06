@@ -1,8 +1,8 @@
 track_lotteries_scheduler_job:
   cron: "1 * * * *" # at minute 1 of every hour
   class: "TrackLotteriesSchedulerJob"
-  queue: default
+  queue: bwaylotbot_production_default
 enter_lotteries_scheduler_job:
   cron: "15 * * * *" # at minute 15 of every hour
   class: "EnterLotteriesSchedulerJob"
-  queue: default
+  queue: bwaylotbot_production_default
