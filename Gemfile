@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 ruby '3.2.6'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem 'rails', github: 'rails/rails', branch: 'main'
+gem 'rails', '~> 8.0.1'
 
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem 'propshaft'
@@ -44,29 +44,31 @@ gem 'bootsnap', require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 
-gem 'discard', '~> 1.3.0'
-gem 'faraday', '~> 2.9.0'
-gem 'money-rails', '~> 1.15.0'
-gem 'postmark-rails', '~> 0.22.1'
-gem 'pundit', '~> 2.3.1'
-gem 'pycall', '~> 1.5.1'
-gem 'resque', '~> 2.6.0'
-gem 'resque-scheduler', '~> 4.10.1'
-gem 'rollbar', '~> 3.5.2'
-gem 'selenium-webdriver', '~> 4.17'
-gem 'sidekiq', '~> 7.2.2'
-gem 'sidekiq-cron', '~> 1.12.0'
+# TODO: Revert this to main if/when https://github.com/JustinAiken/active_scheduler/pull/23 ever gets merged.
+gem 'active_scheduler', github: 'factcondenser/active_scheduler', branch: 'master'
+gem 'discard'
+gem 'faraday'
+gem 'money-rails'
+gem 'postmark-rails'
+gem 'pundit'
+gem 'pycall'
+gem 'resque'
+gem 'resque-scheduler'
+gem 'rollbar'
+gem 'selenium-webdriver'
+gem 'sidekiq'
+gem 'sidekiq-cron'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', platforms: %i[mri windows]
 
-  gem 'dotenv', '~> 3.1.0'
-  gem 'factory_bot_rails', '~> 6.4.3'
-  gem 'faker', '~> 3.2.3'
-  gem 'letter_opener', '~> 1.9.0'
-  gem 'rspec-rails', '~> 6.1.1'
-  gem 'shoulda-matchers', '~> 6.1.0'
+  gem 'dotenv'
+  gem 'factory_bot_rails'
+  gem 'faker'
+  gem 'letter_opener'
+  gem 'rspec-rails'
+  gem 'shoulda-matchers'
 end
 
 group :development do
@@ -79,6 +81,6 @@ group :development do
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
 
-  gem 'rubocop-rails', '~> 2.23.1'
-  gem 'rubocop-rspec', '~> 2.26.1'
+  gem 'rubocop-rails'
+  gem 'rubocop-rspec'
 end
