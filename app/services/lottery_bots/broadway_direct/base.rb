@@ -1,8 +1,6 @@
 module LotteryBots
   module BroadwayDirect
-    module Common
-      include ::Drivable
-
+    class Base < LotteryBots::Base
       BASE_URL = 'https://lottery.broadwaydirect.com'.freeze
       DATE_TIME_FORMAT = '%D %l:%M %P'.freeze # e.g. '03/01/24 8:00 pm'
 

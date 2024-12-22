@@ -7,7 +7,7 @@ Rails.application.routes.draw do
 
   constraints(AdminConstraint.new) do
     namespace :admin do
-      # TODO: Fill this in with Solid Queue dashboard.
+      mount MissionControl::Jobs::Engine, at: '/jobs'
     end
   end
 

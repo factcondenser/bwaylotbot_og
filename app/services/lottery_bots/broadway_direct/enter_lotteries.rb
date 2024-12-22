@@ -1,16 +1,7 @@
 module LotteryBots
   module BroadwayDirect
-    class EnterLotteries
-      include Common
-
-      def self.call(user:)
-        new(user:).call
-      end
-
-      def initialize(user:)
-        @user = user
-      end
-      private_class_method :new
+    class EnterLotteries < Base
+      include Enterable
 
       def call
         Show.broadway_direct.each do |show|

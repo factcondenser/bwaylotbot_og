@@ -5,6 +5,6 @@ class EnterLotteriesJob < ApplicationJob
     user = User.find_by(id: user_id)
     return unless user
 
-    "LotteryBots::#{provider.camelize}::EnterLotteries".constantize.call(user:)
+    LotteryBot.enter_lotteries(provider:, user:)
   end
 end

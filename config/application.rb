@@ -46,5 +46,9 @@ module Bwaylotbot
       g.routing_specs false
       g.view_specs false
     end
+
+    # Solid Queue admin dashboard setup
+    MissionControl::Jobs.base_controller_class = 'MissionControlController'
+    config.mission_control.jobs.http_basic_auth_enabled = false
   end
 end

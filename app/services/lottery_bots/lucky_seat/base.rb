@@ -1,8 +1,6 @@
 module LotteryBots
   module LuckySeat
-    module Common
-      include ::Drivable
-
+    class Base < LotteryBots::Base
       BASE_URL = 'https://www.luckyseat.com'.freeze
 
       private

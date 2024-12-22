@@ -1,8 +1,6 @@
 module LotteryBots
   module LuckySeat
-    class TrackLotteriesForShow
-      include Common
-
+    class TrackLotteriesForShow < Base
       DATE_TIME_FORMAT = '%A, %B %e, %Y %l:%M %p'.freeze # e.g. 'Friday, March 9, 2024 7:00 PM'
       DATE_REGEX = /(#{Date::DAYNAMES.join('|')}), (#{Date::MONTHNAMES.compact.join('|')}) (#{[*(1..31)].join('|')}), \d{4}/
       TIME_REGEX = /1?\d:[0-5]\d [AP]M/

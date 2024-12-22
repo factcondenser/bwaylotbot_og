@@ -1,8 +1,6 @@
 module LotteryBots
   module Telecharge
-    module Common
-      include ::Drivable
-
+    class Base < LotteryBots::Base
       BASE_URL = 'https://rush.telecharge.com'.freeze
       LOTTERY_PAGE_PATH = '/st/lottery_select/?key=BROADWAY&source=iframe'.freeze
       LOTTERY_PAGE_URL = "https://my.socialtoaster.com#{LOTTERY_PAGE_PATH}".freeze

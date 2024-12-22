@@ -1,13 +1,7 @@
 module LotteryBots
   module BroadwayDirect
-    class TrackLotteries
-      include Common
-
-      def self.call
-        new.call
-      end
-
-      private_class_method :new
+    class TrackLotteries < Base
+      include Trackable
 
       def call
         Show.broadway_direct.each do |show|

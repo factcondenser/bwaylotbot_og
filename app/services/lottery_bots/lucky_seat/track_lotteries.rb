@@ -1,13 +1,7 @@
 module LotteryBots
   module LuckySeat
-    class TrackLotteries
-      include Common
-
-      def self.call
-        new.call
-      end
-
-      private_class_method :new
+    class TrackLotteries < Base
+      include Trackable
 
       def call
         driver.get("#{BASE_URL}/account/login")

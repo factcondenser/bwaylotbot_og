@@ -1,8 +1,6 @@
 module LotteryBots
   module BroadwayDirect
-    class TrackLotteriesForShow
-      include Common
-
+    class TrackLotteriesForShow < Base
       LOTTERIES_CLOSED_REGEX = /No upcoming lotteries/
 
       def self.call(show:, driver:)

@@ -44,6 +44,7 @@ gem "thruster", require: false
 
 gem 'discard'
 gem 'faraday'
+gem "mission_control-jobs"
 gem 'money-rails'
 gem 'postmark-rails'
 gem 'pundit'

@@ -1,8 +1,6 @@
 module LotteryBots
   module LuckySeat
-    class EnterLotteriesForShow
-      include Common
-
+    class EnterLotteriesForShow < Base
       def self.call(user:, show:, driver:)
         new(user:, show:, driver:).call
       end
