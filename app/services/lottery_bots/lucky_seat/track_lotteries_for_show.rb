@@ -14,6 +14,8 @@ module LotteryBots
       def initialize(show:, driver:)
         @show = show
         @driver = driver
+
+        super
       end
       private_class_method :new
 
@@ -21,7 +23,7 @@ module LotteryBots
         driver.get("#{BASE_URL}/shows/#{show.path}")
         return if lotteries_closed?
 
-        lottery_rows.each(&method(:track_lottery))
+        lottery_rows.each { |lottery_row| track_lottery(lottery_row) }
       end
 
       private

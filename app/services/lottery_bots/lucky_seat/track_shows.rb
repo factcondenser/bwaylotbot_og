@@ -6,7 +6,7 @@ module LotteryBots
       def call
         driver.get(BASE_URL)
 
-        debugger
+        # TODO: fill this in
       ensure
         quit
       end

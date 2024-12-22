@@ -60,6 +60,10 @@ class User < ApplicationRecord
     lucky_seat_account.present? && Show.lucky_seat.any? { |show| should_enter_lotteries_for_show?(show:) }
   end
 
+  def should_enter_lotteries_for_telecharge?
+    telecharge_account.present? && Show.telecharge.any? { |show| should_enter_lotteries_for_show?(show:) }
+  end
+
   def should_enter_lotteries_for_show?(show:)
     return false if shows.exclude?(show)
 

@@ -1,7 +1,11 @@
 module Trackable
-  def self.call
-    new.call
+  extend ActiveSupport::Concern
+
+  class_methods do
+    delegate :call, to: :new
   end
 
-  private_class_method :new
+  included do
+    private_class_method :new
+  end
 end

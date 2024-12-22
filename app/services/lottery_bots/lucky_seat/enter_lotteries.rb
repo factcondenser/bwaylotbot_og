@@ -6,8 +6,6 @@ module LotteryBots
       def call
         return unless user.should_enter_lotteries_for_lucky_seat?
 
-        driver.get("#{BASE_URL}/account/login")
-
         login(user)
 
         Show.lucky_seat.each do |show|

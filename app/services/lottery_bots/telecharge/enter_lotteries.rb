@@ -4,16 +4,13 @@ module LotteryBots
       include Enterable
 
       def call
-        return unless user.telecharge_accounts.any?
-        return unless Show.telecharge.any? { |show| user.should_enter_lotteries_for_show?(show:) }
-
-        driver.get(BASE_URL)
+        return unless user.should_enter_lotteries_for_telecharge?
 
         login(user.telecharge_accounts.facebook.sole) # TODO: support other providers
 
         driver.get(LOTTERY_PAGE_URL)
 
-        lottery_rows.map(&method(:enter_lottery))
+        lottery_rows.each { |lottery_row| enter_lottery(lottery_row) }
       ensure
         quit
       end

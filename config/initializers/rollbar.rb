@@ -27,7 +27,7 @@ Rollbar.configure do |config|
   # via the rollbar interface.
   # Valid levels: 'critical', 'error', 'warning', 'info', 'debug', 'ignore'
   # 'ignore' will cause the exception to not be reported at all.
-  config.exception_level_filters.merge!({
+  config.exception_level_filters.merge!({ # rubocop:disable Performance/RedundantMerge
                                           'ActionController::RoutingError' => 'ignore',
                                         })
   #

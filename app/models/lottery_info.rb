@@ -18,7 +18,7 @@ class LotteryInfo < ApplicationRecord
     upcoming: 2,
   }, validate: true
 
-  scope :closed_as_of, ->(time) { closed.or(open.where('closes_at <= ?', time)) }
-  scope :open_as_of, ->(time) { open.where('closes_at > ?', time).or(upcoming.where('opens_at <= ?', time)) }
+  scope :closed_as_of, ->(time) { closed.or(open.where(closes_at: ..time)) }
+  scope :open_as_of, ->(time) { open.where('closes_at > ?', time).or(upcoming.where(opens_at: ..time)) }
   scope :upcoming_as_of, ->(time) { upcoming.where('opens_at > ?', time) }
 end

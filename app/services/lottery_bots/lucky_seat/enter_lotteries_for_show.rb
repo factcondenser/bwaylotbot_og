@@ -9,6 +9,8 @@ module LotteryBots
         @user = user
         @show = show
         @driver = driver
+
+        super
       end
       private_class_method :new
 

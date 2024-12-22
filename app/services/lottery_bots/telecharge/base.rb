@@ -10,11 +10,13 @@ module LotteryBots
       private
 
       def login(account)
+        driver.get(BASE_URL)
+
         switch_to_social_toaster_iframe
 
         open_login_provider_window(account.provider)
         switch_to_login_provider_window do
-          send("#{account.provider}_fill_and_submit_login_form", account)
+          send(:"#{account.provider}_fill_and_submit_login_form", account)
         end
 
         switch_to_social_toaster_iframe

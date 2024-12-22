@@ -4,13 +4,11 @@ module LotteryBots
       include Trackable
 
       def call
-        driver.get(BASE_URL)
-
         login(admin_user.telecharge_accounts.facebook.sole) # TODO: support other providers
 
         driver.get(LOTTERY_PAGE_URL)
 
-        lottery_rows.map(&method(:track_lottery))
+        lottery_rows.each { |lottery_row| track_lottery(lottery_row) }
       ensure
         quit
       end
