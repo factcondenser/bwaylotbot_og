@@ -91,19 +91,22 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  primary: &primary_production
+  primary:
     <<: *default
     database: bwaylotbot_production
     url: <%= ENV["DATABASE_URL"] %>
   cable:
-    <<: *primary_production
+    <<: *default
     database: bwaylotbot_production_cable
+    url: <%= ENV["CABLE_URL"] %>
     migrations_paths: db/cable_migrate
   cache:
-    <<: *primary_production
+    <<: *default
     database: bwaylotbot_production_cache
+    url: <%= ENV["CACHE_URL"] %>
     migrations_paths: db/cache_migrate
   queue:
-    <<: *primary_production
+    <<: *default
     database: bwaylotbot_production_queue
+    url: <%= ENV["QUEUE_URL"] %>
     migrations_paths: db/queue_migrate
