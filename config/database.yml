@@ -94,8 +94,7 @@ production:
   primary: &primary_production
     <<: *default
     database: bwaylotbot_production
-    username: bwaylotbot
-    password: <%= ENV["BWAYLOTBOT_DATABASE_PASSWORD"] %>
+    url: <%= ENV["DATABASE_URL"] %>
   cable:
     <<: *primary_production
     database: bwaylotbot_production_cable
