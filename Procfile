@@ -1,3 +1,2 @@
 web: bundle exec rails server -p $PORT
-worker: QUEUE=* bundle exec rake environment resque:work
-scheduler: bundle exec rake resque:scheduler
+background_jobs: JOB_CONCURRENCY=5 bin/jobs

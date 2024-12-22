@@ -1,0 +1,9 @@
+production:
+  track_lotteries:
+    class: TrackLotteriesSchedulerJob
+    # schedule: "1 * * * *" # the first minute of every hour
+    schedule: "* * * * *"
+  enter_lotteries:
+    class: EnterLotteriesSchedulerJob
+    # schedule: "15 * * * *" # the fifteenth minute of every hour
+    schedule: "* * * * *"

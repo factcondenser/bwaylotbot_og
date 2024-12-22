@@ -20,6 +20,18 @@ module Drivable
     @driver ||= uc.Chrome.new(user_multi_procs: true)
   end
 
+  # from selenium import webdriver
+  # from selenium.webdriver.chrome.options import Options
+  # chrome_options = Options()
+  # chrome_options.add_argument("--disable-extensions")
+  # driver = webdriver.Chrome(chrome_options=chrome_options)
+
+  # chrome_options = Options()
+  # chrome_options.binary_location = ENV.fetch('GOOGLE_CHROME_BIN', nil)
+  # chrome_options.add_argument('--disable-gpu')
+  # chrome_options.add_argument('--no-sandbox')
+  # driver = webdriver.Chrome(executable_path = ENV.fetch('CHROMEDRIVER_PATH', nil), chrome_options = chrome_options)
+
   def uc
     PyCall.import_module('undetected_chromedriver')
   end

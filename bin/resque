@@ -1,3 +1,0 @@
-#!/usr/bin/env sh
-
-COUNT=10 QUEUE=* bin/rails resque:workers

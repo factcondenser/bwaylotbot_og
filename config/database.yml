@@ -20,8 +20,21 @@ default: &default
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
 development:
-  <<: *default
-  database: bwaylotbot_development
+  primary:
+    <<: *default
+    database: bwaylotbot_development
+  cable:
+    <<: *default
+    database: bwaylotbot_development_cable
+    migrations_paths: db/cable_migrate
+  cache:
+    <<: *default
+    database: bwaylotbot_development_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: bwaylotbot_development_queue
+    migrations_paths: db/queue_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -78,7 +91,20 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  <<: *default
-  database: bwaylotbot_production
-  username: bwaylotbot
-  password: <%= ENV["BWAYLOTBOT_DATABASE_PASSWORD"] %>
+  primary: &primary_production
+    <<: *default
+    database: bwaylotbot_production
+    username: bwaylotbot
+    password: <%= ENV["BWAYLOTBOT_DATABASE_PASSWORD"] %>
+  cable:
+    <<: *primary_production
+    database: bwaylotbot_production_cable
+    migrations_paths: db/cable_migrate
+  cache:
+    <<: *primary_production
+    database: bwaylotbot_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: bwaylotbot_production_queue
+    migrations_paths: db/queue_migrate

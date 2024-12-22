@@ -5,5 +5,5 @@ class ApplicationJob < ActiveJob::Base
   # Most jobs are safe to ignore if the underlying records are no longer available
   # discard_on ActiveJob::DeserializationError
 
-  queue_as :bwaylotbot_production_default
+  queue_as :default
 end

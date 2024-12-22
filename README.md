@@ -3,28 +3,17 @@
 ### Setup
 Setup the database:
 ```zsh
-$ bin/rails db:create db:migrate db:seed # from scratch
+$ bin/rails db:prepare # from scratch (a.k.a. bin/rails db:create db:migrate db:seed)
 $ bin/rails db:reset # reset
 $ bin/rails db:migrate:reset db:seed # reset with migrations
 ```
-Start the Rails server:
+Start the Rails server and Solid Queue:
 ```zsh
 $ bin/rails s
 ```
 Start Foreman to continuously rebuild Tailwind CSS:
 ```zsh
 $ bin/dev
-```
-<!-- Start Sidekiq (visible at /admin/sidekiq):
-```zsh
-$ bundle exec sidekiq
-``` -->
-Start Resque and Resque Scheduler (visible at /admin/resque):
-```zsh
-$ bin/resque
-```
-```zsh
-$ bin/schedule
 ```
 ### Track lotteries
 ```ruby
@@ -62,17 +51,20 @@ If you run into `This version of ChromeDriver only supports Chrome version X. Cu
 
 ## TODO:
 ### Production deployment
-- [ ] Use [Resque](http://tutorials.jumpstartlab.com/topics/performance/background_jobs.html) to perform jobs in background processes while waiting for PyCall to be made thread-safe (https://github.com/mrkn/pycall.rb/issues/96) so that Sidekiq can be used instead.
-  - [ ] Use Rescue scheduler for Cron-like scheduling: https://github.com/resque/resque-scheduler
-- [ ] Deploy on Heroku w/ Sidekiq/Resque + Redis + Postgresql.
-  - [ ] Use `heroku/python` and `heroku/ruby` buildpacks: https://github.com/mrkn/pycall.rb?tab=readme-ov-file#deploying-on-heroku
+- [x] Use [Resque](http://tutorials.jumpstartlab.com/topics/performance/background_jobs.html) to perform jobs in background processes while waiting for PyCall to be made thread-safe (https://github.com/mrkn/pycall.rb/issues/96) so that Sidekiq can be used instead.
+  - [x] Use Rescue scheduler for Cron-like scheduling: https://github.com/resque/resque-scheduler.
+- [ ] Replace Resque with Solid Queue.
+- [ ] Deploy on Heroku w/ ~Sidekiq/Resque + Redis~ Solid Queue + Postgresql.
+  - [x] Use `heroku/python` and `heroku/ruby` buildpacks: https://github.com/mrkn/pycall.rb?tab=readme-ov-file#deploying-on-heroku.
   - [ ] If headful causes issues, make it work in headless mode: https://github.com/ultrafunkamsterdam/undetected-chromedriver/issues/589.
-  - [ ] Set up Sidekiq/Resque on Heroku: https://gist.github.com/efrapp/1290af276c55086a40c92a3bef9573b5.
-  - [ ] Integrate Sidekiq/Resque + Rollbar: https://docs.rollbar.com/docs/sidekiq-integration.
-  - [ ] Retry jobs on failure
+  - [ ] ~Set up Sidekiq/Resque on Heroku: https://gist.github.com/efrapp/1290af276c55086a40c92a3bef9573b5.~
+  - [ ] Integrate ~Sidekiq/Resque + Rollbar: https://docs.rollbar.com/docs/sidekiq-integration~ Solid Queue + Rollbar.
+  - [ ] Retry jobs on failure.
 ### User features
 - [x] Support Lucky Seat lotteries.
 - [x] Support Telecharge lotteries.
+- [ ] Explore Broadway Roulette and Broadway for Broke People features.
+- [ ] Build minimal site with Stripe integration to validate business model ($5 to pick whatever shows and be entered until you win).
 - [ ] Support Lincoln Center lotteries?
 - [ ] Support TodayTix lotteries (appium).
 - [ ] Support Hamilton lottery (appium).

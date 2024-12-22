@@ -1,7 +1,3 @@
-require 'resque/server'
-require 'sidekiq/web'
-require 'sidekiq/cron/web'
-
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -11,8 +7,7 @@ Rails.application.routes.draw do
 
   constraints(AdminConstraint.new) do
     namespace :admin do
-      mount Resque::Server.new, at: '/resque'
-      mount Sidekiq::Web => '/sidekiq'
+      # TODO: Fill this in with Solid Queue dashboard.
     end
   end
 
