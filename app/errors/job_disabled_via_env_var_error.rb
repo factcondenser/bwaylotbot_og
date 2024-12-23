@@ -1,0 +1,1 @@
+class JobDisabledViaEnvVarError < StandardError; end
