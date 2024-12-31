@@ -14,6 +14,6 @@ module Enterable
   def initialize(user:)
     @user = user
 
-    super
+    super()
   end
 end
