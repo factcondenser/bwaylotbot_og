@@ -15,11 +15,7 @@ $ bin/rails db:prepare # from scratch (a.k.a. bin/rails db:create db:migrate db:
 $ bin/rails db:reset # reset
 $ bin/rails db:migrate:reset db:seed # reset with migrations
 ```
-Start the Rails server:
-```zsh
-$ bin/rails s
-```
-Start Foreman to continuously rebuild Tailwind CSS:
+Start the Rails server. Also start Foreman to continuously rebuild Tailwind CSS:
 ```zsh
 $ bin/dev
 ```

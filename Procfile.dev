@@ -1,1 +1,2 @@
+web: bin/rails s -p $PORT
 css: bin/rails tailwindcss:watch
