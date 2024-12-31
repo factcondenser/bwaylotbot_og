@@ -1,11 +1,35 @@
 # syntax = docker/dockerfile:1
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version and Gemfile
-ARG RUBY_VERSION=3.2.2
-FROM registry.docker.com/library/ruby:$RUBY_VERSION-slim as base
+ARG RUBY_VERSION=3.3.6
+FROM registry.docker.com/library/ruby:$RUBY_VERSION-slim AS base
+
+# Make sure PYTHON_VERSION matches the Python version in .python-version
+ARG PYTHON_VERSION=3.12.8
+ARG PYTHON=Python-$PYTHON_VERSION
+
+# Install curl, gcc (among other build essentials), and pip
+RUN apt-get -y update; apt-get -y install curl build-essential python3-pip
+
+# Build and install Python
+RUN curl -O https://www.python.org/ftp/python/$PYTHON_VERSION/$PYTHON.tgz
+RUN tar -xvzf $PYTHON.tgz
+
+WORKDIR $PYTHON
+
+RUN ./configure \
+    --prefix=/opt/python/$PYTHON_VERSION \
+    --enable-shared \
+    LDFLAGS=-Wl,-rpath=/opt/python/$PYTHON_VERSION/lib
+RUN make
+RUN make install
 
 # Rails app lives here
 WORKDIR /rails
+
+# Install Python dependencies
+COPY requirements.txt ./
+RUN pip install --break-system-packages -r requirements.txt
 
 # Set production environment
 ENV RAILS_ENV="production" \
@@ -13,9 +37,8 @@ ENV RAILS_ENV="production" \
     BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_WITHOUT="development"
 
-
 # Throw-away build stage to reduce size of final image
-FROM base as build
+FROM base AS build
 
 # Install packages needed to build gems
 RUN apt-get update -qq && \
@@ -34,7 +57,7 @@ COPY . .
 RUN bundle exec bootsnap precompile app/ lib/
 
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
-RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
+RUN ROLLBAR_ACCESS_TOKEN=dummy SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
 
 # Final stage for app image

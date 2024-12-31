@@ -1,0 +1,4 @@
+build:
+  docker:
+    web: Dockerfile
+    background_jobs: Dockerfile.background_jobs
