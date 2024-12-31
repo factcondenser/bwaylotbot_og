@@ -90,8 +90,3 @@ module LotteryBots
     end
   end
 end
-
-data_path = os.path.abspath(os.path.expanduser(d))
-p = pathlib.Path(self.data_path)
-files = list(p.rglob("*chromedriver*"))
-most_recent = max(files, key=lambda f: f.stat().st_mtime)

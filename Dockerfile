@@ -83,3 +83,12 @@ ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 # Start the server by default, this can be overwritten at runtime
 EXPOSE 3000
 CMD ["./bin/rails", "server"]
+
+# docker --debug build -t bwaylotbot -f Dockerfile .
+# docker run -it -e POSTMARK_SERVER_API_TOKEN=683dc456-cb23-479c-b5bd-0884198f102a -e ROLLBAR_ACCESS_TOKEN=acfe125ad90146d9ae44ca39c38cc521 bwaylotbot
+
+
+# data_path = os.path.abspath(os.path.expanduser(d))
+# p = pathlib.Path(self.data_path)
+# files = list(p.rglob("*chromedriver*"))
+# most_recent = max(files, key=lambda f: f.stat().st_mtime)
