@@ -31,9 +31,6 @@ WORKDIR /rails
 COPY requirements.txt ./
 RUN pip install --break-system-packages -r requirements.txt
 
-# Symlink undetected-chromedriver
-RUN ln -s /usr/local/lib/python3.11/dist-packages/undetected-chromedriver undetected-chromedriver
-
 # Set production environment
 ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \
@@ -46,6 +43,8 @@ FROM base AS build
 # Install packages needed to build gems
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y build-essential git libpq-dev libvips pkg-config
+# Install chromedriver
+RUN apt-get install --no-install-recommends -y chromium-chromedriver
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./
