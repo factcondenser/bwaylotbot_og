@@ -31,6 +31,9 @@ WORKDIR /rails
 COPY requirements.txt ./
 RUN pip install --break-system-packages -r requirements.txt
 
+# Symlink undetected-chromedriver
+RUN ln -s /usr/local/lib/python3.11/dist-packages/undetected-chromedriver undetected-chromedriver
+
 # Set production environment
 ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \
