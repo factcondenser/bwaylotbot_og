@@ -4,6 +4,8 @@ class UsersController < ApplicationController
   before_action :authorize_user, only: %i[index new create]
   before_action :set_user, only: %i[show edit update destroy]
 
+  prepend_before_action :validate_cloudflare_turnstile, only: :create
+
   # GET /users
   def index
     @users = policy_scope(User)

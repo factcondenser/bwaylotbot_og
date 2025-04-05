@@ -49,6 +49,7 @@ gem 'money-rails'
 gem 'postmark-rails'
 gem 'pundit'
 gem 'pycall'
+gem 'rails_cloudflare_turnstile'
 gem 'rollbar'
 gem 'selenium-webdriver'
 
@@ -61,6 +62,7 @@ group :development, :test do
   gem 'rubocop-rails-omakase', require: false
 
   gem 'dotenv'
+  gem 'erb_lint', require: false
   gem 'factory_bot_rails'
   gem 'faker'
   gem 'letter_opener'

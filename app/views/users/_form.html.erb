@@ -58,6 +58,12 @@
     <%= form.password_field :password_confirmation, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
+  <% if action_name == "new" %>
+    <div class="my-5">
+      <%= cloudflare_turnstile %>
+    </div>
+  <% end %>
+
   <div class="inline">
     <%= form.submit "Submit", class: "rounded-lg py-3 px-5 bg-blue-600 text-white inline-block font-medium cursor-pointer" %>
   </div>

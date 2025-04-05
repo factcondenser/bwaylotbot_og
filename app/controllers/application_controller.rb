@@ -6,6 +6,10 @@ class ApplicationController < ActionController::Base
 
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
+  rescue_from RailsCloudflareTurnstile::Forbidden do
+    head :forbidden
+  end
+
   helper_method :current_user
 
   def authenticate_user!
