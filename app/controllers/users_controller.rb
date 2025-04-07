@@ -4,8 +4,6 @@ class UsersController < ApplicationController
   before_action :authorize_user, only: %i[index new create]
   before_action :set_user, only: %i[show edit update destroy]
 
-  prepend_before_action :validate_cloudflare_turnstile, only: :create
-
   # GET /users
   def index
     @users = policy_scope(User)
@@ -31,7 +29,7 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
 
-    if @user.save
+    if verify_recaptcha(model: @user) && @user.save
       @user.send_confirmation_email!
       redirect_to root_path, notice: "A confirmation email has been sent to #{@user.email}."
     else

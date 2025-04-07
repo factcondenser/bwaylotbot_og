@@ -49,7 +49,7 @@ gem 'money-rails'
 gem 'postmark-rails'
 gem 'pundit'
 gem 'pycall'
-gem 'rails_cloudflare_turnstile'
+gem 'recaptcha'
 gem 'rollbar'
 gem 'selenium-webdriver'
 

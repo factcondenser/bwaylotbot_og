@@ -6,11 +6,9 @@ class ApplicationController < ActionController::Base
 
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
-  rescue_from RailsCloudflareTurnstile::Forbidden do
-    head :forbidden
-  end
-
   helper_method :current_user
+
+  private
 
   def authenticate_user!
     return if current_user
@@ -23,10 +21,8 @@ class ApplicationController < ActionController::Base
     @current_user ||= session[:user_id] && User.find_by(id: session[:user_id])
   end
 
-  private
-
   def user_not_authorized
-    flash[:alert] = 'You are not authorized to perform this action.'
+    flash.alert = 'You are not authorized to perform this action.'
     redirect_back fallback_location: root_path
   end
 end
