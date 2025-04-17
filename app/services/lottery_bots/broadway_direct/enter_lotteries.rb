@@ -1,7 +1,9 @@
 module LotteryBots
   module BroadwayDirect
     class EnterLotteries < Base
-      include Enterable
+      include FunctionalObject
+
+      attr_internal :user
 
       def call
         return unless user.should_enter_lotteries_for_provider?(provider: :broadway_direct)
@@ -14,10 +16,6 @@ module LotteryBots
       ensure
         quit
       end
-
-      private
-
-      attr_reader :user
     end
   end
 end

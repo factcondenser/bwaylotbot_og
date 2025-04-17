@@ -1,23 +1,15 @@
 module LotteryBots
   module LuckySeat
     class TrackLotteriesForShow < Base
+      include FunctionalObject
+
+      attr_internal :show, :driver
+
       DATE_TIME_FORMAT = '%A, %B %e, %Y %l:%M %p'.freeze # e.g. 'Friday, March 9, 2024 7:00 PM'
       DATE_REGEX = /(#{Date::DAYNAMES.join('|')}), (#{Date::MONTHNAMES.compact.join('|')}) (#{[*(1..31)].join('|')}), \d{4}/
       TIME_REGEX = /1?\d:[0-5]\d [AP]M/
       DATE_TIME_REGEX = /#{DATE_REGEX.source}\s+#{TIME_REGEX.source}/
       LOTTERIES_CLOSED_REGEX = /CHECK BACK LATER!/
-
-      def self.call(show:, driver:)
-        new(show:, driver:).call
-      end
-
-      def initialize(show:, driver:)
-        @show = show
-        @driver = driver
-
-        super()
-      end
-      private_class_method :new
 
       def call
         driver.get("#{BASE_URL}/shows/#{show.path}")
@@ -27,8 +19,6 @@ module LotteryBots
       end
 
       private
-
-      attr_reader :show, :driver
 
       def lotteries_closed?
         false # TODO: Eventually reimplement this post Lucky Seat redesign

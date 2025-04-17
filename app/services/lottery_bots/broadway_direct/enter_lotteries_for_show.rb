@@ -1,18 +1,9 @@
 module LotteryBots
   module BroadwayDirect
     class EnterLotteriesForShow < Base
-      def self.call(user:, show:, driver:)
-        new(user:, show:, driver:).call
-      end
+      include FunctionalObject
 
-      def initialize(user:, show:, driver:)
-        @user = user
-        @show = show
-        @driver = driver
-
-        super()
-      end
-      private_class_method :new
+      attr_internal :user, :show, :driver
 
       def call
         driver.get("#{BASE_URL}/show/#{show.path}")
@@ -23,8 +14,6 @@ module LotteryBots
       end
 
       private
-
-      attr_reader :user, :show, :driver
 
       def dismiss_cookie_policy
         return if cookie_policy.get_attribute('aria-hidden') == 'true'

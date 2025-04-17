@@ -1,7 +1,7 @@
 module LotteryBots
   module BroadwayDirect
     class TrackLotteries < Base
-      include Trackable
+      include FunctionalObject
 
       def call
         Show.broadway_direct.each do |show|

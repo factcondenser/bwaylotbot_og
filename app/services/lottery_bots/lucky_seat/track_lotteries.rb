@@ -1,7 +1,7 @@
 module LotteryBots
   module LuckySeat
     class TrackLotteries < Base
-      include Trackable
+      include FunctionalObject
 
       def call
         login(admin_user)

@@ -1,14 +1,16 @@
 module LotteryBots
   module Telecharge
     class TrackLotteries < Base
-      include Trackable
+      include FunctionalObject
 
       def call
-        login(admin_user.telecharge_accounts.facebook.sole) # TODO: support other providers
+        login(admin_user.telecharge_accounts.linkedin.sole)
 
         driver.get(LOTTERY_PAGE_URL)
 
         lottery_rows.each { |lottery_row| track_lottery(lottery_row) }
+      rescue FacebookTwoStepVerificationRequiresSolvingError
+        nil
       ensure
         quit
       end

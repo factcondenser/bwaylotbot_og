@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2024_12_22_000303) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_17_063754) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -84,6 +84,7 @@ ActiveRecord::Schema[8.0].define(version: 2024_12_22_000303) do
     t.integer "provider", limit: 2, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "username"
     t.index ["email", "provider"], name: "index_telecharge_accounts_on_email_and_provider", unique: true
     t.index ["user_id"], name: "index_telecharge_accounts_on_user_id"
   end

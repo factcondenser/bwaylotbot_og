@@ -1,7 +1,7 @@
 <div class="mx-auto md:w-2/3 w-full">
   <h1 class="font-bold text-4xl">Add Telecharge account info</h1>
 
-  <%= render "form", telecharge_account: @telecharge_account %>
+  <%= render "form", telecharge_account: @telecharge_account, provider_options: @provider_options %>
 
   <div class="my-5">
     <%= link_to current_user do %>

@@ -10,72 +10,7 @@ module LotteryBots
       private
 
       def login(account)
-        driver.get(BASE_URL)
-
-        switch_to_social_toaster_iframe
-
-        open_login_provider_window(account.provider)
-        switch_to_login_provider_window do
-          send(:"#{account.provider}_fill_and_submit_login_form", account)
-        end
-
-        switch_to_social_toaster_iframe
-
-        wait_for(expected.presence_of_element_located([By.XPATH, "//a[@href=\"#{LOTTERY_PAGE_PATH}\"]"]))
-      end
-
-      def switch_to_social_toaster_iframe
-        wait_for(expected.frame_to_be_available_and_switch_to_it([By.ID, 'st-window']))
-      end
-
-      def open_login_provider_window(provider)
-        num_windows = driver.window_handles.count
-        raise TooManyWindowsError, "num_windows: #{num_windows}" if num_windows > 1
-
-        login_button(provider).click
-        wait_for(expected.number_of_windows_to_be(num_windows + 1))
-      end
-
-      def switch_to_login_provider_window
-        original_window = driver.current_window_handle
-        new_window = driver.window_handles.find { |window_handle| window_handle != original_window }
-        driver.switch_to.window(new_window)
-
-        yield
-
-        driver.switch_to.window(original_window)
-      end
-
-      def login_button(provider)
-        id = "st_campaign_cta_signup_button_#{provider}"
-        wait_for(expected.presence_of_element_located([By.ID, id]))
-      end
-
-      def facebook_fill_and_submit_login_form(account)
-        login_input('email').send_keys(account.email)
-        login_input('pass').send_keys(account.password)
-        login_input('login').click
-
-        facebook_continue_as_button.click
-      end
-
-      def facebook_continue_as_button
-        wait_for(expected.element_to_be_clickable([By.CSS_SELECTOR, "div[role='button'][aria-label^='Continue as ']"]))
-      rescue StandardError
-        raise FacebookLoginError
-      end
-
-      def login_input(name)
-        wait_for(expected.presence_of_element_located([By.CSS_SELECTOR, "input[name='#{name}']"]))
-      end
-
-      def fill_and_submit_login_form_linkedin(account); end
-
-      def fill_and_submit_login_form_twitter(account); end
-
-      def click_continue_as_button
-        continue_button = wait_for(expected.presence_of_element_located([By.XPATH, "//span[contains(text(), 'Continue as ')]"]))
-        continue_button.click
+        Helpers::Login.call(account:, driver:)
       end
 
       def admin_user

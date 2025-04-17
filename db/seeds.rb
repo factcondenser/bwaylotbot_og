@@ -113,6 +113,11 @@ if Rails.env.development?
 
   LuckySeatAccount.create_with(email: ENV.fetch('LUCKY_SEAT_EMAIL'), password: ENV.fetch('LUCKY_SEAT_PASSWORD'))
                   .find_or_create_by!(user: admin_user)
-  TelechargeAccount.create_with(email: ENV.fetch('TELECHARGE_EMAIL'), password: ENV.fetch('TELECHARGE_PASSWORD'), provider: :facebook)
-                   .find_or_create_by!(user: admin_user)
+
+  %w[facebook linkedin twitter].each do |provider|
+    TelechargeAccount.create_with(email: ENV.fetch("TELECHARGE_#{provider.upcase}_EMAIL"),
+                                  password: ENV.fetch("TELECHARGE_#{provider.upcase}_PASSWORD"),
+                                  provider:)
+                     .find_or_create_by!(user: admin_user)
+  end
 end

@@ -1,7 +1,7 @@
 module LotteryBots
   module BroadwayDirect
     class TrackShows < Base
-      include Trackable
+      include FunctionalObject
 
       def call
         driver.get(BASE_URL)

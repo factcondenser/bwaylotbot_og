@@ -1,7 +1,7 @@
 <%= form_with(model: telecharge_account, class: "contents") do |form| %>
   <% if telecharge_account.errors.any? %>
     <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-lg mt-3">
-      <h2><%= pluralize(telecharge_account.errors.count, "error") %> prevented this sign-in attempt:</h2>
+      <h2><%= pluralize(telecharge_account.errors.count, "error") %> prevented this info from being saved:</h2>
 
       <ul>
         <% telecharge_account.errors.each do |error| %>
@@ -15,20 +15,31 @@
     <%= form.hidden_field :user_id %>
   </div>
 
-  <% provider_options = options_for_select([['Facebook', 'facebook'], ['LinkedIn', 'linkedin'], ['X', 'twitter']], telecharge_account.provider) %>
-  <div class="my-5">
-    <%= form.label :provider %>
-    <%= form.select :provider, provider_options, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
-  </div>
+  <% if action_name.in?(%w[new create]) %>
+    <% options = options_for_select(provider_options, telecharge_account.provider) %>
+    <div class="my-5">
+      <%= form.label :provider %>
+      <%= form.select :provider, options, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+    </div>
+  <% else %>
+    <div class="my-5">Provider: <%= telecharge_account.pretty_provider %></div>
+  <% end %>
 
   <div class="my-5">
     <%= form.label :email %>
     <%= form.text_field :email, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
+  <% if telecharge_account.twitter? %>
+    <div class="my-5">
+      <%= form.label :handle %>
+      <%= form.text_field :username, placeholder: '@bwaylotbot', class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+    </div>
+  <% end %>
+
   <div class="my-5">
     <%= form.label :password %>
-    <%= form.password_field :password, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+    <%= form.password_field :password, value: telecharge_account.password, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
   </div>
 
   <div class="inline">

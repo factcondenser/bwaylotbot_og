@@ -5,6 +5,9 @@ class TelechargeAccountsController < ApplicationController
   # GET /telecharge_accounts/new
   def new
     @telecharge_account = TelechargeAccount.new(user_id: params[:user_id])
+    @provider_options = TelechargeAccount::PRETTY_PROVIDER.map do |provider, pretty_provider|
+      [pretty_provider, provider.to_s]
+    end
   end
 
   # GET /telecharge_accounts/1/edit
@@ -47,6 +50,6 @@ class TelechargeAccountsController < ApplicationController
   end
 
   def telecharge_account_params
-    params.require(:telecharge_account).permit(:user_id, :provider, :email, :password, :password_confirmation)
+    params.require(:telecharge_account).permit(:user_id, :provider, :email, :username, :password, :password_confirmation)
   end
 end

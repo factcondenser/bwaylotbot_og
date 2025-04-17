@@ -1,23 +1,23 @@
 module LotteryBots
   module Telecharge
     class EnterLotteries < Base
-      include Enterable
+      include FunctionalObject
+
+      attr_internal :user
 
       def call
-        return unless user.should_enter_lotteries_for_telecharge?
+        return unless user.should_enter_lotteries_for_provider?(provider: :telecharge)
 
-        login(user.telecharge_accounts.facebook.sole) # TODO: support other providers
+        login(user.telecharge_accounts.sample)
 
         driver.get(LOTTERY_PAGE_URL)
 
         lottery_rows.each { |lottery_row| enter_lottery(lottery_row) }
+      rescue FacebookTwoStepVerificationRequiresSolvingError
+        nil
       ensure
         quit
       end
-
-      private
-
-      attr_reader :user
 
       def enter_lottery(lottery_row)
         return if lottery_row.text.match?(LOTTERY_ENTERED_REGEX)

@@ -1,18 +1,9 @@
 module LotteryBots
   module LuckySeat
     class EnterLotteriesForShow < Base
-      def self.call(user:, show:, driver:)
-        new(user:, show:, driver:).call
-      end
+      include FunctionalObject
 
-      def initialize(user:, show:, driver:)
-        @user = user
-        @show = show
-        @driver = driver
-
-        super()
-      end
-      private_class_method :new
+      attr_internal :user, :show, :driver
 
       def call
         driver.get("#{BASE_URL}/shows/#{show.path}")
@@ -24,8 +15,6 @@ module LotteryBots
       end
 
       private
-
-      attr_reader :user, :show, :driver
 
       def fill_and_submit_entry_form
         select_all_lotteries

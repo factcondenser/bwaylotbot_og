@@ -1,19 +1,11 @@
 module LotteryBots
   module BroadwayDirect
     class TrackLotteriesForShow < Base
+      include FunctionalObject
+
+      attr_internal :show, :driver
+
       LOTTERIES_CLOSED_REGEX = /No upcoming lotteries/
-
-      def self.call(show:, driver:)
-        new(show:, driver:).call
-      end
-
-      def initialize(show:, driver:)
-        @show = show
-        @driver = driver
-
-        super()
-      end
-      private_class_method :new
 
       def call
         driver.get("#{BASE_URL}/show/#{show.path}")
@@ -23,8 +15,6 @@ module LotteryBots
       end
 
       private
-
-      attr_reader :show, :driver
 
       def lotteries_closed?
         lottery_rows.first.text.match?(LOTTERIES_CLOSED_REGEX)
