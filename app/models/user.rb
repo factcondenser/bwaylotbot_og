@@ -3,6 +3,8 @@ class User < ApplicationRecord
     markpan@live.com
   ].freeze
   CONFIRM_PERIOD = 2.days
+  MIN_AGE = 18.years
+  MAX_AGE = 200.years
   PASSWORD_RESET_PERIOD = 1.hour
 
   has_many :lottery_entries, dependent: :destroy
@@ -56,16 +58,14 @@ class User < ApplicationRecord
   def dob_month = date_of_birth.strftime('%m')
   def dob_year = date_of_birth.strftime('%Y')
 
-  def should_enter_lotteries_for_lucky_seat?
-    lucky_seat_account.present? && Show.lucky_seat.any? { |show| should_enter_lotteries_for_show?(show:) }
-  end
-
-  def should_enter_lotteries_for_telecharge?
-    telecharge_account.present? && Show.telecharge.any? { |show| should_enter_lotteries_for_show?(show:) }
+  def should_enter_lotteries_for_provider?(provider:)
+    Show.public_send(provider).any? { |show| should_enter_lotteries_for_show?(show:) }
   end
 
   def should_enter_lotteries_for_show?(show:)
-    return false if shows.exclude?(show)
+    return false if shows.pluck(:code).exclude?(show.code)
+    return false if show.lucky_seat? && lucky_seat_account.blank?
+    return false if show.telecharge? && telecharge_accounts.blank?
 
     unentered_open_lotteries_for_show(show:).any?
   end

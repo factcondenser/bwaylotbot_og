@@ -14,6 +14,7 @@ module LotteryBots
         login_input('password').send_keys(login_user.lucky_seat_account.password)
 
         submit_login_form
+        verify_login
       end
 
       def login_input(name)
@@ -23,6 +24,14 @@ module LotteryBots
       def submit_login_form
         submit_button = driver.find_element(By.CSS_SELECTOR, "input[type='submit']")
         submit_button.click
+      end
+
+      def verify_login
+        wait_for(expected.presence_of_element_located([By.XPATH, "//img[contains(@src, 'https://assets.luckyseat.com/site/img/icons/profile.svg')]"]))
+      rescue StandardError
+        raise e unless e.message.include?('TimeoutException')
+
+        raise LoginError
       end
 
       def admin_user

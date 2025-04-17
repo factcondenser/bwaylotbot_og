@@ -4,7 +4,7 @@ module LotteryBots
       include Enterable
 
       def call
-        return unless user.should_enter_lotteries_for_lucky_seat?
+        return unless user.should_enter_lotteries_for_provider?(provider: :lucky_seat)
 
         login(user)
 
