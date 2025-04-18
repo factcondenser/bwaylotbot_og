@@ -9,7 +9,7 @@
     <ul class="flex flex-col font-medium p-4 md:p-0 mt-4 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0">
       <% if current_user %>
         <li>
-          <%= button_to "Sign out", session_path(current_user), method: :delete, class: "block py-2 px-3 text-black md:hover:text-gray-500 md:p-0" %>
+          <%= button_to "Sign out", session_path, method: :delete, class: "block py-2 px-3 text-black md:hover:text-gray-500 md:p-0" %>
         </li>
       <% end %>
     </ul>
