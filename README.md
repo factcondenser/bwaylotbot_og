@@ -38,6 +38,11 @@ If you run into `This version of ChromeDriver only supports Chrome version X. Cu
 3) Run the script once to regenerate the patched chromedriver we deleted in step 1.
 4) Set `user_multi_procs: true` in the driver constructor and try the script again.
 
+If you need to drop the `bwaylotbot_development_queue` database, you'll first need to `kill -9` all connections to it. List all postgres connections:
+```
+ps -ef | grep postgres
+```
+
 > [!NOTE]
 > **Instructions for Broadway Direct lotteries**
 > For `Show.broadway_direct.pluck(&:name)`:

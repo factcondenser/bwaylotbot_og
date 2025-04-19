@@ -58,6 +58,8 @@ Rails.application.configure do
   # Replace the default in-process and non-durable queuing backend for Active Job.
   config.active_job.queue_adapter = :solid_queue
   config.solid_queue.connects_to = {database: {writing: :queue}}
+  config.solid_queue.logger = ActiveSupport::Logger.new($stdout)
+  config.solid_queue.silence_polling = false
   # Highlight code that enqueued background job in logs.
   config.active_job.verbose_enqueue_logs = true
 
