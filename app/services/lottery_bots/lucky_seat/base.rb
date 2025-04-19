@@ -28,7 +28,7 @@ module LotteryBots
 
       def verify_login
         wait_for(expected.presence_of_element_located([By.XPATH, "//img[contains(@src, 'https://assets.luckyseat.com/site/img/icons/profile.svg')]"]))
-      rescue StandardError
+      rescue StandardError => e
         raise e unless e.message.include?('TimeoutException')
 
         raise LoginError

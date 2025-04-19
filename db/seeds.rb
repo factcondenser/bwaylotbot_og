@@ -116,6 +116,7 @@ if Rails.env.development?
 
   %w[facebook linkedin twitter].each do |provider|
     TelechargeAccount.create_with(email: ENV.fetch("TELECHARGE_#{provider.upcase}_EMAIL"),
+                                  username: provider == 'twitter' ? ENV.fetch('TELECHARGE_TWITTER_USERNAME') : nil,
                                   password: ENV.fetch("TELECHARGE_#{provider.upcase}_PASSWORD"),
                                   provider:)
                      .find_or_create_by!(user: admin_user)

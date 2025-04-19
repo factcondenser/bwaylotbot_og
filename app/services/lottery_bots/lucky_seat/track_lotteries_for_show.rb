@@ -9,7 +9,7 @@ module LotteryBots
       DATE_REGEX = /(#{Date::DAYNAMES.join('|')}), (#{Date::MONTHNAMES.compact.join('|')}) (#{[*(1..31)].join('|')}), \d{4}/
       TIME_REGEX = /1?\d:[0-5]\d [AP]M/
       DATE_TIME_REGEX = /#{DATE_REGEX.source}\s+#{TIME_REGEX.source}/
-      LOTTERIES_CLOSED_REGEX = /CHECK BACK LATER!/
+      LOTTERIES_CLOSED_TEXT = 'Closed For Entries'.freeze
 
       def call
         driver.get("#{BASE_URL}/shows/#{show.path}")
@@ -21,11 +21,7 @@ module LotteryBots
       private
 
       def lotteries_closed?
-        false # TODO: Eventually reimplement this post Lucky Seat redesign
-        # wait_for(expected.presence_of_element_located([By.CLASS_NAME, 'rowHeader']))
-
-        # row_headers = driver.find_elements(By.CLASS_NAME, 'rowHeader')
-        # row_headers.first.text.match?(LOTTERIES_CLOSED_REGEX)
+        pause_for(expected.presence_of_element_located([By.XPATH, "//h2[contains(text(), '#{LOTTERIES_CLOSED_TEXT}')]"])).present?
       end
 
       def lottery_rows
